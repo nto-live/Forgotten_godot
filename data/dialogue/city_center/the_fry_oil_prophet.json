@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_fry_oil_prophet",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I read the future in the bubbles of hot oil. Don't laugh."},
+        {"text": "The grease never lies. It showed me things about this district."}
+      ],
+      "choices": [
+        {"text": "What did you see?", "next": "prophecy"},
+        {"text": "I'll pass on the fortune.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "prophecy": {
+      "lines": [
+        {"text": "Fire. Coming from below, not above. The pipes will sing."},
+        {"text": "When the oil goes cold, that's when you run."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

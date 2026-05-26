@@ -1,0 +1,30 @@
+{
+  "spawn_locations": {
+    "city_center": [
+      {"screen_x": 2, "screen_y": 1, "position_x": 800, "position_y": 240, "sub_area": "residential"},
+      {"screen_x": 4, "screen_y": 2, "position_x": 1200, "position_y": 200, "sub_area": "town_square"},
+      {"screen_x": 5, "screen_y": 3, "position_x": 600, "position_y": 300, "sub_area": "town_square"},
+      {"screen_x": 7, "screen_y": 1, "position_x": 1000, "position_y": 250, "sub_area": "industrial"},
+      {"screen_x": 8, "screen_y": 2, "position_x": 400, "position_y": 280, "sub_area": "industrial"},
+      {"screen_x": 1, "screen_y": 4, "position_x": 1500, "position_y": 220, "sub_area": "docks"},
+      {"screen_x": 3, "screen_y": 0, "position_x": 900, "position_y": 260, "sub_area": "graveyard"},
+      {"screen_x": 6, "screen_y": 1, "position_x": 700, "position_y": 240, "sub_area": "school_district"}
+    ],
+    "broken_ski_slope": [
+      {"screen_x": 0, "screen_y": 2, "position_x": 200, "position_y": 600, "sub_area": "slope_base"},
+      {"screen_x": 1, "screen_y": 1, "position_x": 480, "position_y": 360, "sub_area": "slope_mid"},
+      {"screen_x": 2, "screen_y": 2, "position_x": 800, "position_y": 580, "sub_area": "parking_lot"},
+      {"screen_x": 3, "screen_y": 2, "position_x": 1100, "position_y": 600, "sub_area": "gondola_graveyard"}
+    ],
+    "drive_in_theater": [
+      {"screen_x": 0, "screen_y": 2, "position_x": 200, "position_y": 580, "sub_area": "burnt_cadillac_row"},
+      {"screen_x": 1, "screen_y": 2, "position_x": 400, "position_y": 560, "sub_area": "car_lot_center"},
+      {"screen_x": 1, "screen_y": 0, "position_x": 500, "position_y": 200, "sub_area": "lot_perimeter"},
+      {"screen_x": 2, "screen_y": 1, "position_x": 700, "position_y": 300, "sub_area": "park_boss_arena"}
+    ]
+  },
+  "respawn_config": {
+    "default_respawn_time_seconds": 60,
+    "max_active_vehicles_per_region": 3
+  }
+}

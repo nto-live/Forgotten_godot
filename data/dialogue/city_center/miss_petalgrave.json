@@ -1,0 +1,24 @@
+{
+  "npc_id": "miss_petalgrave",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Flowers don't grow here anymore. Not real ones."},
+        {"text": "But I remember what they smelled like, before the smokestacks."}
+      ],
+      "choices": [
+        {"text": "What happened here?", "next": "history"},
+        {"text": "That's sad. Take care.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "history": {
+      "lines": [
+        {"text": "This was all gardens once. Then the foundries came."},
+        {"text": "Now the only thing that blooms is rust."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

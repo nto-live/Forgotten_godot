@@ -1,0 +1,13 @@
+{
+  "npc_id": "brother_vale",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Silence is my practice. But for you, I'll break it briefly."},
+        {"text": "The old hymns hold secrets between the notes. Listen carefully."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "cathedral_priest",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Welcome to the cathedral, child. All are welcome in this house."},
+        {"text": "Though I must warn you — the bells have been silent for three days now."}
+      ],
+      "choices": [
+        {"text": "Why are the bells silent?", "next": "bells"},
+        {"text": "Blessings, Father.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "bells": {
+      "lines": [
+        {"text": "The bellringer says something's nesting in the tower."},
+        {"text": "We've sent no one up to check. Not after what happened last time."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "ash_choir_lucy",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I sing for the dead now. Someone has to remember their names."},
+        {"text": "The ash falls thicker near the old bell tower. Something's burning up there."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

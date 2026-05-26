@@ -1,0 +1,36 @@
+{
+  "npc_id": "cathedral_priest",
+  "conversations": {
+    "piano_hint": {
+      "condition": "relationship_cathedral_priest_gte_4",
+      "priority": 10,
+      "lines": [
+        { "text": "The piano awaits. Play it when you're ready to find yourself.", "portrait": "priest_knowing" },
+        { "text": "Some doors only open from the inside, my son.", "portrait": "priest_serene" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    },
+    "confession": {
+      "condition": "relationship_cathedral_priest_gte_3",
+      "priority": 7,
+      "lines": [
+        { "text": "I see you carry a heavy burden. Perhaps... there is a piano in the back room.", "portrait": "priest_thoughtful" },
+        { "text": "Music soothes the soul. Even a soul as troubled as yours.", "portrait": "priest_gentle" }
+      ],
+      "choices": [],
+      "effect": "register_sabbatical_Priest_Confession",
+      "next": null
+    },
+    "greeting_default": {
+      "priority": 0,
+      "lines": [
+        { "text": "Welcome, my son. This is a place of peace... mostly.", "portrait": "priest_calm" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    }
+  }
+}

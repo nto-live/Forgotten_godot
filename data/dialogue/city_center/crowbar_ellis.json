@@ -1,0 +1,13 @@
+{
+  "npc_id": "crowbar_ellis",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Crowbar's for the grates. Nothing else. Don't look at me like that."},
+        {"text": "I open paths. That's my job. In and out of places."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

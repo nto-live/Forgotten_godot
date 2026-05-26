@@ -1,0 +1,37 @@
+{
+  "legs": [
+    {
+      "leg_id": "mountain_road",
+      "scene_path": "res://scenes/legs/leg_mountain_road.tscn",
+      "endpoints": [
+        { "name": "entrance_west", "region": "city_center", "anchor": "city_junkyard" },
+        { "name": "entrance_east", "region": "broken_ski_slope", "anchor": "slope_base" }
+      ],
+      "source_region": "city_center",
+      "dest_region": "broken_ski_slope",
+      "unlock_condition": "quest_complete_foundry_boss"
+    },
+    {
+      "leg_id": "country_road",
+      "scene_path": "res://scenes/legs/leg_country_road.tscn",
+      "endpoints": [
+        { "name": "entrance_west", "region": "city_center", "anchor": "city_shipyard" },
+        { "name": "entrance_east", "region": "drive_in_theater", "anchor": "lot_perimeter" }
+      ],
+      "source_region": "city_center",
+      "dest_region": "drive_in_theater",
+      "unlock_condition": "quest_complete_marshal_gentry_lost_and_found"
+    },
+    {
+      "leg_id": "lift_cable",
+      "scene_path": "res://scenes/legs/leg_lift_cable.tscn",
+      "endpoints": [
+        { "name": "entrance_north", "region": "broken_ski_slope", "anchor": "summit_lifthouse" },
+        { "name": "entrance_south", "region": "drive_in_theater", "anchor": "screen_tower" }
+      ],
+      "source_region": "broken_ski_slope",
+      "dest_region": "drive_in_theater",
+      "unlock_condition": "has_item_lift_cable_generator_part AND has_item_lift_cable_projector_motor"
+    }
+  ]
+}

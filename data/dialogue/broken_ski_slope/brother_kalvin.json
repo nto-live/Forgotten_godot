@@ -1,0 +1,23 @@
+{
+  "npc_id": "brother_kalvin",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You seek the talisman. I can see it in your eyes."},
+        {"text": "The Avalanche took everything from me. My brothers. My faith."},
+        {"text": "If you want the talisman, you'll have to prove you're worthy."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "deathbed": {
+      "lines": [
+        {"text": "...You fight well. Take it. The Avalanche Talisman."},
+        {"text": "It will shield you once — just once — from the first blow."},
+        {"text": "Use it wisely. The mountain does not forgive twice."}
+      ],
+      "choices": [],
+      "effect": "give_item_avalanche_talisman"
+    }
+  }
+}

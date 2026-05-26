@@ -1,0 +1,23 @@
+{
+  "npc_id": "old_bloom_pike",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Flowers for the dead. Wreaths, bouquets, memorial arrangements."},
+        {"text": "Business is always good here. Unfortunately."}
+      ],
+      "choices": [
+        {"text": "What do you sell?", "next": "shop"},
+        {"text": "Morbid trade.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Have a look. Everything's fresh. Well, fresher than the customers."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

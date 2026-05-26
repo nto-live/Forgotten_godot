@@ -1,0 +1,30 @@
+{
+  "npc_id": "cable_whisperer",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The cables still sing if you listen close enough."},
+        {"text": "I've been maintaining what I can. But the Gondolier... he guards the machinery."}
+      ],
+      "choices": [
+        {"text": "I dealt with the Gondolier.", "next": "give_part", "condition": "encounter_resolved_cracked_gondolier"},
+        {"text": "I'll handle it.", "next": "wait"}
+      ],
+      "priority": 0
+    },
+    "give_part": {
+      "lines": [
+        {"text": "You did? Then take this — the generator coupling."},
+        {"text": "It's the last piece needed to restore the lift cable to the theater district."}
+      ],
+      "choices": [],
+      "effect": "give_item_lift_cable_generator_part"
+    },
+    "wait": {
+      "lines": [
+        {"text": "Be careful in there. He swings that oar like a man possessed."}
+      ],
+      "choices": []
+    }
+  }
+}

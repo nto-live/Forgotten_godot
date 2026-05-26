@@ -1,0 +1,28 @@
+{
+  "regions": [
+    {
+      "region_id": "city_center",
+      "display_name": "City Center",
+      "grid_size": { "w": 8, "h": 6 },
+      "scene_path": "res://scenes/overworld.tscn",
+      "palette": "city_neutral",
+      "default_threat_color": "white"
+    },
+    {
+      "region_id": "broken_ski_slope",
+      "display_name": "Broken Ski Slope",
+      "grid_size": { "w": 4, "h": 3 },
+      "scene_path": "res://scenes/regions/region_broken_ski_slope.tscn",
+      "palette": "snow",
+      "default_threat_color": "yellow"
+    },
+    {
+      "region_id": "drive_in_theater",
+      "display_name": "Drive-In Theater",
+      "grid_size": { "w": 3, "h": 3 },
+      "scene_path": "res://scenes/regions/region_drive_in_theater.tscn",
+      "palette": "faded_suburban",
+      "default_threat_color": "orange"
+    }
+  ]
+}

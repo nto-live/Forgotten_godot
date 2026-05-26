@@ -1,0 +1,23 @@
+{
+  "npc_id": "goldtooth_mara",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "See this tooth? Solid gold. Earned it the hard way."},
+        {"text": "I deal in goods others won't touch. Interested?"}
+      ],
+      "choices": [
+        {"text": "Show me your wares.", "next": "shop"},
+        {"text": "Not today.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Smart buyer. Let's see what catches your eye."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

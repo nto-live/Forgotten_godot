@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_mourning_baker",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I bake for funerals. Every loaf is a goodbye."},
+        {"text": "The dead deserve good bread. It's the least we can do."}
+      ],
+      "choices": [
+        {"text": "Many funerals lately?", "next": "funerals"},
+        {"text": "Noble work.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "funerals": {
+      "lines": [
+        {"text": "More than usual. And the bodies... they don't look right."},
+        {"text": "Peaceful, but wrong. Like they're smiling at something we can't see."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

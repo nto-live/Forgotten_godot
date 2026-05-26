@@ -1,0 +1,47 @@
+{
+  "npc_id": "pawn_shop_owner",
+  "conversations": {
+    "trust_built": {
+      "condition": "relationship_pawn_shop_owner_gte_4",
+      "priority": 10,
+      "lines": [
+        { "text": "Charlie... sit down. I got something you need to hear.", "portrait": "pawn_shop_owner_serious" },
+        { "text": "There's a way out of this life. I've seen men like you find peace.", "portrait": "pawn_shop_owner_serious" },
+        { "text": "But you gotta want it. Really want it.", "portrait": "pawn_shop_owner_concern" }
+      ],
+      "choices": [],
+      "effect": "register_sabbatical_Bartender_TrustBuilt",
+      "next": null
+    },
+    "sell_info": {
+      "condition": "relationship_pawn_shop_owner_gte_2",
+      "priority": 5,
+      "lines": [
+        { "text": "You want a tip? Fine. I heard there's a vintage wine bottle in the cathedral basement.", "portrait": "pawn_shop_owner_neutral" },
+        { "text": "Worth a fortune to the right buyer. That buyer being me.", "portrait": "pawn_shop_owner_grin" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    },
+    "greeting_friendly": {
+      "condition": "relationship_pawn_shop_owner_gte_2",
+      "priority": 3,
+      "lines": [
+        { "text": "Ah, Charlie. Good to see you. Got something special today.", "portrait": "pawn_shop_owner_friendly" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    },
+    "greeting_default": {
+      "priority": 0,
+      "lines": [
+        { "text": "What do you want? I buy and sell, nothing more.", "portrait": "pawn_shop_owner_gruff" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    }
+  }
+}

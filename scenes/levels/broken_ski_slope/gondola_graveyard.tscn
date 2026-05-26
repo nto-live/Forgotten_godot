@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://bss_gondola_graveyard_001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(32, 64)
+
+[node name="GondolaGraveyard" type="Node2D"]
+
+[node name="LevelRoot" type="Node2D" parent="."]
+
+[node name="EntryTunnel" type="Node2D" parent="LevelRoot"]
+position = Vector2(0, 0)
+
+[node name="NarrowPassage" type="Node2D" parent="LevelRoot"]
+position = Vector2(320, 0)
+
+[node name="BossRoom" type="Node2D" parent="LevelRoot"]
+position = Vector2(640, 0)
+
+[node name="EntranceMarker" type="Marker2D" parent="."]
+position = Vector2(64, 120)
+
+[node name="ExitTrigger" type="Area2D" parent="."]
+position = Vector2(16, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTrigger"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="TileMap" type="TileMap" parent="."]

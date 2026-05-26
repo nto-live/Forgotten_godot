@@ -1,0 +1,30 @@
+{
+  "npc_id": "pop_cart_kid",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Hey! Pop-Cart Kid, at your service. Snacks, drinks, the works."},
+        {"text": "I take stubs AND coins. Only vendor in the lot who does."}
+      ],
+      "choices": [
+        {"text": "What's on the cart?", "next": "shop"},
+        {"text": "Where can I find you?", "next": "schedule"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Fresh-ish popcorn, flat soda, and mystery jerky. Interested?"}
+      ],
+      "choices": [],
+      "effect": "open_shop_pop_cart_kid"
+    },
+    "schedule": {
+      "lines": [
+        {"text": "Mornings and afternoons I'm by the concession stand."},
+        {"text": "Evenings and nights I wheel down to the car lot center. Find me there."}
+      ],
+      "choices": []
+    }
+  }
+}

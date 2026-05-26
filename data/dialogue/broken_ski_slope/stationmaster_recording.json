@@ -1,0 +1,16 @@
+{
+  "npc_id": "stationmaster_recording",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "[STATIC] ...day forty-seven. The cable snapped at junction three."},
+        {"text": "[STATIC] ...evacuated the guests. The avalanche warning came too late."},
+        {"text": "[STATIC] ...if anyone finds this, the generator parts are split between here and the theater. Both halves needed to restore the line."},
+        {"text": "[RECORDING ENDS]"}
+      ],
+      "choices": [],
+      "effect": "set_lore_flag_stationmaster_log",
+      "priority": 0
+    }
+  }
+}

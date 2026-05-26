@@ -1,0 +1,13 @@
+{
+  "npc_id": "chairlift_system",
+  "conversations": {
+    "no_ticket": {
+      "lines": [
+        {"text": "The chairlift mechanism clicks but won't engage."},
+        {"text": "A faded sign reads: 'TICKET REQUIRED FOR OPERATION. See Tilt at Slope Base.'"}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

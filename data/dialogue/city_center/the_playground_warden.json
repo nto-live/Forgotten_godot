@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_playground_warden",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "No running! No fighting! And absolutely no summoning!"},
+        {"text": "I keep these grounds safe. Every child goes home in one piece."}
+      ],
+      "choices": [
+        {"text": "Summoning?", "next": "summoning"},
+        {"text": "Good work, Warden.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "summoning": {
+      "lines": [
+        {"text": "You'd be surprised what kids get up to with chalk and rhymes."},
+        {"text": "Had to confiscate three ritual circles last week alone."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

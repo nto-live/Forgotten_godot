@@ -1,0 +1,13 @@
+{
+  "npc_id": "the_hymnal_widow",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "My husband sang tenor in the old choir. Before the fire took them all."},
+        {"text": "I keep his hymnal close. The pages still smell of incense and smoke."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

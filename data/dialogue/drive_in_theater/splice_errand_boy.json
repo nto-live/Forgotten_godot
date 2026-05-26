@@ -1,0 +1,31 @@
+{
+  "npc_id": "splice_errand_boy",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Psst! You cleared the booth? I saw the Projectionist go down."},
+        {"text": "Name's Splice. I run film between the screens — or I did."}
+      ],
+      "choices": [
+        {"text": "Want to come with me?", "next": "recruit"},
+        {"text": "Stay safe, kid.", "next": "decline"}
+      ],
+      "priority": 0,
+      "condition": "encounter_resolved_projection_booth"
+    },
+    "recruit": {
+      "lines": [
+        {"text": "You mean it? I'm fast, I know every shortcut in this lot."},
+        {"text": "Splice is with you now. Let's go."}
+      ],
+      "choices": [],
+      "effect": "recruit_ally_splice_errand_boy"
+    },
+    "decline": {
+      "lines": [
+        {"text": "Alright. I'll be here if you change your mind."}
+      ],
+      "choices": []
+    }
+  }
+}

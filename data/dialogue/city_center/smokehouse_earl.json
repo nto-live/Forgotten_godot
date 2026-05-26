@@ -1,0 +1,13 @@
+{
+  "npc_id": "smokehouse_earl",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Smoked fish, smoked meat, smoked everything. That's my trade."},
+        {"text": "The smoke gets in your clothes, your hair, your dreams."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

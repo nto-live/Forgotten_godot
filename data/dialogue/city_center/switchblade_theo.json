@@ -1,0 +1,13 @@
+{
+  "npc_id": "switchblade_theo",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Don't tell the Warden about the knife. It's just for whittling."},
+        {"text": "I carve little animals. Wanna see?"}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

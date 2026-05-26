@@ -1,0 +1,13 @@
+{
+  "npc_id": "miss_thimble",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Every stitch tells a story. Bullet holes, blade cuts, burn marks."},
+        {"text": "I've mended half the district's coats. I know who's been in trouble."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

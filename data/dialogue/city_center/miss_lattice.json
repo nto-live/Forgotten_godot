@@ -1,0 +1,24 @@
+{
+  "npc_id": "miss_lattice",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Order in the classroom means order in the world."},
+        {"text": "These children will learn discipline, or they'll learn nothing."}
+      ],
+      "choices": [
+        {"text": "Noticed anything odd with the students?", "next": "students"},
+        {"text": "Carry on, Miss.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "students": {
+      "lines": [
+        {"text": "Some of them have been... different lately. Quiet. Too quiet."},
+        {"text": "And they all hum the same tune. I've never taught them that song."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

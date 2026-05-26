@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_tunnel_saint_sewer",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "We meet again. The tunnels always bring people back to me."},
+        {"text": "There's a task that needs doing in the deep places."}
+      ],
+      "choices": [
+        {"text": "What task?", "next": "quest_hook"},
+        {"text": "Not now, Saint.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "quest_hook": {
+      "lines": [
+        {"text": "A seal has cracked. Something old is leaking through."},
+        {"text": "Find the breach and close it. Before what's down there finds its way up."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

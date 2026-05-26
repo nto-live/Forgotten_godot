@@ -1,0 +1,13 @@
+{
+  "npc_id": "dirtshoe_mallory",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "These boots have walked every inch of the factory floor."},
+        {"text": "The dirt tells stories if you know how to read it."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

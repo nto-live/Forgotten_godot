@@ -1,0 +1,24 @@
+{
+  "npc_id": "candlemouth_joan",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I speak with fire on my tongue. The furnaces told me things."},
+        {"text": "The factory floor holds secrets in its iron bones."}
+      ],
+      "choices": [
+        {"text": "What secrets?", "next": "factory_secrets"},
+        {"text": "Interesting. Goodbye.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "factory_secrets": {
+      "lines": [
+        {"text": "Night shift workers vanishing. Not quitting — vanishing."},
+        {"text": "Management says nothing. But the machines keep running."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

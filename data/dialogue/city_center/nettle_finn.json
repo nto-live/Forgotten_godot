@@ -1,0 +1,13 @@
+{
+  "npc_id": "nettle_finn",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Got a coin? No? Then keep walking, mister."},
+        {"text": "I know every gutter and grate in this district. That's worth something."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

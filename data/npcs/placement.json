@@ -1,0 +1,2486 @@
+{
+  "placements": [
+    {
+      "npc_id": "father_morrow",
+      "context": "SideScrollerMission",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 4,
+      "poi_id": "st_brassus",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Shopkeeper",
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/father_morrow.tscn"
+    },
+    {
+      "npc_id": "deputy_mire",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/deputy_mire.tscn"
+    },
+    {
+      "npc_id": "brickboy_lenn",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/brickboy_lenn.tscn"
+    },
+    {
+      "npc_id": "mayor_candlewick",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/mayor_candlewick.tscn"
+    },
+    {
+      "npc_id": "bluecoat_eddie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/bluecoat_eddie.tscn"
+    },
+    {
+      "npc_id": "pastor_hume",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/pastor_hume.tscn"
+    },
+    {
+      "npc_id": "the_cracked_violinist",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_cracked_violinist.tscn",
+      "mobile_schedule": [
+        { "screen_x": 4, "screen_y": 2 },
+        { "screen_x": 4, "screen_y": 3 },
+        { "screen_x": 5, "screen_y": 3 }
+      ]
+    },
+    {
+      "npc_id": "violet_crumb",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/violet_crumb.tscn"
+    },
+    {
+      "npc_id": "the_broken_referee",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_broken_referee.tscn"
+    },
+    {
+      "npc_id": "father_mercyless",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/father_mercyless.tscn"
+    },
+    {
+      "npc_id": "pie_widow_elsin",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally",
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/pie_widow_elsin.tscn"
+    },
+    {
+      "npc_id": "little_saint_kev",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/little_saint_kev.tscn"
+    },
+    {
+      "npc_id": "benny_the_bellringer",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/benny_the_bellringer.tscn"
+    },
+    {
+      "npc_id": "brother_flint",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/brother_flint.tscn"
+    },
+    {
+      "npc_id": "the_chapel_twins",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_chapel_twins.tscn"
+    },
+    {
+      "npc_id": "sister_mercy_9",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/sister_mercy_9.tscn"
+    },
+    {
+      "npc_id": "bell_choir_annie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/bell_choir_annie.tscn"
+    },
+    {
+      "npc_id": "miss_thimble",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/miss_thimble.tscn"
+    },
+    {
+      "npc_id": "brother_vale",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/brother_vale.tscn"
+    },
+    {
+      "npc_id": "the_cradle_rat",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_cradle_rat.tscn"
+    },
+    {
+      "npc_id": "ash_choir_lucy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/ash_choir_lucy.tscn"
+    },
+    {
+      "npc_id": "father_coal",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/father_coal.tscn"
+    },
+    {
+      "npc_id": "nettle_finn",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/nettle_finn.tscn"
+    },
+    {
+      "npc_id": "the_hymnal_widow",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_hymnal_widow.tscn"
+    },
+    {
+      "npc_id": "cathedral_priest",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": [
+        "QuestGiver",
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/cathedral_priest.tscn",
+      "rescue_event": {"enabled": true, "bandit_count": 3, "trigger": "first_visit"}
+    },
+    {
+      "npc_id": "woman",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/woman.tscn"
+    },
+    {
+      "npc_id": "marshal_gentry",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/marshal_gentry.tscn"
+    },
+    {
+      "npc_id": "gutter_prince_milo",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/gutter_prince_milo.tscn"
+    },
+    {
+      "npc_id": "miss_varnish",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/miss_varnish.tscn"
+    },
+    {
+      "npc_id": "rook_the_lamplighter",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/rook_the_lamplighter.tscn"
+    },
+    {
+      "npc_id": "tallow_pete",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/tallow_pete.tscn"
+    },
+    {
+      "npc_id": "nailbat_harvey",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/nailbat_harvey.tscn"
+    },
+    {
+      "npc_id": "old_lady_resin",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/old_lady_resin.tscn"
+    },
+    {
+      "npc_id": "the_milk_runner",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_milk_runner.tscn",
+      "mobile_schedule": [
+        { "screen_x": 1, "screen_y": 2 },
+        { "screen_x": 2, "screen_y": 2 },
+        { "screen_x": 2, "screen_y": 3 }
+      ]
+    },
+    {
+      "npc_id": "biscuit_jane",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/biscuit_jane.tscn"
+    },
+    {
+      "npc_id": "mildew_kate",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/mildew_kate.tscn"
+    },
+    {
+      "npc_id": "ragpicker_hollis",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/ragpicker_hollis.tscn"
+    },
+    {
+      "npc_id": "moth_eaten_selene",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/moth_eaten_selene.tscn"
+    },
+    {
+      "npc_id": "candlemouth_joan",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/candlemouth_joan.tscn"
+    },
+    {
+      "npc_id": "the_organ_grinder",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_organ_grinder.tscn"
+    },
+    {
+      "npc_id": "miss_petalgrave",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/miss_petalgrave.tscn"
+    },
+    {
+      "npc_id": "the_tin_deacon",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_tin_deacon.tscn"
+    },
+    {
+      "npc_id": "hollow_sam_industrial",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/hollow_sam_industrial.tscn"
+    },
+    {
+      "npc_id": "rust_eyed_clara",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/rust_eyed_clara.tscn"
+    },
+    {
+      "npc_id": "smokehouse_earl",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/smokehouse_earl.tscn"
+    },
+    {
+      "npc_id": "dirtshoe_mallory",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/dirtshoe_mallory.tscn"
+    },
+    {
+      "npc_id": "the_fry_oil_prophet",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_fry_oil_prophet.tscn"
+    },
+    {
+      "npc_id": "rivet_jack",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/rivet_jack.tscn"
+    },
+    {
+      "npc_id": "tarnished_lou",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/tarnished_lou.tscn"
+    },
+    {
+      "npc_id": "mister_soot",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/mister_soot.tscn"
+    },
+    {
+      "npc_id": "mister_quarry",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 8,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/mister_quarry.tscn"
+    },
+    {
+      "npc_id": "the_ice_cream_coroner",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_ice_cream_coroner.tscn"
+    },
+    {
+      "npc_id": "the_crumb_butcher",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Shopkeeper"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_crumb_butcher.tscn"
+    },
+    {
+      "npc_id": "cicada_tom",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/cicada_tom.tscn"
+    },
+    {
+      "npc_id": "daisy_chain_rick",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/daisy_chain_rick.tscn"
+    },
+    {
+      "npc_id": "fevermouth_jill",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/fevermouth_jill.tscn"
+    },
+    {
+      "npc_id": "dockyard_moses",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/dockyard_moses.tscn"
+    },
+    {
+      "npc_id": "goldtooth_mara",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Shopkeeper"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/goldtooth_mara.tscn"
+    },
+    {
+      "npc_id": "pie_king_roland",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/pie_king_roland.tscn"
+    },
+    {
+      "npc_id": "the_honey_smuggler",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_honey_smuggler.tscn"
+    },
+    {
+      "npc_id": "the_breadline_baron",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_breadline_baron.tscn"
+    },
+    {
+      "npc_id": "miss_lattice",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/miss_lattice.tscn"
+    },
+    {
+      "npc_id": "the_choir_marshal",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_choir_marshal.tscn"
+    },
+    {
+      "npc_id": "the_marble_kid",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_marble_kid.tscn"
+    },
+    {
+      "npc_id": "choirboy_vincent",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/choirboy_vincent.tscn"
+    },
+    {
+      "npc_id": "the_playground_warden",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_playground_warden.tscn"
+    },
+    {
+      "npc_id": "coach_ironwell",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/coach_ironwell.tscn"
+    },
+    {
+      "npc_id": "sable_june",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/sable_june.tscn"
+    },
+    {
+      "npc_id": "whisper_anne",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/whisper_anne.tscn"
+    },
+    {
+      "npc_id": "switchblade_theo",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/switchblade_theo.tscn"
+    },
+    {
+      "npc_id": "miss_tinplate",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "school_district",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/miss_tinplate.tscn"
+    },
+    {
+      "npc_id": "old_bloom_pike",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "Shopkeeper"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/old_bloom_pike.tscn",
+      "rescue_event": {"enabled": true, "bandit_count": 2, "trigger": "first_visit"}
+    },
+    {
+      "npc_id": "the_mourning_baker",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_mourning_baker.tscn"
+    },
+    {
+      "npc_id": "sugar_finger_rae",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/sugar_finger_rae.tscn"
+    },
+    {
+      "npc_id": "patchwork_minnie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/patchwork_minnie.tscn"
+    },
+    {
+      "npc_id": "the_funeral_baker",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_funeral_baker.tscn"
+    },
+    {
+      "npc_id": "the_tunnel_saint",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_tunnel_saint.tscn"
+    },
+    {
+      "npc_id": "mother_static",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/mother_static.tscn"
+    },
+    {
+      "npc_id": "the_static_twins",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_static_twins.tscn"
+    },
+    {
+      "npc_id": "choirboy_cain",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/choirboy_cain.tscn"
+    },
+    {
+      "npc_id": "little_gloria_gold_gun",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": [
+        "Ally"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/little_gloria_gold_gun.tscn"
+    },
+    {
+      "npc_id": "hollow_sam_sewer",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 9,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/hollow_sam_sewer.tscn"
+    },
+    {
+      "npc_id": "crowbar_ellis",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/crowbar_ellis.tscn"
+    },
+    {
+      "npc_id": "moss_eyed_ruth",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer",
+      "roles": [
+        "Informant"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/moss_eyed_ruth.tscn"
+    },
+    {
+      "npc_id": "the_tunnel_saint_sewer",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/the_tunnel_saint_sewer.tscn"
+    },
+    {
+      "npc_id": "rustwater_abe",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer",
+      "roles": [
+        "Ambient"
+      ],
+      "scene_path": "res://scenes/npcs/city_center/rustwater_abe.tscn"
+    },
+    {
+      "npc_id": "mountain_road_stranded_driver",
+      "context": "OneTimeEncounter",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "mountain_road",
+      "sub_area": "tile_20",
+      "roles": [
+        "QuestGiver"
+      ],
+      "scene_path": "res://scenes/encounters/mountain_road_stranded_driver.tscn"
+    },
+    {
+      "npc_id": "mountain_road_wolf_pack",
+      "context": "OneTimeEncounter",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "mountain_road",
+      "sub_area": "tile_45",
+      "roles": [
+        "Combat"
+      ],
+      "scene_path": "res://scenes/encounters/mountain_road_wolf_pack.tscn"
+    },
+    {
+      "npc_id": "mountain_road_salt_truck",
+      "context": "OneTimeEncounter",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "mountain_road",
+      "sub_area": "tile_70",
+      "roles": [
+        "Shopkeeper"
+      ],
+      "scene_path": "res://scenes/encounters/mountain_road_salt_truck.tscn"
+    },
+    {
+      "npc_id": "tilt_the_lifty",
+      "context": "Overworld",
+      "region_id": "broken_ski_slope",
+      "screen_x": 0,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "slope_base",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/tilt_the_lifty.tscn"
+    },
+    {
+      "npc_id": "lodge_keeper",
+      "context": "Overworld",
+      "region_id": "broken_ski_slope",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "lodge",
+      "roles": ["Shopkeeper", "QuestGiver"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/lodge_keeper.tscn"
+    },
+    {
+      "npc_id": "wolfheart_anya",
+      "context": "OneTimeEncounter",
+      "region_id": "broken_ski_slope",
+      "screen_x": 2,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "parking_lot",
+      "roles": ["Ally"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/wolfheart_anya.tscn"
+    },
+    {
+      "npc_id": "cable_whisperer",
+      "context": "Overworld",
+      "region_id": "broken_ski_slope",
+      "screen_x": 3,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "gondola_graveyard",
+      "roles": ["QuestGiver"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/cable_whisperer.tscn"
+    },
+    {
+      "npc_id": "spotter_mags",
+      "context": "SideScrollerMission",
+      "region_id": "broken_ski_slope",
+      "screen_x": 0,
+      "screen_y": 1,
+      "poi_id": "patrol_tower",
+      "leg_id": "",
+      "sub_area": "patrol_tower",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/bosses/spotter_mags.tscn"
+    },
+    {
+      "npc_id": "two_pole_pete",
+      "context": "Overworld",
+      "region_id": "broken_ski_slope",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "slope_mid",
+      "roles": ["Trainer"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/two_pole_pete.tscn"
+    },
+    {
+      "npc_id": "brother_kalvin",
+      "context": "SideScrollerMission",
+      "region_id": "broken_ski_slope",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "hermit_chapel",
+      "leg_id": "",
+      "sub_area": "hermit_chapel",
+      "roles": ["Boss", "QuestGiver"],
+      "scene_path": "res://scenes/bosses/brother_kalvin.tscn"
+    },
+    {
+      "npc_id": "lila_in_the_ice",
+      "context": "OneTimeEncounter",
+      "region_id": "broken_ski_slope",
+      "screen_x": 1,
+      "screen_y": 0,
+      "poi_id": "crevasse",
+      "leg_id": "",
+      "sub_area": "crevasse",
+      "roles": ["Rescue"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/lila_in_the_ice.tscn"
+    },
+    {
+      "npc_id": "stationmaster_recording",
+      "context": "OneTimeEncounter",
+      "region_id": "broken_ski_slope",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "summit_lifthouse",
+      "roles": ["Lore"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/stationmaster_recording.tscn"
+    },
+    {
+      "npc_id": "veiled_sister",
+      "context": "Overworld",
+      "region_id": "broken_ski_slope",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "pine_wall",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/broken_ski_slope/veiled_sister.tscn"
+    },
+    {
+      "npc_id": "the_avalanche",
+      "context": "SideScrollerMission",
+      "region_id": "broken_ski_slope",
+      "screen_x": 3,
+      "screen_y": 0,
+      "poi_id": "avalanche_field",
+      "leg_id": "",
+      "sub_area": "avalanche_field",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/broken_ski_slope/avalanche_field.tscn"
+    },
+    {
+      "npc_id": "lift_cable_frozen_instructor",
+      "context": "OneTimeEncounter",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "lift_cable",
+      "sub_area": "midway_station",
+      "roles": ["QuestGiver"],
+      "scene_path": "res://scenes/encounters/lift_cable_frozen_instructor.tscn"
+    },
+    {
+      "npc_id": "lift_cable_bandit_duel",
+      "context": "OneTimeEncounter",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "lift_cable",
+      "sub_area": "mid_cable",
+      "roles": ["Combat"],
+      "scene_path": "res://scenes/encounters/lift_cable_bandit_duel.tscn"
+    },
+    {
+      "npc_id": "reel_eye_doreen",
+      "context": "Overworld",
+      "region_id": "drive_in_theater",
+      "screen_x": 0,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "screen_tower",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/reel_eye_doreen.tscn"
+    },
+    {
+      "npc_id": "the_manager",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "concession_stand",
+      "leg_id": "",
+      "sub_area": "concession_stand",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/drive_in_theater/concession_stand.tscn"
+    },
+    {
+      "npc_id": "the_reel_king",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 2,
+      "screen_y": 1,
+      "poi_id": "park_boss_arena",
+      "leg_id": "",
+      "sub_area": "park_boss_arena",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/drive_in_theater/park_boss_arena.tscn"
+    },
+    {
+      "npc_id": "the_projectionist",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "projection_booth",
+      "leg_id": "",
+      "sub_area": "projection_booth",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/drive_in_theater/projection_booth.tscn"
+    },
+    {
+      "npc_id": "splice_errand_boy",
+      "context": "Overworld",
+      "region_id": "drive_in_theater",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "projection_booth",
+      "roles": ["Ally"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/splice_errand_boy.tscn"
+    },
+    {
+      "npc_id": "wires",
+      "context": "Overworld",
+      "region_id": "drive_in_theater",
+      "screen_x": 1,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "lot_perimeter",
+      "roles": ["QuestGiver"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/wires.tscn"
+    },
+    {
+      "npc_id": "old_smoke",
+      "context": "OneTimeEncounter",
+      "region_id": "drive_in_theater",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "ticket_gatehouse",
+      "roles": ["Trader"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/old_smoke.tscn"
+    },
+    {
+      "npc_id": "stub_hand_riley",
+      "context": "Overworld",
+      "region_id": "drive_in_theater",
+      "screen_x": 0,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "burnt_cadillac_row",
+      "roles": ["Shopkeeper", "Gatekeeper"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/stub_hand_riley.tscn"
+    },
+    {
+      "npc_id": "bouncer_bryn",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "ticket_gatehouse",
+      "leg_id": "",
+      "sub_area": "ticket_gatehouse",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/drive_in_theater/ticket_gatehouse.tscn"
+    },
+    {
+      "npc_id": "pop_cart_kid",
+      "context": "Overworld",
+      "region_id": "drive_in_theater",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "concession_stand",
+      "roles": ["Shopkeeper", "Mobile"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/pop_cart_kid.tscn",
+      "mobile": true,
+      "mobile_schedule": [
+        {"screen_x": 1, "screen_y": 1, "time_window": "morning"},
+        {"screen_x": 1, "screen_y": 1, "time_window": "afternoon"},
+        {"screen_x": 1, "screen_y": 2, "time_window": "evening"},
+        {"screen_x": 1, "screen_y": 2, "time_window": "night"}
+      ]
+    },
+    {
+      "npc_id": "mop_and_bucket_maggs",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 2,
+      "screen_y": 2,
+      "poi_id": "restroom_block",
+      "leg_id": "",
+      "sub_area": "restroom_block",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/drive_in_theater/mop_and_bucket_maggs.tscn"
+    },
+    {
+      "npc_id": "the_pipe_bandit",
+      "context": "SideScrollerMission",
+      "region_id": "drive_in_theater",
+      "screen_x": 2,
+      "screen_y": 2,
+      "poi_id": "restroom_block",
+      "leg_id": "",
+      "sub_area": "restroom_block",
+      "roles": ["Boss"],
+      "scene_path": "res://scenes/levels/drive_in_theater/restroom_block.tscn"
+    },
+    {
+      "npc_id": "country_road_hitchhiker",
+      "context": "Leg",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "country_road",
+      "sub_area": "screen_2",
+      "roles": ["OneTimeEncounter"],
+      "scene_path": "res://scenes/npcs/country_road/country_road_hitchhiker.tscn"
+    },
+    {
+      "npc_id": "country_road_vendor",
+      "context": "Leg",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "country_road",
+      "sub_area": "screen_4",
+      "roles": ["OneTimeEncounter", "Shopkeeper"],
+      "scene_path": "res://scenes/npcs/country_road/country_road_vendor.tscn"
+    },
+    {
+      "npc_id": "country_road_managers_daughter",
+      "context": "Leg",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "country_road",
+      "sub_area": "screen_5",
+      "roles": ["OneTimeEncounter", "QuestGiver"],
+      "scene_path": "res://scenes/npcs/country_road/country_road_managers_daughter.tscn"
+    },
+    {
+      "npc_id": "diner_marge",
+      "context": "Leg",
+      "region_id": "",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "abandoned_diner",
+      "leg_id": "country_road",
+      "sub_area": "screen_3",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/country_road/diner_marge.tscn"
+    },
+    {
+      "npc_id": "uptown_tailor_mrs_finch",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Shopkeeper", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/uptown_tailor_mrs_finch.tscn"
+    },
+    {
+      "npc_id": "hatbox_gerald",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/city_center/hatbox_gerald.tscn"
+    },
+    {
+      "npc_id": "penny_the_flower_girl",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/penny_the_flower_girl.tscn"
+    },
+    {
+      "npc_id": "garden_hand_wilbur",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/garden_hand_wilbur.tscn"
+    },
+    {
+      "npc_id": "mulch_mary",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/mulch_mary.tscn"
+    },
+    {
+      "npc_id": "trowel_boy_sid",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "graveyard",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/trowel_boy_sid.tscn"
+    },
+    {
+      "npc_id": "barber_regulars_sal",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/barber_regulars_sal.tscn"
+    },
+    {
+      "npc_id": "lather_boy_denny",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/lather_boy_denny.tscn"
+    },
+    {
+      "npc_id": "straight_razor_phil",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/city_center/straight_razor_phil.tscn"
+    },
+    {
+      "npc_id": "inkwell_agnes",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/inkwell_agnes.tscn"
+    },
+    {
+      "npc_id": "press_boy_tommy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/city_center/press_boy_tommy.tscn"
+    },
+    {
+      "npc_id": "typesetter_ruth",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/typesetter_ruth.tscn"
+    },
+    {
+      "npc_id": "headline_hank",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Informant", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/headline_hank.tscn"
+    },
+    {
+      "npc_id": "antenna_jack",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": ["Ally", "Informant"],
+      "scene_path": "res://scenes/npcs/city_center/antenna_jack.tscn"
+    },
+    {
+      "npc_id": "dial_tone_vera",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": ["Ally"],
+      "scene_path": "res://scenes/npcs/city_center/dial_tone_vera.tscn"
+    },
+    {
+      "npc_id": "broadcast_billy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "radio_tower",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/city_center/broadcast_billy.tscn"
+    },
+    {
+      "npc_id": "stairwell_nora",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/stairwell_nora.tscn"
+    },
+    {
+      "npc_id": "radiator_clive",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/radiator_clive.tscn"
+    },
+    {
+      "npc_id": "clothesline_dot",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/clothesline_dot.tscn"
+    },
+    {
+      "npc_id": "fire_escape_freddy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/fire_escape_freddy.tscn"
+    },
+    {
+      "npc_id": "baker_wife_mabel",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Shopkeeper", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/baker_wife_mabel.tscn",
+      "rescue_event": {"enabled": true, "bandit_count": 3, "trigger": "first_visit"}
+    },
+    {
+      "npc_id": "sourdough_gus",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/sourdough_gus.tscn"
+    },
+    {
+      "npc_id": "crumb_counter_flo",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 2,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/city_center/crumb_counter_flo.tscn"
+    },
+    {
+      "npc_id": "soap_suds_patty",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/soap_suds_patty.tscn"
+    },
+    {
+      "npc_id": "dryer_sheet_dan",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/dryer_sheet_dan.tscn"
+    },
+    {
+      "npc_id": "quarter_slot_quinn",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "town_square",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/quarter_slot_quinn.tscn"
+    },
+    {
+      "npc_id": "iron_jaw_marcus",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": ["Ally", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/iron_jaw_marcus.tscn"
+    },
+    {
+      "npc_id": "speed_bag_rosa",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": ["Ally"],
+      "scene_path": "res://scenes/npcs/city_center/speed_bag_rosa.tscn"
+    },
+    {
+      "npc_id": "heavy_bag_hector",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/heavy_bag_hector.tscn"
+    },
+    {
+      "npc_id": "ringside_ref_louie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "cathedral_district",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/ringside_ref_louie.tscn"
+    },
+    {
+      "npc_id": "squatter_blind_mick",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/city_center/squatter_blind_mick.tscn"
+    },
+    {
+      "npc_id": "mattress_king_vince",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/mattress_king_vince.tscn"
+    },
+    {
+      "npc_id": "pipe_drip_nancy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant", "Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/pipe_drip_nancy.tscn"
+    },
+    {
+      "npc_id": "depot_foreman_gus",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Informant"],
+      "scene_path": "res://scenes/npcs/city_center/depot_foreman_gus.tscn",
+      "rescue_event": {"enabled": true, "bandit_count": 4, "trigger": "first_visit"}
+    },
+    {
+      "npc_id": "crate_stacker_leo",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/crate_stacker_leo.tscn"
+    },
+    {
+      "npc_id": "switch_track_wanda",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Ambient", "Informant"],
+      "scene_path": "res://scenes/npcs/city_center/switch_track_wanda.tscn"
+    },
+    {
+      "npc_id": "anchor_chain_al",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/anchor_chain_al.tscn"
+    },
+    {
+      "npc_id": "barnacle_bess",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/barnacle_bess.tscn"
+    },
+    {
+      "npc_id": "rope_coil_reggie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/rope_coil_reggie.tscn"
+    },
+    {
+      "npc_id": "hull_scraper_ned",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Ambient"],
+      "scene_path": "res://scenes/npcs/city_center/hull_scraper_ned.tscn"
+    },
+    {
+      "npc_id": "usher_graves",
+      "context": "SideScrollerMission",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "grand_opera_theater",
+      "leg_id": "",
+      "sub_area": "cultural_corridor",
+      "roles": ["Shopkeeper"],
+      "scene_path": "res://scenes/npcs/city_center/usher_graves.tscn"
+    },
+    {
+      "npc_id": "maestro_velluto",
+      "context": "SideScrollerMission",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 3,
+      "poi_id": "grand_opera_theater",
+      "leg_id": "",
+      "sub_area": "cultural_corridor",
+      "roles": ["Trainer", "KillTarget"],
+      "scene_path": "res://scenes/npcs/city_center/maestro_velluto.tscn"
+    },
+    {
+      "npc_id": "pawn_shop_owner",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "commercial",
+      "roles": ["Shopkeeper"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "dock_foreman",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "nightclub_singer",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 5,
+      "screen_y": 3,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "commercial",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "park_bench_gus",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "park",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "pigeon_lady_mae",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "park",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "jogger_rick",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "park",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "laundry_line_lil",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "stoop_kid_vinnie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "mailman_murray",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 1,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "curtain_twitch_nora",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "fence_painter_doug",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "gossip_queen_betty",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 6,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "salt_wind_sal",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "crab_pot_charlie",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "net_mender_rosa",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 7,
+      "screen_y": 0,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "docks",
+      "roles": ["Shopkeeper"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "window_box_wendy",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "alley_cat_tony",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "trash_can_prophet",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 0,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "residential",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "neon_sign_nicky",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "commercial",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "hot_dog_hank",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "commercial",
+      "roles": ["Shopkeeper"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "flyer_girl_fiona",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 2,
+      "screen_y": 1,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "commercial",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "sewer_grate_grim",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "drain_rat_denny",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "tunnel_mouth_tess",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 4,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["QuestGiver"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "furnace_face_frank",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "grease_monkey_gina",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Shopkeeper"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "welding_mask_walt",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 3,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "industrial",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "puddle_drinker_pete",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["Ambient"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "manhole_mary",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["Informant"],
+      "scene_path": ""
+    },
+    {
+      "npc_id": "the_pipe_organ_kid",
+      "context": "Overworld",
+      "region_id": "city_center",
+      "screen_x": 4,
+      "screen_y": 5,
+      "poi_id": "",
+      "leg_id": "",
+      "sub_area": "sewer_district",
+      "roles": ["QuestGiver"],
+      "scene_path": ""
+    }
+  ]
+}

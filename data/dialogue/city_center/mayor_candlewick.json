@@ -1,0 +1,33 @@
+{
+  "npc_id": "mayor_candlewick",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Ah, a visitor! Welcome to our humble square."},
+        {"text": "I'm Mayor Candlewick. This town runs on good faith and hard work."}
+      ],
+      "choices": [
+        {"text": "Anything I can help with?", "next": "town_needs"},
+        {"text": "Nice town you have here.", "next": "pleasantries"}
+      ],
+      "priority": 0
+    },
+    "town_needs": {
+      "lines": [
+        {"text": "As a matter of fact, yes. The lamplighters have gone missing."},
+        {"text": "Without them, the square goes dark at night. Dangerous times."}
+      ],
+      "choices": [],
+      "effect": "start_quest_mayor_candlewick_lamplighters",
+      "priority": 1,
+      "condition": "quest_not_started_mayor_candlewick_lamplighters"
+    },
+    "pleasantries": {
+      "lines": [
+        {"text": "Why thank you. We do our best to keep things civil around here."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

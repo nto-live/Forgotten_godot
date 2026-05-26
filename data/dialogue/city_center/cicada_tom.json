@@ -1,0 +1,13 @@
+{
+  "npc_id": "cicada_tom",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Bzzzz. That's what I hear all day. The cicadas in my head."},
+        {"text": "They came with the summer and never left."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "gutter_prince_milo",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You want the real news? Forget the broadsheets. I know every gutter in this district."},
+        {"text": "Information ain't free, but I'll give you a taste."}
+      ],
+      "choices": [
+        {"text": "What have you heard?", "next": "rumor"},
+        {"text": "Maybe later.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "rumor": {
+      "lines": [
+        {"text": "Someone's been marking doors on the south side. Chalk crosses."},
+        {"text": "Means trouble's coming. Or already here."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

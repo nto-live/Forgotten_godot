@@ -1,0 +1,24 @@
+{
+  "npc_id": "nailbat_harvey",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You need muscle? I'm your man. Nobody messes with Harvey."},
+        {"text": "Just point me at the problem and stand back."}
+      ],
+      "choices": [
+        {"text": "I could use some backup.", "next": "offer"},
+        {"text": "Just passing through.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "offer": {
+      "lines": [
+        {"text": "Smart. You look like you get into trouble."},
+        {"text": "I'll keep an eye out. You need me, just holler."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "mildew_kate",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The damp gets into everything here. Clothes, walls, bones."},
+        {"text": "You get used to it. Eventually."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

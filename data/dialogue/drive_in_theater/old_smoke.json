@@ -1,0 +1,30 @@
+{
+  "npc_id": "old_smoke",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "One trade. That's all you get from Old Smoke."},
+        {"text": "I've got something rare. You want it or not?"}
+      ],
+      "choices": [
+        {"text": "What are you offering?", "next": "trade"},
+        {"text": "No thanks.", "next": "decline"}
+      ],
+      "priority": 0
+    },
+    "trade": {
+      "lines": [
+        {"text": "A fistful of stubs for something that'll save your hide later."},
+        {"text": "Done. Now Old Smoke vanishes."}
+      ],
+      "choices": [],
+      "effect": "drive_in_old_smoke_trade"
+    },
+    "decline": {
+      "lines": [
+        {"text": "Your loss. I won't be here again."}
+      ],
+      "choices": []
+    }
+  }
+}

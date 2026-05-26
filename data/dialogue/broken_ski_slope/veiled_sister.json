@@ -1,0 +1,23 @@
+{
+  "npc_id": "veiled_sister",
+  "conversations": {
+    "intro_lila_rescued": {
+      "lines": [
+        {"text": "You opened the wall. And you saved the girl in the ice."},
+        {"text": "The mountain remembers kindness. Take this blessing with you."}
+      ],
+      "choices": [],
+      "condition": "encounter_resolved_lila_in_the_ice",
+      "priority": 1
+    },
+    "intro_no_lila": {
+      "lines": [
+        {"text": "You opened the wall. But the girl in the crevasse..."},
+        {"text": "Some choices echo longer than others. Remember that."}
+      ],
+      "choices": [],
+      "condition": "!encounter_resolved_lila_in_the_ice",
+      "priority": 0
+    }
+  }
+}

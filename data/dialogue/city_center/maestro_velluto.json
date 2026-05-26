@@ -1,0 +1,59 @@
+{
+  "npc_id": "maestro_velluto",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The Maestro's eyes snap open. He stares at you as if waking from a dream."},
+        {"text": "'You... you can hear it? The resonance beneath everything?'"},
+        {"text": "'I have conducted for forty years. The orchestra left. The music did not.'"},
+        {"text": "'You are an opera man. I can see it in your stance, your breath control.'"},
+        {"text": "'Let me teach you something. A technique the old tenors used in war.'"}
+      ],
+      "choices": [
+        {"text": "Teach me.", "next": "teach"},
+        {"text": "Who are you?", "next": "backstory"}
+      ],
+      "priority": 0
+    },
+    "teach": {
+      "lines": [
+        {"text": "'Close your eyes. Feel the note building in your chest.'"},
+        {"text": "'Hold it. Let it swell. The crescendo is not about volume — it is about pressure.'"},
+        {"text": "'Now — release.'"},
+        {"text": "The air around you vibrates. You feel the technique settle into muscle memory."},
+        {"text": "Learned: Resonant Crescendo. Hold Operatic Scream to charge a devastating cone attack."}
+      ],
+      "choices": [],
+      "effect": "grant_ability_resonant_crescendo"
+    },
+    "backstory": {
+      "lines": [
+        {"text": "'I was the conductor of the Grand Opera. Forty seasons. Standing ovations every night.'"},
+        {"text": "'Then the fire came. The audience fled. The orchestra scattered.'"},
+        {"text": "'But the music — the music stayed in the walls. I hear it still.'"},
+        {"text": "'I will not leave until the final note resolves. But I can share what I know.'"}
+      ],
+      "choices": [
+        {"text": "Teach me the technique.", "next": "teach"},
+        {"text": "I'll leave you to your music.", "next": "farewell"}
+      ],
+      "priority": 0
+    },
+    "farewell": {
+      "lines": [
+        {"text": "'Come back when you are ready to listen. The crescendo waits for no one.'"}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "lore": {
+      "lines": [
+        {"text": "'Practice the crescendo, my boy. Let it build before you release.'"},
+        {"text": "'Every note matters. Every single one.'"},
+        {"text": "'The fire took the theater. It could not take the music.'"}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "npc_id": "lodge_keeper",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Welcome to the Lodge. We don't get many visitors since the Concierge went mad."},
+        {"text": "Sign the guestbook if you're staying. I've got supplies if you need them."}
+      ],
+      "choices": [
+        {"text": "Show me what you've got.", "next": "shop"},
+        {"text": "Tell me about the Concierge.", "next": "concierge_info"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Take what you need. Prices are fair."}
+      ],
+      "choices": [],
+      "effect": "open_shop_lodge_keeper"
+    },
+    "concierge_info": {
+      "lines": [
+        {"text": "Used to run this place proper. Then the cold got into his bones."},
+        {"text": "Now he stalks the upper floors. Won't let anyone past the second landing."}
+      ],
+      "choices": []
+    }
+  }
+}

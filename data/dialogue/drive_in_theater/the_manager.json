@@ -1,0 +1,30 @@
+{
+  "npc_id": "the_manager",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You think you can just walk into MY concession stand?"},
+        {"text": "I run this operation. Every snack, every stub — mine."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "the_manager_retreat": {
+      "lines": [
+        {"text": "Tch. You're tougher than you look."},
+        {"text": "But I'm not done. Not until my daughter's safe. We'll finish this later."}
+      ],
+      "choices": [],
+      "priority": 5
+    },
+    "phase_2": {
+      "lines": [
+        {"text": "My daughter told me about you. You helped her on the road."},
+        {"text": "Doesn't matter. This is still MY stand. Come at me for real this time."}
+      ],
+      "choices": [],
+      "condition": "encounter_resolved_country_road_managers_daughter",
+      "priority": 10
+    }
+  }
+}

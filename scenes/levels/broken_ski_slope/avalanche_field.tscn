@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://bss_avalanche_field_001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(32, 64)
+
+[node name="AvalancheField" type="Node2D"]
+
+[node name="Arena" type="Node2D" parent="."]
+
+[node name="BossSpawn" type="Marker2D" parent="Arena"]
+position = Vector2(480, 120)
+
+[node name="PlayerSpawn" type="Marker2D" parent="Arena"]
+position = Vector2(160, 200)
+
+[node name="TalismanGate" type="Area2D" parent="."]
+position = Vector2(64, 120)
+
+[node name="EntranceMarker" type="Marker2D" parent="."]
+position = Vector2(64, 200)
+
+[node name="ExitTrigger" type="Area2D" parent="."]
+position = Vector2(16, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTrigger"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="TileMap" type="TileMap" parent="."]

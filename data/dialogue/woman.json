@@ -1,0 +1,52 @@
+{
+  "npc_id": "woman",
+  "conversations": {
+    "greeting_hurt": {
+      "condition": "player_hp_below_50",
+      "priority": 10,
+      "lines": [
+        { "text": "Oh no, you're hurt! Let me help you.", "portrait": "woman_worry" },
+        { "text": "There... that should feel better.", "portrait": "woman_smile" }
+      ],
+      "effect": "heal_player",
+      "next": null
+    },
+    "cake_quest_complete": {
+      "condition": "has_item_FlourBag",
+      "priority": 9,
+      "lines": [
+        { "text": "You found the flour! Thank you so much!", "portrait": "woman_happy" },
+        { "text": "I'll bake something wonderful with this.", "portrait": "woman_smile" }
+      ],
+      "effect": "complete_cake_quest",
+      "next": null
+    },
+    "cake_quest_offer": {
+      "condition": "cake_quest_not_started",
+      "priority": 5,
+      "lines": [
+        { "text": "I've been wanting to bake something special.", "portrait": "woman_smile" },
+        { "text": "If you find some flour, bring it to me?", "portrait": "woman_hopeful" }
+      ],
+      "choices": [
+        { "text": "Sure, I'll keep an eye out.", "next": "cake_quest_accepted", "relationship": 1 },
+        { "text": "I'm busy.", "next": null, "relationship": -1 }
+      ]
+    },
+    "cake_quest_accepted": {
+      "lines": [
+        { "text": "Wonderful! I'll be here when you find it.", "portrait": "woman_happy" }
+      ],
+      "effect": "start_cake_quest",
+      "next": null
+    },
+    "greeting_default": {
+      "priority": 0,
+      "lines": [
+        { "text": "Hello darling, you look like you could use some rest.", "portrait": "woman_smile" },
+        { "text": "Be careful out there, Charlie.", "portrait": "woman_concern" }
+      ],
+      "next": null
+    }
+  }
+}

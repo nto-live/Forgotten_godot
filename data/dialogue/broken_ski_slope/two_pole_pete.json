@@ -1,0 +1,30 @@
+{
+  "npc_id": "two_pole_pete",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Hey kid! You move like a frozen deer out there."},
+        {"text": "Let old Pete teach you something. Dodge timing — it's all in the hips."}
+      ],
+      "choices": [
+        {"text": "Teach me.", "next": "training"},
+        {"text": "Maybe later.", "next": "decline"}
+      ],
+      "priority": 0
+    },
+    "training": {
+      "lines": [
+        {"text": "Good! Now watch my poles. When I swing left, you dodge right."},
+        {"text": "Three clean dodges and you've got it. Ready?"}
+      ],
+      "choices": [],
+      "effect": "start_training_dodge_timing"
+    },
+    "decline": {
+      "lines": [
+        {"text": "Suit yourself. I'll be here when you change your mind."}
+      ],
+      "choices": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_ice_cream_coroner",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Ice cream and autopsies. Two things that require a steady hand."},
+        {"text": "I do both. Don't ask which pays better."}
+      ],
+      "choices": [
+        {"text": "Seen anything strange lately?", "next": "strange"},
+        {"text": "I'll take a cone. Actually, never mind.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "strange": {
+      "lines": [
+        {"text": "Bodies coming in with no marks. No cause. Just... stopped."},
+        {"text": "Like someone flipped a switch inside them."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

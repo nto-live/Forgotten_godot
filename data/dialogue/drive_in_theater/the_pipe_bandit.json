@@ -1,0 +1,21 @@
+{
+  "npc_id": "the_pipe_bandit",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You found the key, huh? Doesn't mean you belong down here."},
+        {"text": "These pipes are MINE. The drainage map stays with me."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "defeated": {
+      "lines": [
+        {"text": "Bah... take the map. Fat lot of good it'll do you."},
+        {"text": "The drains run deeper than you think."}
+      ],
+      "choices": [],
+      "effect": "give_item_drainage_map"
+    }
+  }
+}

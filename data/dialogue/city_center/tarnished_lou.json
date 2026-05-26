@@ -1,0 +1,13 @@
+{
+  "npc_id": "tarnished_lou",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Used to shine like new copper. Now look at me."},
+        {"text": "The factory takes your shine, bit by bit."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_tin_deacon",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I preach to the machines. Someone has to tend their souls."},
+        {"text": "The gears grind, the pistons pray. I just translate."}
+      ],
+      "choices": [
+        {"text": "What do the machines say?", "next": "machine_prayer"},
+        {"text": "Carry on, Deacon.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "machine_prayer": {
+      "lines": [
+        {"text": "They say: feed us. Feed us iron, feed us coal, feed us hands."},
+        {"text": "The hungry ones are getting louder."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

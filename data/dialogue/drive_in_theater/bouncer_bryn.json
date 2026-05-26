@@ -1,0 +1,21 @@
+{
+  "npc_id": "bouncer_bryn",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "No ticket, no entry. That's the rule."},
+        {"text": "And since you don't HAVE a ticket... we do this the hard way."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "defeated": {
+      "lines": [
+        {"text": "Ugh... fine. You earned your stubs."},
+        {"text": "Fifty of 'em. Now get out of my gatehouse."}
+      ],
+      "choices": [],
+      "effect": "give_currency_ticket_stubs_50"
+    }
+  }
+}

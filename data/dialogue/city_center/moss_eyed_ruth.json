@@ -1,0 +1,24 @@
+{
+  "npc_id": "moss_eyed_ruth",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The moss grows on everything down here. Including me."},
+        {"text": "But it shows me things. The green sees what eyes can't."}
+      ],
+      "choices": [
+        {"text": "What does the moss show you?", "next": "vision"},
+        {"text": "That's unsettling.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "vision": {
+      "lines": [
+        {"text": "Paths. Hidden doors. Places where the walls are thin."},
+        {"text": "There's a chamber to the east that nobody's found yet. The moss knows."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

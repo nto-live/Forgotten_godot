@@ -1,0 +1,30 @@
+{
+  "npc_id": "reel_eye_doreen",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You got stubs? I got maps. Simple as that."},
+        {"text": "Doreen sees all from this tower. Every screen, every shadow."}
+      ],
+      "choices": [
+        {"text": "Show me what you've got.", "next": "shop"},
+        {"text": "What can you tell me about this place?", "next": "lore"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Stubs only, kid. No coins accepted here."}
+      ],
+      "choices": [],
+      "effect": "open_shop_reel_eye_doreen"
+    },
+    "lore": {
+      "lines": [
+        {"text": "Used to be a real theater. Families, popcorn, the works."},
+        {"text": "Now it's the Reel King's domain. He projects his madness on every screen."}
+      ],
+      "choices": []
+    }
+  }
+}

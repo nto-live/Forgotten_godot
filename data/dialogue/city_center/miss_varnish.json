@@ -1,0 +1,24 @@
+{
+  "npc_id": "miss_varnish",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Don't track mud on my steps. I just polished them."},
+        {"text": "You look like you need directions. Or a bath."}
+      ],
+      "choices": [
+        {"text": "Heard anything unusual?", "next": "gossip"},
+        {"text": "Sorry to bother you.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "gossip": {
+      "lines": [
+        {"text": "The lamplighter's been working double shifts. Says the dark's getting thicker."},
+        {"text": "I don't believe in superstition, but I lock my door earlier now."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

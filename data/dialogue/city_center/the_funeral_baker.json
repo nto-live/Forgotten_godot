@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_funeral_baker",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Different from the Mourning Baker, mind you. I bake the coffin cakes."},
+        {"text": "Shaped like little caskets. The children love them. Morbid little things."}
+      ],
+      "choices": [
+        {"text": "Heard anything from the gravediggers?", "next": "gravedigger_talk"},
+        {"text": "Unique specialty.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "gravedigger_talk": {
+      "lines": [
+        {"text": "They say the ground's been shifting. Graves settling wrong."},
+        {"text": "Some of the older plots are sinking. Or something's pushing up."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

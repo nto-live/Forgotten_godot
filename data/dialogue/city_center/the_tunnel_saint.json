@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_tunnel_saint",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I watch over the passage between worlds. The living and the dead."},
+        {"text": "There's work to be done below. Are you brave enough?"}
+      ],
+      "choices": [
+        {"text": "What needs doing?", "next": "quest_hook"},
+        {"text": "I'm not ready.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "quest_hook": {
+      "lines": [
+        {"text": "Something stirs in the tunnels beneath the graveyard."},
+        {"text": "The dead should rest. Make them rest again."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

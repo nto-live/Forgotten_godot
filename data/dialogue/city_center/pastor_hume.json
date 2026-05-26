@@ -1,0 +1,24 @@
+{
+  "npc_id": "pastor_hume",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Blessings upon you, child. I am Pastor Hume."},
+        {"text": "The square may look peaceful, but darkness stirs beneath the cobblestones."}
+      ],
+      "choices": [
+        {"text": "What kind of darkness?", "next": "darkness_info"},
+        {"text": "Thank you, Pastor.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "darkness_info": {
+      "lines": [
+        {"text": "There's a man who calls himself a priest — but serves no god I recognize."},
+        {"text": "Be wary of Father Mercyless. His sermons carry a price."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

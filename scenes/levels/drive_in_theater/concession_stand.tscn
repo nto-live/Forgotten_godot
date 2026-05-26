@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://dit_concession_stand_001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(32, 64)
+
+[node name="ConcessionStand" type="Node2D"]
+
+[node name="LevelRoot" type="Node2D" parent="."]
+
+[node name="Floor1" type="Node2D" parent="LevelRoot"]
+position = Vector2(0, 480)
+
+[node name="Floor2" type="Node2D" parent="LevelRoot"]
+position = Vector2(0, 240)
+
+[node name="Floor3" type="Node2D" parent="LevelRoot"]
+position = Vector2(0, 0)
+
+[node name="BossRoom" type="Node2D" parent="LevelRoot"]
+position = Vector2(640, 0)
+
+[node name="EntranceMarker" type="Marker2D" parent="."]
+position = Vector2(64, 600)
+
+[node name="ExitTrigger" type="Area2D" parent="."]
+position = Vector2(16, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTrigger"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="TileMap" type="TileMap" parent="."]

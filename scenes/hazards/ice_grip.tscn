@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://hazard_ice_grip_001"]
+
+[ext_resource type="Script" path="res://scripts/hazards/ice_grip.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grip"]
+size = Vector2(32, 32)
+
+[node name="IceGrip" type="Area2D"]
+script = ExtResource("1_script")
+escape_window = 2.0
+fail_damage = 3
+required_hold_time = 0.3
+max_hold_time = 0.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_grip")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.5, 0.7, 1.0, 0.7)

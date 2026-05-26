@@ -1,0 +1,24 @@
+{
+  "npc_id": "little_gloria_gold_gun",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Don't let the size fool you. This gun's real. And so am I."},
+        {"text": "I guard the tower. Nothing gets past Gloria."}
+      ],
+      "choices": [
+        {"text": "Can I count on your help?", "next": "alliance"},
+        {"text": "Noted. I'll stay clear.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "alliance": {
+      "lines": [
+        {"text": "You seem alright. If trouble comes, find me here."},
+        {"text": "I don't miss. Ever."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://encounter_bandit_duel_001"]
+
+[ext_resource type="Script" path="res://scripts/encounters/lift_cable_bandit_duel.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(16, 96)
+
+[node name="LiftCableBanditDuel" type="Node2D"]
+script = ExtResource("1_script")
+bandit_count = 2
+interaction_range = 24.0
+
+[node name="TriggerArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea"]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="RetreatBlocker" type="StaticBody2D" parent="."]
+position = Vector2(-48, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RetreatBlocker"]
+shape = SubResource("RectangleShape2D_blocker")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -12)

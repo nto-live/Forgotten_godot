@@ -1,0 +1,13 @@
+{
+  "npc_id": "daisy_chain_rick",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Making chains. Daisy chains, anchor chains, whatever chains."},
+        {"text": "It's all links in the end, isn't it?"}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://the_tunnel_saint01"]
+
+[ext_resource type="Script" path="res://scripts/npc/city_center/the_tunnel_saint.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/woman_npc.png" id="2_sprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_the_tunnel_saint"]
+size = Vector2(16, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_the_tunnel_saint"]
+radius = 24.0
+
+[node name="TheTunnelSaint" type="CharacterBody2D" groups=["npc"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+presence_context = 0
+roles = ["QuestGiver"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_the_tunnel_saint")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_the_tunnel_saint")

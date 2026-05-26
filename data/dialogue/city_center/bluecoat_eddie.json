@@ -1,0 +1,24 @@
+{
+  "npc_id": "bluecoat_eddie",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Evening. Officer Eddie, town patrol."},
+        {"text": "Keep your nose clean and we won't have problems."}
+      ],
+      "choices": [
+        {"text": "Seen anything suspicious?", "next": "patrol_report"},
+        {"text": "Understood, officer.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "patrol_report": {
+      "lines": [
+        {"text": "There's been movement near the old fountain after curfew."},
+        {"text": "Could be nothing. Could be trouble. I'm watching it."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

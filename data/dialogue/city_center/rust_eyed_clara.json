@@ -1,0 +1,13 @@
+{
+  "npc_id": "rust_eyed_clara",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "My eyes turned this colour from the foundry dust. Doctor says it's permanent."},
+        {"text": "At least I can see in the dark now. Silver linings."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

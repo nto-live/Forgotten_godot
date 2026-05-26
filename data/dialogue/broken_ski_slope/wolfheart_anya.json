@@ -1,0 +1,32 @@
+{
+  "npc_id": "wolfheart_anya",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "...You're not one of them. Good."},
+        {"text": "I've been tracking a wolf pack through here. They scattered when the bandits moved in."}
+      ],
+      "choices": [
+        {"text": "Share a ration with her.", "next": "recruit", "condition": "has_item_HealthPotion"},
+        {"text": "Good luck with that.", "next": "depart"}
+      ],
+      "priority": 0
+    },
+    "recruit": {
+      "lines": [
+        {"text": "...You'd share your food? In this cold?"},
+        {"text": "Alright. I'll watch your back. The wolves can wait."}
+      ],
+      "choices": [],
+      "effect": "recruit_ally_wolfheart_anya"
+    },
+    "depart": {
+      "lines": [
+        {"text": "Figured as much. Everyone's out for themselves up here."},
+        {"text": "Don't come looking for me again."}
+      ],
+      "choices": [],
+      "effect": "mark_encounter_resolved_wolfheart_anya"
+    }
+  }
+}

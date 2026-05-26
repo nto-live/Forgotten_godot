@@ -1,0 +1,30 @@
+{
+  "npc_id": "tilt_the_lifty",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Heh, you look frozen stiff. Name's Tilt."},
+        {"text": "I run the chairlift — well, what's left of it. Tickets ain't free though."}
+      ],
+      "choices": [
+        {"text": "I need a chairlift ticket.", "next": "shop"},
+        {"text": "What happened to this place?", "next": "lore"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Smart move. Saves your legs on the climb."}
+      ],
+      "choices": [],
+      "effect": "open_shop_tilt_the_lifty"
+    },
+    "lore": {
+      "lines": [
+        {"text": "Avalanche took out half the slope years back. Nobody rebuilt."},
+        {"text": "Now it's just bandits, ice, and whatever's living in the crevasse."}
+      ],
+      "choices": []
+    }
+  }
+}

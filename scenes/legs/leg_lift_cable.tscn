@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://leg_lift_cable_001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_north"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_south"]
+size = Vector2(64, 32)
+
+[node name="LegRoot" type="Node2D"]
+
+[node name="EntranceMarkers" type="Node2D" parent="."]
+
+[node name="entrance_north" type="Marker2D" parent="EntranceMarkers"]
+position = Vector2(160, 64)
+
+[node name="entrance_south" type="Marker2D" parent="EntranceMarkers"]
+position = Vector2(160, 3776)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Encounters" type="Node2D" parent="."]
+
+[node name="POIs" type="Node2D" parent="."]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="CableWires" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.2)
+
+[node name="MountainFace" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.4)
+
+[node name="CloudLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.5, 0.6)
+
+[node name="TileMap" type="TileMap" parent="."]
+
+[node name="ExitTriggers" type="Node2D" parent="."]
+
+[node name="exit_north" type="Area2D" parent="ExitTriggers"]
+position = Vector2(160, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTriggers/exit_north"]
+shape = SubResource("RectangleShape2D_exit_north")
+
+[node name="exit_south" type="Area2D" parent="ExitTriggers"]
+position = Vector2(160, 3808)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTriggers/exit_south"]
+shape = SubResource("RectangleShape2D_exit_south")

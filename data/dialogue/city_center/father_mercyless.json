@@ -1,0 +1,34 @@
+{
+  "npc_id": "father_mercyless",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Come closer, child. Father Mercyless hears all confessions."},
+        {"text": "Every soul in this square carries a burden. Let me... lighten yours."}
+      ],
+      "choices": [
+        {"text": "What do you want in return?", "next": "price"},
+        {"text": "I don't trust you.", "next": "distrust"}
+      ],
+      "priority": 0
+    },
+    "price": {
+      "lines": [
+        {"text": "Want? I want nothing but your devotion."},
+        {"text": "Bring me a token from the old chapel, and I'll share what I know about the darkness beneath."}
+      ],
+      "choices": [],
+      "effect": "start_quest_father_mercyless_chapel_token",
+      "priority": 1,
+      "condition": "quest_not_started_father_mercyless_chapel_token"
+    },
+    "distrust": {
+      "lines": [
+        {"text": "Smart. Trust is a currency best spent carefully."},
+        {"text": "But you'll be back. They always come back."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

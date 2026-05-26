@@ -1,0 +1,13 @@
+{
+  "npc_id": "rustwater_abe",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The water down here tastes like iron. Like blood, almost."},
+        {"text": "I've been drinking it for years. Hasn't killed me yet."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "npc_id": "stub_hand_riley",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Stubs. You got 'em, I sell 'em. Riley's the name."},
+        {"text": "Everything in this lot runs on stubs. Don't forget it."}
+      ],
+      "choices": [
+        {"text": "Let me see your stock.", "next": "shop"},
+        {"text": "How do I get more stubs?", "next": "info"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Browse away. Stubs only, no exceptions."}
+      ],
+      "choices": [],
+      "effect": "open_shop_stub_hand_riley"
+    },
+    "info": {
+      "lines": [
+        {"text": "Beat the gatehouse bouncer — Bryn drops a fat stack."},
+        {"text": "Or scrounge 'em off the ground. Your call."}
+      ],
+      "choices": []
+    }
+  }
+}

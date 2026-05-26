@@ -1,0 +1,13 @@
+{
+  "npc_id": "patchwork_minnie",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Every patch on this coat is from someone who's gone."},
+        {"text": "I wear them so they're not forgotten. It gets heavy."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

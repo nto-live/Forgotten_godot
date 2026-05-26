@@ -1,0 +1,14 @@
+{
+  "npc_id": "the_static_twins",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "We finish each other's—"},
+        {"text": "—sentences. Always have."},
+        {"text": "The radio tower hums and we hum with it."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

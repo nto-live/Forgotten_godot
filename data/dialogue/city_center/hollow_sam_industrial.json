@@ -1,0 +1,13 @@
+{
+  "npc_id": "hollow_sam_industrial",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Don't mind me. I'm just... here."},
+        {"text": "Been standing in this spot so long I forgot why I came."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

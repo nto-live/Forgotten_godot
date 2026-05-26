@@ -1,0 +1,27 @@
+{
+  "npc_id": "lila_in_the_ice",
+  "conversations": {
+    "first_visit": {
+      "lines": [
+        {"text": "H-help... I'm stuck. The ice won't break."},
+        {"text": "There's something below — a crawler. It froze me here as bait."},
+        {"text": "Take this lock of my hair. If I don't make it... remember me."}
+      ],
+      "choices": [],
+      "effect": "give_item_lila_lock_of_hair",
+      "condition": "!encounter_resolved_frost_crawler",
+      "priority": 0
+    },
+    "rescue": {
+      "lines": [
+        {"text": "You came back! And the crawler...?"},
+        {"text": "It's dead? Then the ice is weakening. Help me — pull!"},
+        {"text": "Thank you. I won't forget this."}
+      ],
+      "choices": [],
+      "effect": "mark_encounter_resolved_lila_in_the_ice",
+      "condition": "encounter_resolved_frost_crawler",
+      "priority": 1
+    }
+  }
+}

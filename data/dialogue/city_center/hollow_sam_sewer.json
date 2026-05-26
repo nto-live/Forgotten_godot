@@ -1,0 +1,24 @@
+{
+  "npc_id": "hollow_sam_sewer",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You again. Or is this the first time? Hard to tell down here."},
+        {"text": "The tunnels play tricks. Time moves different in the dark."}
+      ],
+      "choices": [
+        {"text": "What do you know about these tunnels?", "next": "tunnel_info"},
+        {"text": "Stay safe, Sam.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "tunnel_info": {
+      "lines": [
+        {"text": "They go deeper than anyone built them. Older than the city."},
+        {"text": "Something lives at the bottom. I've heard it breathing."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "father_coal",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I watch from the spire. Nothing moves in this district without my knowing."},
+        {"text": "When the shooting starts, stay low. I'll handle the rest from up high."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "brickboy_lenn",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Yo. Name's Lenn. They call me Brickboy on account of my fists."},
+        {"text": "You look like you could use some backup out there."}
+      ],
+      "choices": [
+        {"text": "Want to team up?", "next": "ally_offer"},
+        {"text": "Maybe later.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "ally_offer": {
+      "lines": [
+        {"text": "Sure thing. Just say the word and I'll come swinging."},
+        {"text": "Nobody messes with Brickboy's crew."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

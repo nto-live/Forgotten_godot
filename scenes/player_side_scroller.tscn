@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqm1plyr001"]
+
+[ext_resource type="Script" path="res://scripts/player/player_side_scroller.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/core/player_stats.gd" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/player/player_combat.gd" id="3_combat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(10, 22)
+
+[node name="PlayerSideScroller" type="CharacterBody2D" groups=["player"]]
+collision_layer = 1
+collision_mask = 12
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+target_position = Vector2(0, 4)
+collision_mask = 4
+
+[node name="LadderCheck" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="LadderCheckShape" type="CollisionShape2D" parent="LadderCheck"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="PlayerStats" type="Node" parent="."]
+script = ExtResource("2_stats")
+
+[node name="PlayerCombat" type="Node2D" parent="."]
+script = ExtResource("3_combat")
+
+[node name="MeleeHitbox" type="Area2D" parent="PlayerCombat"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="FirePoint" type="Marker2D" parent="PlayerCombat"]
+position = Vector2(10, -12)

@@ -1,0 +1,89 @@
+# Godot 4+ specific ignores
+.godot/
+*.import
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Godot exports
+*.exe
+*.pck
+*.zip
+export_presets.cfg
+
+# AI / IDE tools
+.kiro/
+.cursor/
+.aider*
+.copilot/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Build / temp
+*.tmp
+*.log
+*.bak
+*.obj
+*.cache
+
+# MIDI source files (large, copyrighted, converted to OGG for use)
+audio/midi/
+*.mid
+*.midi
+
+# OGG audio files (large music library)
+*.ogg
+
+# Conversion scripts & artifacts
+convert_log.txt
+convert_manifest.txt
+convert_all_midi.ps1
+remove_copyrighted.ps1
+test_midi_hang.ps1
+md5_to_paths.json
+
+# Godot run/debug output
+fs_stderr.txt
+fs_stdout.txt
+godot_log.txt
+godot_stderr.txt
+godot_stdout.txt
+
+# Android export
+*.apk
+*.aab
+.gradle/
+android/
+
+# Web export
+*.wasm
+
+# C# / .NET (if using Godot C#)
+bin/
+obj/
+*.csproj.user
+*.sln.user
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/

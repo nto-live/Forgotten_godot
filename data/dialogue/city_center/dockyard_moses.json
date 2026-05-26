@@ -1,0 +1,24 @@
+{
+  "npc_id": "dockyard_moses",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I've worked these docks since before you were born."},
+        {"text": "Got a job needs doing, if you've got the stomach for it."}
+      ],
+      "choices": [
+        {"text": "What kind of job?", "next": "quest_hook"},
+        {"text": "Not right now.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "quest_hook": {
+      "lines": [
+        {"text": "Cargo went missing from Pier Seven. Third time this month."},
+        {"text": "Find out who's taking it and there's coin in it for you."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

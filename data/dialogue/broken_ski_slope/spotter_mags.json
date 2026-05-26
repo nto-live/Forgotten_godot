@@ -1,0 +1,20 @@
+{
+  "npc_id": "spotter_mags",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Another climber? You won't make it past me."},
+        {"text": "This tower is mine. The rifle is mine. Everything up here is MINE."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "defeated": {
+      "lines": [
+        {"text": "Heh... good shot, kid. Take the rifle. You earned it."}
+      ],
+      "choices": [],
+      "effect": "give_item_sniper_rifle"
+    }
+  }
+}

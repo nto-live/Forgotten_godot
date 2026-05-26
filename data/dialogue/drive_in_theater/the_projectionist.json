@@ -1,0 +1,21 @@
+{
+  "npc_id": "the_projectionist",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You shouldn't be up here. The booth is sacred ground."},
+        {"text": "Every frame I splice keeps the King's vision alive."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "defeated": {
+      "lines": [
+        {"text": "The film... it's unwinding..."},
+        {"text": "Take the reel. But know this — the Manager's daughter is out on the road. Find her."}
+      ],
+      "choices": [],
+      "effect": "give_item_lost_film_reel"
+    }
+  }
+}

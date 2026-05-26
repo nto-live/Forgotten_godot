@@ -1,0 +1,48 @@
+{
+  "npc_id": "usher_graves",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "An ancient man in a moth-eaten tuxedo peers through the ticket booth glass."},
+        {"text": "'Ticket, sir? No? Well, the show must go on regardless.'"},
+        {"text": "'I have a few things for sale. Souvenirs, you might say.'"}
+      ],
+      "choices": [
+        {"text": "Show me what you have.", "next": "shop"},
+        {"text": "What happened to this place?", "next": "history"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "'Take your pick. Intermission won't last forever.'"}
+      ],
+      "choices": [],
+      "effect": "open_shop_usher_graves"
+    },
+    "history": {
+      "lines": [
+        {"text": "'Fire. Years ago. Took the balconies, the curtains, most of the seats.'"},
+        {"text": "'But the lobby held. And I held with it.'"},
+        {"text": "'Sometimes I hear music from below the stage. Probably just the pipes.'"}
+      ],
+      "choices": [
+        {"text": "Below the stage?", "next": "hint_basement"},
+        {"text": "Let me see your wares.", "next": "shop"}
+      ],
+      "priority": 0
+    },
+    "hint_basement": {
+      "lines": [
+        {"text": "'The orchestra pit. Sealed off after the fire. Health and safety, they said.'"},
+        {"text": "'But between you and me — I've seen the trapdoor move on its own.'"},
+        {"text": "'Clear out the riffraff on the stage and maybe you'll find a way down.'"}
+      ],
+      "choices": [
+        {"text": "I'll check it out.", "next": ""},
+        {"text": "Show me your shop first.", "next": "shop"}
+      ],
+      "priority": 0
+    }
+  }
+}

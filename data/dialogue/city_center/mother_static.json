@@ -1,0 +1,24 @@
+{
+  "npc_id": "mother_static",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The airwaves carry more than music, child."},
+        {"text": "I listen to the frequencies others can't hear. The tower speaks."}
+      ],
+      "choices": [
+        {"text": "What does it say?", "next": "broadcast"},
+        {"text": "Interesting. Goodbye.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "broadcast": {
+      "lines": [
+        {"text": "Numbers. Names. Coordinates of places that don't exist on any map."},
+        {"text": "Someone is broadcasting from below. From deep below."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

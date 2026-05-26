@@ -1,0 +1,14 @@
+{
+  "npc_id": "buried_cadillac",
+  "conversations": {
+    "examine": {
+      "lines": [
+        {"text": "A Cadillac, half-buried in snow and ice. The chrome still gleams faintly."},
+        {"text": "Someone drove this up here before the road collapsed. It's not going anywhere now."},
+        {"text": "The license plate reads: 'SLOPE-1'. A relic of better days."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

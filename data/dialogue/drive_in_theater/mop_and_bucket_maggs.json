@@ -1,0 +1,30 @@
+{
+  "npc_id": "mop_and_bucket_maggs",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "You made it past the lock? Impressive."},
+        {"text": "Maggs keeps this restroom running. Need supplies?"}
+      ],
+      "choices": [
+        {"text": "Show me what you have.", "next": "shop"},
+        {"text": "What's down here?", "next": "lore"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Cleaning supplies double as weapons if you're creative. Stubs only."}
+      ],
+      "choices": [],
+      "effect": "open_shop_mop_and_bucket_maggs"
+    },
+    "lore": {
+      "lines": [
+        {"text": "The Pipe Bandit's been holed up in the back. Nasty piece of work."},
+        {"text": "Watch the drains — he floods 'em when he's angry."}
+      ],
+      "choices": []
+    }
+  }
+}

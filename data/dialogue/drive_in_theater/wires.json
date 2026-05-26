@@ -1,0 +1,40 @@
+{
+  "npc_id": "wires",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "They call me Wires. I keep the perimeter fence humming."},
+        {"text": "Got a motor here — projector motor. Fell off the cable years back."}
+      ],
+      "choices": [
+        {"text": "I need that motor.", "next": "quest"},
+        {"text": "Tell me about the perimeter.", "next": "lore"}
+      ],
+      "priority": 0
+    },
+    "quest": {
+      "lines": [
+        {"text": "Sure, but nothing's free. Clear the rats from my junction box first."},
+        {"text": "Come back when it's done and the motor's yours."}
+      ],
+      "choices": [],
+      "effect": "quest_start_wires_junction_box"
+    },
+    "quest_complete": {
+      "lines": [
+        {"text": "Clean as a whistle. Here — the projector motor, as promised."}
+      ],
+      "choices": [],
+      "condition": "quest_complete_wires_junction_box",
+      "effect": "give_item_lift_cable_projector_motor",
+      "priority": 10
+    },
+    "lore": {
+      "lines": [
+        {"text": "Perimeter's the only thing keeping the lot from spilling into the road."},
+        {"text": "Country Road's out west. Dangerous stretch if you're not ready."}
+      ],
+      "choices": []
+    }
+  }
+}

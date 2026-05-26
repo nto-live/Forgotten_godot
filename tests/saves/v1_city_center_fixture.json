@@ -1,0 +1,82 @@
+{
+	"version": 1,
+	"timestamp": "2026-06-10T09:45:12",
+
+	"player": {
+		"level": 4,
+		"xp": 65,
+		"xp_to_next_level": 200,
+		"life": 14,
+		"max_life": 16,
+		"ammo": 12,
+		"max_ammo": 28,
+		"cash": 340,
+		"inventory": ["flour_bag", "health_potion", "rusty_key"],
+		"has_flour_bag": true,
+		"equipped_weapon": "brass_knuckles",
+		"has_machine_gun": false,
+		"machine_gun_ammo": 0
+	},
+
+	"overworld": {
+		"player_position": { "x": 256.0, "y": 192.0 },
+		"player_grid_cell": { "col": 2, "row": 1 },
+		"cleared_pois": ["0_1", "1_0", "2_3"],
+		"poi_threat_levels": {
+			"0_1": 0.0,
+			"1_0": 0.0,
+			"2_3": 0.0,
+			"3_2": 1.5,
+			"4_1": 2.0,
+			"5_3": 1.8
+		}
+	},
+
+	"quests": {
+		"conversation_history": {
+			"pawn_shop_owner": ["intro", "flour_request"],
+			"nightclub_singer": ["intro"]
+		},
+		"quests": {
+			"cake_quest": "active"
+		},
+		"dog_adopted": true,
+		"sabbatical_triggered": false,
+		"sabbatical_complete": false,
+		"woman_kidnapped": false,
+		"woman_dead": false
+	},
+
+	"relationships": {
+		"woman": 2,
+		"pawn_shop_owner": 3,
+		"nightclub_singer": 1,
+		"dock_foreman": 0,
+		"cathedral_priest": 0
+	},
+
+	"sabbatical": {
+		"rare_items_found": ["rusty_key"],
+		"npc_milestones": ["pawn_shop_owner_trust"],
+		"piano_interaction": false,
+		"sabbatical_active": false,
+		"sabbatical_completed": false,
+		"pois_cleared": 3,
+		"pois_cleared_at_start": 0,
+		"monster_dog_unlocked": false
+	},
+
+	"dog": {
+		"adopted": true,
+		"phase": "puppy",
+		"pois_cleared_since_adopt": 2
+	},
+
+	"stats_tracking": {
+		"enemies_killed": 27,
+		"bosses_defeated": 1,
+		"deaths": 3,
+		"playtime_seconds": 2450.0,
+		"pois_cleared_total": 3
+	}
+}

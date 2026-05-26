@@ -1,0 +1,24 @@
+{
+  "npc_id": "choirboy_vincent",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I sing because the Marshal says so. But also because it feels right."},
+        {"text": "The music keeps bad things away. That's what they tell us."}
+      ],
+      "choices": [
+        {"text": "Do you believe that?", "next": "belief"},
+        {"text": "Keep singing, kid.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "belief": {
+      "lines": [
+        {"text": "I've seen what happens when we stop. Once was enough."},
+        {"text": "So yeah. I believe it."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

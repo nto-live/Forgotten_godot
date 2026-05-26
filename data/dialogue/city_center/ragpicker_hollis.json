@@ -1,0 +1,13 @@
+{
+  "npc_id": "ragpicker_hollis",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "One man's rubbish is another man's livelihood."},
+        {"text": "You'd be surprised what people throw away."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

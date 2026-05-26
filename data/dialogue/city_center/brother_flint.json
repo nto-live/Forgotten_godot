@@ -1,0 +1,13 @@
+{
+  "npc_id": "brother_flint",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The cathedral walls remember what the congregation has forgotten."},
+        {"text": "Ask your questions, traveler. I've read every stone in this place."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

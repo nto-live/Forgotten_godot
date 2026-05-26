@@ -1,0 +1,24 @@
+{
+  "npc_id": "deputy_mire",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Marshal's out on patrol. I'm holding things down here."},
+        {"text": "You need something, you talk to me first."}
+      ],
+      "choices": [
+        {"text": "Any trouble lately?", "next": "trouble_info"},
+        {"text": "I'll be on my way.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "trouble_info": {
+      "lines": [
+        {"text": "Nothing I can't handle. But keep your eyes open near the south end."},
+        {"text": "Folks been hearing strange sounds after dark."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

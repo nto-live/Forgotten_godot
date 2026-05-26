@@ -1,0 +1,14 @@
+{
+  "npc_id": "whisper_anne",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "..."},
+        {"text": "She barely speaks above a whisper. You lean in to hear."},
+        {"text": "...the walls have ears... be careful what you say aloud..."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

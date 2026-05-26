@@ -1,0 +1,13 @@
+{
+  "npc_id": "the_marble_kid",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Wanna play marbles? I've got the best collection in school."},
+        {"text": "Found a weird one yesterday. It glows when nobody's looking."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

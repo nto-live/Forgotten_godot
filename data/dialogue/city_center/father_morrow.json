@@ -1,0 +1,31 @@
+{
+  "npc_id": "father_morrow",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Welcome to St. Brassus, child. The bells haven't rung in weeks."},
+        {"text": "I sell what blessings I can spare. Take what you need."}
+      ],
+      "choices": [
+        {"text": "Show me what you have.", "next": "shop"},
+        {"text": "What happened to the bells?", "next": "bells_quest"}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "May these serve you well on the streets."}
+      ],
+      "choices": [],
+      "effect": "open_shop_father_morrow"
+    },
+    "bells_quest": {
+      "lines": [
+        {"text": "Benny used to ring them. Haven't seen him in days."},
+        {"text": "If you find him, tell him the congregation misses the sound."}
+      ],
+      "choices": [],
+      "effect": "start_quest_find_benny"
+    }
+  }
+}

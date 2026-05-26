@@ -1,0 +1,13 @@
+{
+  "npc_id": "biscuit_jane",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Fresh biscuits! Still warm from the oven."},
+        {"text": "Best you'll find this side of the canal."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

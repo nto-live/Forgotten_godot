@@ -1,0 +1,24 @@
+{
+  "npc_id": "rook_the_lamplighter",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Another lamp gone dark. Third one this week."},
+        {"text": "Something's snuffing them out. And it ain't the wind."}
+      ],
+      "choices": [
+        {"text": "What do you think it is?", "next": "theory"},
+        {"text": "Stay safe out there.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "theory": {
+      "lines": [
+        {"text": "I've seen shapes moving between the pools of light. Fast. Too fast."},
+        {"text": "Whatever it is, it doesn't like the flame."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

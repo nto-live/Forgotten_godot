@@ -1,0 +1,13 @@
+{
+  "npc_id": "rivet_jack",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Rivets in, rivets out. That's my whole life."},
+        {"text": "Hands like iron from twenty years on the line."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

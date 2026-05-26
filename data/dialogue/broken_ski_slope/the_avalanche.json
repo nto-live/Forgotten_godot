@@ -1,0 +1,31 @@
+{
+  "npc_id": "the_avalanche",
+  "conversations": {
+    "gate_no_talisman": {
+      "lines": [
+        {"text": "The wind howls with unnatural fury. The snow ahead moves like a living wall."},
+        {"text": "Without protection, stepping further would mean certain death."},
+        {"text": "You retreat to safety."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "gate_with_talisman": {
+      "lines": [
+        {"text": "The talisman pulses with warmth against your chest."},
+        {"text": "The snow parts — just enough. The Avalanche awaits."}
+      ],
+      "choices": [],
+      "priority": 1,
+      "condition": "has_item_AvalancheTalisman"
+    },
+    "defeated": {
+      "lines": [
+        {"text": "The storm breaks. Silence falls over the summit for the first time in years."},
+        {"text": "Beyond the settling snow, you see it — the Pine Wall. A path forward."}
+      ],
+      "choices": [],
+      "effect": "set_region_threat_white_broken_ski_slope"
+    }
+  }
+}

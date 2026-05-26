@@ -1,0 +1,13 @@
+{
+  "npc_id": "little_saint_kev",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "They call it screaming. I call it singing loud enough for God to hear."},
+        {"text": "Stand behind me when the trouble starts. My psalms hit harder than bullets."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

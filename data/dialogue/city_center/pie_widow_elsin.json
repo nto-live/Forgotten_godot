@@ -1,0 +1,13 @@
+{
+  "npc_id": "pie_widow_elsin",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Fresh from the oven, love. Each one baked with a little something extra."},
+        {"text": "Rosemary for courage, nightshade for your enemies. Choose wisely."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

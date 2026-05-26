@@ -1,0 +1,13 @@
+{
+  "npc_id": "sugar_finger_rae",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Sticky fingers, sticky business. I make sweets for the mourners."},
+        {"text": "Sugar helps the grief go down. That's what my nan said."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

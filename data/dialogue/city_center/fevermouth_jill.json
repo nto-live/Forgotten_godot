@@ -1,0 +1,24 @@
+{
+  "npc_id": "fevermouth_jill",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I talk too fast when the fever's on me. Can't help it."},
+        {"text": "But I see things clear. Clearer than most."}
+      ],
+      "choices": [
+        {"text": "What have you seen?", "next": "vision"},
+        {"text": "Get some rest.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "vision": {
+      "lines": [
+        {"text": "Ships coming in at night with no crew. No cargo manifest."},
+        {"text": "The harbourmaster looks the other way. Someone's paying him to."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_choir_marshal",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The choir answers to me. Every note, every breath."},
+        {"text": "We're more than singers. We're the first line of defence."}
+      ],
+      "choices": [
+        {"text": "Defence against what?", "next": "threat"},
+        {"text": "Impressive discipline.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "threat": {
+      "lines": [
+        {"text": "The things that come when the music stops."},
+        {"text": "As long as we sing, they stay in the shadows. So we never stop."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

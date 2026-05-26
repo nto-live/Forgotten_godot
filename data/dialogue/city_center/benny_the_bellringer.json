@@ -1,0 +1,13 @@
+{
+  "npc_id": "benny_the_bellringer",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Every bell I ring marks a soul saved. Every bullet I fire marks one damned."},
+        {"text": "I never miss. The bells taught me timing."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

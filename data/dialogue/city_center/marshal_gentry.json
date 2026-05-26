@@ -1,0 +1,51 @@
+{
+  "npc_id": "marshal_gentry",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Name's Gentry. I keep the peace around the square."},
+        {"text": "Lot of folks been losing things lately. Bandits on the road, I reckon."}
+      ],
+      "choices": [
+        {"text": "Need help finding something?", "next": "lost_and_found_start"},
+        {"text": "What's out on the road?", "next": "road_info"}
+      ],
+      "priority": 0
+    },
+    "lost_and_found_start": {
+      "lines": [
+        {"text": "Matter of fact, yes. My cart went missing on the country road."},
+        {"text": "Find it, bring it back, and I'll clear the way for you."}
+      ],
+      "choices": [],
+      "effect": "start_quest_marshal_gentry_lost_and_found",
+      "priority": 1,
+      "condition": "cake_quest_not_started"
+    },
+    "lost_and_found_active": {
+      "lines": [
+        {"text": "Any luck with my cart? The country road's east of the shipyard."}
+      ],
+      "choices": [],
+      "priority": 2,
+      "condition": "quest_active_marshal_gentry_lost_and_found"
+    },
+    "lost_and_found_complete": {
+      "lines": [
+        {"text": "You found it! Good work. The road's clear now — safe travels."}
+      ],
+      "choices": [],
+      "effect": "complete_quest_marshal_gentry_lost_and_found",
+      "priority": 3,
+      "condition": "has_item_marshal_cart"
+    },
+    "road_info": {
+      "lines": [
+        {"text": "Country road leads to an old drive-in theater. Rough crowd out there."},
+        {"text": "Don't go without preparation. And watch for crows."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

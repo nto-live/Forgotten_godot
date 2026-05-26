@@ -1,0 +1,13 @@
+{
+  "npc_id": "bell_choir_annie",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I used to throw hymnals at the choirboys. Now I throw knives at worse."},
+        {"text": "Need a hand? I've got six blades and perfect pitch."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

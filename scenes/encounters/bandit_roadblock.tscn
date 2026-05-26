@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://encounter_bandit_roadblock_001"]
+
+[ext_resource type="Script" path="res://scripts/encounters/bandit_roadblock.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
+size = Vector2(16, 128)
+
+[node name="BanditRoadblock" type="Node2D"]
+script = ExtResource("1_script")
+roadblock_id = "mountain_road_bandit_roadblock"
+bandit_count = 3
+threat_level = 2
+
+[node name="TriggerArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(-40, 0)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Barrier" type="StaticBody2D" parent="."]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier"]
+shape = SubResource("RectangleShape2D_barrier")
+
+[node name="Sprite2D" type="Sprite2D" parent="Barrier"]
+modulate = Color(0.6, 0.3, 0.1, 1.0)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(80, 0)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120, 0)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(160, 0)

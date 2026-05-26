@@ -1,0 +1,24 @@
+{
+  "npc_id": "choirboy_cain",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "They kicked me out of the school choir. Said my voice was wrong."},
+        {"text": "But Mother Static says my frequency is perfect. For other things."}
+      ],
+      "choices": [
+        {"text": "What other things?", "next": "purpose"},
+        {"text": "Good luck, kid.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "purpose": {
+      "lines": [
+        {"text": "The tower needs voices to amplify its signal."},
+        {"text": "I sing into the antenna at midnight. The city listens, even if it doesn't know."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

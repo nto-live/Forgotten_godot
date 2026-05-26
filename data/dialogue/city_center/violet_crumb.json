@@ -1,0 +1,24 @@
+{
+  "npc_id": "violet_crumb",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Oh! Hello there. I'm Violet — my father runs the bakery."},
+        {"text": "I see a lot from behind the counter, you know."}
+      ],
+      "choices": [
+        {"text": "What have you seen?", "next": "gossip"},
+        {"text": "Nice to meet you, Violet.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "gossip": {
+      "lines": [
+        {"text": "The mayor's been meeting someone after hours. Cloaked figure."},
+        {"text": "And the violinist? He wasn't always cracked. Something happened to him."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

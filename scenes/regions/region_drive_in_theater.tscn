@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://region_drive_in_theater_001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_west"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_north"]
+size = Vector2(64, 32)
+
+[node name="RegionDriveInTheater" type="Node2D"]
+
+[node name="ScreenGrid" type="Node2D" parent="."]
+
+[node name="Screen_0_0" type="Node2D" parent="ScreenGrid"]
+position = Vector2(0, 0)
+
+[node name="Screen_1_0" type="Node2D" parent="ScreenGrid"]
+position = Vector2(320, 0)
+
+[node name="Screen_2_0" type="Node2D" parent="ScreenGrid"]
+position = Vector2(640, 0)
+
+[node name="Screen_0_1" type="Node2D" parent="ScreenGrid"]
+position = Vector2(0, 240)
+
+[node name="Screen_1_1" type="Node2D" parent="ScreenGrid"]
+position = Vector2(320, 240)
+
+[node name="Screen_2_1" type="Node2D" parent="ScreenGrid"]
+position = Vector2(640, 240)
+
+[node name="Screen_0_2" type="Node2D" parent="ScreenGrid"]
+position = Vector2(0, 480)
+
+[node name="Screen_1_2" type="Node2D" parent="ScreenGrid"]
+position = Vector2(320, 480)
+
+[node name="Screen_2_2" type="Node2D" parent="ScreenGrid"]
+position = Vector2(640, 480)
+
+[node name="LegConnections" type="Node2D" parent="."]
+
+[node name="country_road_exit" type="Area2D" parent="LegConnections"]
+position = Vector2(320, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LegConnections/country_road_exit"]
+shape = SubResource("RectangleShape2D_exit_west")
+
+[node name="lift_cable_exit" type="Area2D" parent="LegConnections"]
+position = Vector2(0, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LegConnections/lift_cable_exit"]
+shape = SubResource("RectangleShape2D_exit_north")

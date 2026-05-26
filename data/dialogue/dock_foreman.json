@@ -1,0 +1,38 @@
+{
+  "npc_id": "dock_foreman",
+  "conversations": {
+    "smuggler_info": {
+      "condition": "relationship_dock_foreman_gte_3",
+      "priority": 10,
+      "lines": [
+        { "text": "Listen close. There's a shipment coming in tonight.", "portrait": "dock_foreman_whisper" },
+        { "text": "Smugglers Den, east side. Be careful.", "portrait": "dock_foreman_serious" }
+      ],
+      "choices": [
+        { "text": "I'll handle it.", "next": null, "relationship": 1 },
+        { "text": "Not my problem.", "next": null, "relationship": -1 }
+      ],
+      "effect": null,
+      "next": null
+    },
+    "greeting_respected": {
+      "condition": "relationship_dock_foreman_gte_2",
+      "priority": 5,
+      "lines": [
+        { "text": "Charlie! The boys respect what you've done for the docks.", "portrait": "dock_foreman_friendly" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    },
+    "greeting_default": {
+      "priority": 0,
+      "lines": [
+        { "text": "You don't look like you belong here, fancy man.", "portrait": "dock_foreman_gruff" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "npc_id": "coach_ironwell",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Discipline builds character. Pain builds strength."},
+        {"text": "These kids need both if they're going to survive this city."}
+      ],
+      "choices": [
+        {"text": "Survive?", "next": "warning"},
+        {"text": "Tough love, I see.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "warning": {
+      "lines": [
+        {"text": "This isn't a safe place to grow up. Never was."},
+        {"text": "The strong ones make it. The rest... well. That's why I push them."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

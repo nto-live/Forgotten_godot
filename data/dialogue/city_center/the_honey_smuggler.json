@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_honey_smuggler",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Psst. You didn't hear this from me."},
+        {"text": "The honey trade isn't what it seems. There's something in the jars."}
+      ],
+      "choices": [
+        {"text": "What's in the jars?", "next": "secret"},
+        {"text": "I don't want to know.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "secret": {
+      "lines": [
+        {"text": "Messages. Rolled up tight, sealed in wax, hidden in the honey."},
+        {"text": "Someone's running a whole network through the sweetshops."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "sable_june",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I draw pictures in my notebook. Mostly of things I see at night."},
+        {"text": "Teacher says I have an imagination. I say I have good eyes."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

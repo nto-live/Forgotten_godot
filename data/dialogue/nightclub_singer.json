@@ -1,0 +1,40 @@
+{
+  "npc_id": "nightclub_singer",
+  "conversations": {
+    "deep_conversation": {
+      "condition": "relationship_nightclub_singer_gte_4",
+      "priority": 10,
+      "lines": [
+        { "text": "Charlie, I think you could be more than this. All of this.", "portrait": "singer_sincere" },
+        { "text": "You have a gift. Don't let it die in the gutter with the rest of them.", "portrait": "singer_earnest" }
+      ],
+      "choices": [],
+      "effect": "register_sabbatical_Woman_DeepConversation",
+      "next": null
+    },
+    "opera_talk": {
+      "condition": "relationship_nightclub_singer_gte_2",
+      "priority": 5,
+      "lines": [
+        { "text": "You know, your voice... it's wasted on violence.", "portrait": "singer_thoughtful" },
+        { "text": "Have you ever thought about just... singing?", "portrait": "singer_hopeful" }
+      ],
+      "choices": [
+        { "text": "Sometimes.", "next": null, "relationship": 1 },
+        { "text": "Singing IS my violence.", "next": null, "relationship": 0 }
+      ],
+      "effect": null,
+      "next": null
+    },
+    "greeting_default": {
+      "priority": 0,
+      "lines": [
+        { "text": "Well well, if it isn't the singing mobster himself.", "portrait": "singer_flirty" },
+        { "text": "Buy a girl a drink?", "portrait": "singer_smile" }
+      ],
+      "choices": [],
+      "effect": null,
+      "next": null
+    }
+  }
+}

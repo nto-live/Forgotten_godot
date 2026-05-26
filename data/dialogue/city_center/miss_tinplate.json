@@ -1,0 +1,24 @@
+{
+  "npc_id": "miss_tinplate",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I teach arithmetic and survival. In this city, they're the same thing."},
+        {"text": "Count your coins, count your exits, count your enemies."}
+      ],
+      "choices": [
+        {"text": "Any enemies I should know about?", "next": "enemies"},
+        {"text": "Sound advice.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "enemies": {
+      "lines": [
+        {"text": "The ones who smile too wide. The ones who offer something for nothing."},
+        {"text": "In this district, generosity is always a trap."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

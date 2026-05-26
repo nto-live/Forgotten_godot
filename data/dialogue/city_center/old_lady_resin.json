@@ -1,0 +1,24 @@
+{
+  "npc_id": "old_lady_resin",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Come closer, child. These old eyes still see plenty."},
+        {"text": "I've lived in this district longer than the bricks have stood."}
+      ],
+      "choices": [
+        {"text": "What can you tell me?", "next": "wisdom"},
+        {"text": "Take care, ma'am.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "wisdom": {
+      "lines": [
+        {"text": "The walls remember things people forget. Listen to them."},
+        {"text": "There's a cellar on Picker's Lane that nobody goes near. For good reason."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

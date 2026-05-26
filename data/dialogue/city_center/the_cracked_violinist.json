@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_cracked_violinist",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "*A discordant melody drifts through the air...*"},
+        {"text": "Don't mind me. The music plays whether anyone listens or not."}
+      ],
+      "choices": [
+        {"text": "That's... an interesting tune.", "next": "music_talk"},
+        {"text": "*Walk away*", "next": ""}
+      ],
+      "priority": 0
+    },
+    "music_talk": {
+      "lines": [
+        {"text": "Interesting? Ha. It's the sound of this town rotting from the inside."},
+        {"text": "Every cracked note is a secret someone doesn't want told."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

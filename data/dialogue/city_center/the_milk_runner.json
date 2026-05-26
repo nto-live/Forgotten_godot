@@ -1,0 +1,13 @@
+{
+  "npc_id": "the_milk_runner",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Morning delivery! Out of the way, coming through!"},
+        {"text": "Bottles don't deliver themselves, you know."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

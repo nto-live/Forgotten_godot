@@ -1,0 +1,24 @@
+{
+  "npc_id": "the_breadline_baron",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "I feed the hungry. For a price, or a favour."},
+        {"text": "Everyone owes the Baron eventually."}
+      ],
+      "choices": [
+        {"text": "What kind of favour?", "next": "quest_hook"},
+        {"text": "I'll manage on my own.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "quest_hook": {
+      "lines": [
+        {"text": "There's a rat in my operation. Someone skimming from the bread stores."},
+        {"text": "Find them, and you eat free for a month."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

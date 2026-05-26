@@ -1,0 +1,36 @@
+{
+  "npc_id": "the_reel_king",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "WELCOME TO THE SHOW!"},
+        {"text": "Every seat is taken. Every reel is loaded. And YOU are the feature presentation."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "phase_2": {
+      "lines": [
+        {"text": "The audience demands MORE! Rise, my loyal viewers!"}
+      ],
+      "choices": [],
+      "priority": 5
+    },
+    "phase_3": {
+      "lines": [
+        {"text": "REELS AND AUDIENCE TOGETHER! The grand finale!"},
+        {"text": "No one leaves before the credits roll!"}
+      ],
+      "choices": [],
+      "priority": 10
+    },
+    "defeated": {
+      "lines": [
+        {"text": "The... projector... fades..."},
+        {"text": "Show's... over..."}
+      ],
+      "choices": [],
+      "effect": "set_region_threat_white_drive_in_theater"
+    }
+  }
+}

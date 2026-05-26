@@ -1,0 +1,13 @@
+{
+  "npc_id": "woman",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Just passing through. Don't mind me."},
+        {"text": "This neighbourhood used to be nicer, you know."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

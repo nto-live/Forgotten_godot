@@ -1,0 +1,14 @@
+{
+  "npc_id": "the_chapel_twins",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "We finish each other's—"},
+        {"text": "—sentences. And reloads."},
+        {"text": "Cross us and you'll catch fire from both sides of the nave."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

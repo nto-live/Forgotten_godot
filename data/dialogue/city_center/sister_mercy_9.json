@@ -1,0 +1,13 @@
+{
+  "npc_id": "sister_mercy_9",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Nine lives I've stitched back together on these streets. Nine mercies granted."},
+        {"text": "Stay close in a fight. I'll keep you breathing."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

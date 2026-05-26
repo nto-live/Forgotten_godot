@@ -1,0 +1,13 @@
+{
+  "npc_id": "the_cradle_rat",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Shh! I'm hiding. The sisters think I'm at vespers."},
+        {"text": "I see everything from up here. Everything."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

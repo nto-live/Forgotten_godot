@@ -1,0 +1,31 @@
+{
+  "npc_id": "the_broken_referee",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "*blows a silent whistle*"},
+        {"text": "Foul. Foul on everyone. The whole game's rigged."}
+      ],
+      "choices": [
+        {"text": "What game?", "next": "game_talk"},
+        {"text": "Are you alright?", "next": "concern"}
+      ],
+      "priority": 0
+    },
+    "game_talk": {
+      "lines": [
+        {"text": "THE game. Life. This town. All of it."},
+        {"text": "I used to call it fair. Now I just watch from the sidelines."}
+      ],
+      "choices": [],
+      "priority": 0
+    },
+    "concern": {
+      "lines": [
+        {"text": "Alright? Nobody's alright. But I appreciate you asking."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

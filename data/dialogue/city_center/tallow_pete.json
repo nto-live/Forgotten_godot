@@ -1,0 +1,13 @@
+{
+  "npc_id": "tallow_pete",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Candles. Get your candles here. Tallow, beeswax, whatever you need."},
+        {"text": "Burning through stock faster than I can render it these days."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "mister_soot",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Chimney sweep by trade. The soot's part of me now."},
+        {"text": "I've seen things up in those flues. Things that shouldn't be there."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

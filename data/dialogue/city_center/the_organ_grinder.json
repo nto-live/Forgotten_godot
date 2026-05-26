@@ -1,0 +1,13 @@
+{
+  "npc_id": "the_organ_grinder",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Turn the crank, out comes the tune. Simple as that."},
+        {"text": "The monkey's long gone, but the music stays."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

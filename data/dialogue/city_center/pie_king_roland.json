@@ -1,0 +1,13 @@
+{
+  "npc_id": "pie_king_roland",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Pies! Hot pies! Meat, potato, mystery — take your pick!"},
+        {"text": "They call me the King for a reason. Nobody makes 'em better."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

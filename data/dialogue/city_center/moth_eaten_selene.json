@@ -1,0 +1,24 @@
+{
+  "npc_id": "moth_eaten_selene",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "The moths come at night. They whisper things."},
+        {"text": "You think I'm mad? Maybe. But I know what I've heard."}
+      ],
+      "choices": [
+        {"text": "What do they say?", "next": "whispers"},
+        {"text": "I'll leave you be.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "whispers": {
+      "lines": [
+        {"text": "Names. They whisper names of people who'll be gone by morning."},
+        {"text": "Haven't heard yours yet. Count yourself lucky."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

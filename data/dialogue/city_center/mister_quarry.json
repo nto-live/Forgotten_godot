@@ -1,0 +1,13 @@
+{
+  "npc_id": "mister_quarry",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Stone dust in my lungs, gravel in my voice."},
+        {"text": "The quarry's closed but I still hear the hammers at night."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "npc_id": "pine_wall",
+  "conversations": {
+    "locked": {
+      "lines": [
+        {"text": "A wall of ancient pines blocks the path. Their roots are woven tight as iron."},
+        {"text": "Something powerful holds them in place. The mountain itself seems to resist passage."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}

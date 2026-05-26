@@ -1,0 +1,23 @@
+{
+  "npc_id": "the_crumb_butcher",
+  "conversations": {
+    "intro": {
+      "lines": [
+        {"text": "Fresh cuts, fair prices. What'll it be?"},
+        {"text": "Everything's local. Don't ask from where exactly."}
+      ],
+      "choices": [
+        {"text": "Show me what you've got.", "next": "shop"},
+        {"text": "Just browsing.", "next": ""}
+      ],
+      "priority": 0
+    },
+    "shop": {
+      "lines": [
+        {"text": "Take a look. Best selection on the docks."}
+      ],
+      "choices": [],
+      "priority": 0
+    }
+  }
+}
