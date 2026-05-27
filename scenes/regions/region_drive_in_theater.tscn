@@ -1,52 +1,43 @@
-[gd_scene load_steps=3 format=3 uid="uid://region_drive_in_theater_001"]
+[gd_scene load_steps=12 format=3 uid="uid://region_drive_in_theater_001"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_west"]
-size = Vector2(32, 64)
+[ext_resource type="PackedScene" uid="uid://bqm1over001" path="res://scenes/overworld.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_0_0_projection_booth.gd" id="2_s00"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_0_1_screen_tower.gd" id="3_s01"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_0_2_burnt_cadillac_row.gd" id="4_s02"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_1_0_lot_perimeter.gd" id="5_s10"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_1_1_concession_stand.gd" id="6_s11"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_1_2_car_lot_center.gd" id="7_s12"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_2_0_ticket_gatehouse.gd" id="8_s20"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_2_1_park_boss_arena.gd" id="9_s21"]
+[ext_resource type="Script" path="res://scripts/regions/drive_in_theater/screen_2_2_restroom_block.gd" id="10_s22"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_north"]
-size = Vector2(64, 32)
+[node name="Overworld" instance=ExtResource("1_base")]
 
-[node name="RegionDriveInTheater" type="Node2D"]
-
-[node name="ScreenGrid" type="Node2D" parent="."]
+[node name="ScreenGrid" type="Node2D" parent="." index="2"]
 
 [node name="Screen_0_0" type="Node2D" parent="ScreenGrid"]
-position = Vector2(0, 0)
-
-[node name="Screen_1_0" type="Node2D" parent="ScreenGrid"]
-position = Vector2(320, 0)
-
-[node name="Screen_2_0" type="Node2D" parent="ScreenGrid"]
-position = Vector2(640, 0)
+script = ExtResource("2_s00")
 
 [node name="Screen_0_1" type="Node2D" parent="ScreenGrid"]
-position = Vector2(0, 240)
-
-[node name="Screen_1_1" type="Node2D" parent="ScreenGrid"]
-position = Vector2(320, 240)
-
-[node name="Screen_2_1" type="Node2D" parent="ScreenGrid"]
-position = Vector2(640, 240)
+script = ExtResource("3_s01")
 
 [node name="Screen_0_2" type="Node2D" parent="ScreenGrid"]
-position = Vector2(0, 480)
+script = ExtResource("4_s02")
+
+[node name="Screen_1_0" type="Node2D" parent="ScreenGrid"]
+script = ExtResource("5_s10")
+
+[node name="Screen_1_1" type="Node2D" parent="ScreenGrid"]
+script = ExtResource("6_s11")
 
 [node name="Screen_1_2" type="Node2D" parent="ScreenGrid"]
-position = Vector2(320, 480)
+script = ExtResource("7_s12")
+
+[node name="Screen_2_0" type="Node2D" parent="ScreenGrid"]
+script = ExtResource("8_s20")
+
+[node name="Screen_2_1" type="Node2D" parent="ScreenGrid"]
+script = ExtResource("9_s21")
 
 [node name="Screen_2_2" type="Node2D" parent="ScreenGrid"]
-position = Vector2(640, 480)
-
-[node name="LegConnections" type="Node2D" parent="."]
-
-[node name="country_road_exit" type="Area2D" parent="LegConnections"]
-position = Vector2(320, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LegConnections/country_road_exit"]
-shape = SubResource("RectangleShape2D_exit_west")
-
-[node name="lift_cable_exit" type="Area2D" parent="LegConnections"]
-position = Vector2(0, 240)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LegConnections/lift_cable_exit"]
-shape = SubResource("RectangleShape2D_exit_north")
+script = ExtResource("10_s22")

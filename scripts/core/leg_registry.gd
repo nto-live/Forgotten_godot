@@ -41,6 +41,28 @@ const FALLBACK_LEGS: Array[Dictionary] = [
 		"source_region": "broken_ski_slope",
 		"dest_region": "drive_in_theater",
 		"unlock_condition": "has_item_lift_cable_generator_part AND has_item_lift_cable_projector_motor"
+	},
+	{
+		"leg_id": "city_wasteland_pass",
+		"scene_path": "res://scenes/legs/leg_city_wasteland_pass.tscn",
+		"endpoints": [
+			{ "name": "entrance_west", "region": "city_center", "anchor": "random_city_entrance" },
+			{ "name": "entrance_east", "region": "wasteland", "anchor": "wasteland_border" }
+		],
+		"source_region": "city_center",
+		"dest_region": "wasteland",
+		"unlock_condition": ""
+	},
+	{
+		"leg_id": "wasteland_boss_pass",
+		"scene_path": "res://scenes/legs/leg_wasteland_boss_pass.tscn",
+		"endpoints": [
+			{ "name": "entrance_west", "region": "wasteland", "anchor": "wasteland_canyon" },
+			{ "name": "entrance_east", "region": "dilapidated_city", "anchor": "city_outskirts" }
+		],
+		"source_region": "wasteland",
+		"dest_region": "dilapidated_city",
+		"unlock_condition": "quest_complete_gatekeeper_boss"
 	}
 ]
 

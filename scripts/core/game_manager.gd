@@ -14,10 +14,78 @@ var current_region_id: String = "city_center"  ## Mirrors OverworldRegionManager
 var current_leg_id: String = ""  ## Mirrors LegManager
 var region_state: Dictionary = {}  ## Per-region state (threat_color, last_screen, etc.)
 var recruited_allies: Array[String] = []  ## List of recruited ally npc_ids
+var collected_overworld_items: Array[String] = [] ## List of collected overworld item IDs
+var collected_defensive_items: Array[String] = [] ## List of collected defensive item IDs
+
+var win_state: Dictionary = {
+	"kill_path_achieved": false,
+	"befriend_path_achieved": false
+}
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	# The engine's WndProc-level Alt+Enter handler can switch to exclusive
+	# fullscreen before GDScript runs. Connect to the window's size_changed
+	# signal for faster detection than _process polling.
+	get_window().size_changed.connect(_on_window_size_changed)
+	
+	# Verify PlaceDatabase loading
+	var test_place = PlaceDatabase.get_place(500)
+	print("[GameManager] Verification: Loaded Place #500: ", test_place)
+	var random_place = PlaceDatabase.get_random_place()
+	print("[GameManager] Verification: Random Place query: ", random_place)
+
+
+func _process(_delta: float) -> void:
+	# Safety net: the Godot engine's built-in Alt+Enter handler (WndProc level)
+	# switches to MODE_EXCLUSIVE_FULLSCREEN before GDScript can intercept it.
+	# Exclusive fullscreen crashes the Vulkan/D3D12 driver on some GPUs.
+	# Downgrade to borderless fullscreen immediately if detected.
+	var window := get_window()
+	if window and window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		window.mode = Window.MODE_FULLSCREEN
+
+
+func _force_borderless_fullscreen() -> void:
+	var window := get_window()
+	if window and window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		window.mode = Window.MODE_FULLSCREEN
+
+
+func _notification(what: int) -> void:
+	# Catch the window focus-in that happens after the WndProc Alt+Enter switch.
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		var window := get_window()
+		if window and window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+			window.mode = Window.MODE_FULLSCREEN
+
+
+func _input(event: InputEvent) -> void:
+	# Alt+Enter toggles fullscreen. Using _input (not _unhandled_input) so we
+	# catch it before GUI buttons consume Enter as ui_accept.
+	if event is InputEventKey and event.pressed and not event.echo:
+		if (event.keycode == KEY_ENTER or event.physical_keycode == KEY_ENTER) and event.alt_pressed:
+			call_deferred("_toggle_fullscreen")
+			get_viewport().set_input_as_handled()
+			return
+
+
+func _toggle_fullscreen() -> void:
+	var window := get_window()
+	if window.mode == Window.MODE_FULLSCREEN or window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		window.mode = Window.MODE_WINDOWED
+	else:
+		window.mode = Window.MODE_FULLSCREEN
+
+
+func _on_window_size_changed() -> void:
+	# Fires when the engine's WndProc switches to exclusive fullscreen.
+	# Downgrade immediately — this is faster than waiting for _process.
+	var window := get_window()
+	if window and window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN:
+		window.mode = Window.MODE_FULLSCREEN
 
 
 func _on_node_added(node: Node) -> void:
@@ -149,3 +217,25 @@ func set_region_threat_color(region_id: String, color: String) -> void:
 	if region_id not in region_state:
 		region_state[region_id] = {}
 	region_state[region_id]["threat_color"] = color
+
+
+# --- Win Conditions & Endings ---
+
+func check_befriend_condition() -> bool:
+	## Checks if player relationship with final maestro is bonded (value >= 5)
+	var relationship_value := RelationshipTracker.get_relationship("final_maestro")
+	return relationship_value >= 5
+
+
+func trigger_kill_ending() -> void:
+	## Triggers the combat defeat win path
+	win_state["kill_path_achieved"] = true
+	save_progress()
+	change_scene("res://scenes/endings/ending_kill.tscn")
+
+
+func trigger_befriend_ending() -> void:
+	## Triggers the social befriend win path
+	win_state["befriend_path_achieved"] = true
+	save_progress()
+	change_scene("res://scenes/endings/ending_befriend.tscn")

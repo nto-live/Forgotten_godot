@@ -3,7 +3,9 @@ extends Node
 ## See docs/design/save-system.md for the complete schema.
 
 const SAVE_PATH := "user://savegame.json"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
+
+var destroyer_broken := false
 
 
 # ---------------------------------------------------------------------------
@@ -46,6 +48,9 @@ func save_game() -> void:
 		"recruited_allies": _gather_recruited_allies(),
 		"vehicle_state": _gather_vehicle_state(),
 		"dead_npcs": _gather_dead_npcs(),
+		"destroyer_broken": destroyer_broken,
+		"achievements": AchievementManager.get_save_data() if has_node("/root/AchievementManager") else {},
+		"win_state": _gather_win_state(),
 	}
 	
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -68,8 +73,9 @@ func _gather_player_data(stats: PlayerStats) -> Dictionary:
 		"max_ammo": stats.max_ammo,
 		"cash": stats.cash,
 		"inventory": stats.inventory.duplicate(),
+		"abilities": stats.abilities.duplicate(),
 		"has_flour_bag": stats.has_flour_bag,
-		"equipped_weapon": "brass_knuckles",
+		"equipped_weapon": stats.equipped_weapon if "equipped_weapon" in stats else "fists",
 		"has_machine_gun": sabbatical.machine_gun_unlocked if sabbatical else false,
 		"machine_gun_ammo": sabbatical.machine_gun_ammo if sabbatical else 0,
 	}
@@ -81,6 +87,12 @@ func _gather_overworld_data() -> Dictionary:
 		"player_grid_cell": {"col": 0, "row": 0},
 		"cleared_pois": [],
 		"poi_threat_levels": {},
+		"collected_overworld_items": GameManager.collected_overworld_items.duplicate(),
+		"collected_defensive_items": GameManager.collected_defensive_items.duplicate(),
+		"wasteland_entrance_screen": {
+			"col": GameManager.get_meta("wasteland_entrance_screen").x if GameManager.has_meta("wasteland_entrance_screen") else 0,
+			"row": GameManager.get_meta("wasteland_entrance_screen").y if GameManager.has_meta("wasteland_entrance_screen") else 2
+		}
 	}
 	
 	# Try to get overworld state from the current scene
@@ -307,6 +319,12 @@ func load_game() -> void:
 	_apply_recruited_allies(data.get("recruited_allies", []))
 	_apply_vehicle_state(data.get("vehicle_state", {}))
 	_apply_dead_npcs(data.get("dead_npcs", []))
+	destroyer_broken = data.get("destroyer_broken", false)
+	_apply_win_state(data.get("win_state", {}))
+	
+	if has_node("/root/AchievementManager") and data.has("achievements"):
+		get_node("/root/AchievementManager").load_save_data(data.get("achievements", {}))
+
 
 
 func _apply_player_data(player_data: Dictionary) -> void:
@@ -327,12 +345,20 @@ func _apply_player_data(player_data: Dictionary) -> void:
 	stats.max_ammo = player_data.get("max_ammo", GameConfig.INITIAL_MAX_AMMO)
 	stats.cash = player_data.get("cash", 0)
 	stats.has_flour_bag = player_data.get("has_flour_bag", false)
+	if "equipped_weapon" in player_data:
+		stats.equipped_weapon = player_data["equipped_weapon"]
 	
 	# Inventory — handle both Array and typed array
 	var inv = player_data.get("inventory", [])
 	stats.inventory.clear()
 	for item in inv:
 		stats.inventory.append(str(item))
+	
+	# Abilities — restore from save file
+	var ab_list = player_data.get("abilities", [])
+	stats.abilities.clear()
+	for ab in ab_list:
+		stats.abilities.append(str(ab))
 	
 	# Machine gun state
 	var sabbatical := _get_sabbatical_node()
@@ -342,6 +368,23 @@ func _apply_player_data(player_data: Dictionary) -> void:
 
 
 func _apply_overworld_data(overworld_data: Dictionary) -> void:
+	# Restore random city entrance screen
+	if overworld_data.has("wasteland_entrance_screen"):
+		var ent_data = overworld_data["wasteland_entrance_screen"]
+		GameManager.set_meta("wasteland_entrance_screen", Vector2i(int(ent_data.get("col", 0)), int(ent_data.get("row", 2))))
+
+	# Restore collected overworld items
+	var collected = overworld_data.get("collected_overworld_items", [])
+	GameManager.collected_overworld_items.clear()
+	for item_id in collected:
+		GameManager.collected_overworld_items.append(str(item_id))
+
+	# Restore collected defensive items
+	var def_collected = overworld_data.get("collected_defensive_items", [])
+	GameManager.collected_defensive_items.clear()
+	for item_id in def_collected:
+		GameManager.collected_defensive_items.append(str(item_id))
+
 	# Restore threat levels to BanditInvasion
 	var threat_levels: Dictionary = overworld_data.get("poi_threat_levels", {})
 	for key in threat_levels.keys():
@@ -496,6 +539,22 @@ func _apply_dead_npcs(dead_npcs_data: Array) -> void:
 			rescue_mgr.dead_npcs.append(str(npc_id))
 
 
+func _gather_win_state() -> Dictionary:
+	var game_mgr = get_node_or_null("/root/GameManager")
+	if game_mgr and "win_state" in game_mgr:
+		return game_mgr.win_state.duplicate()
+	return {
+		"kill_path_achieved": false,
+		"befriend_path_achieved": false
+	}
+
+
+func _apply_win_state(win_data: Dictionary) -> void:
+	var game_mgr = get_node_or_null("/root/GameManager")
+	if game_mgr and "win_state" in game_mgr:
+		game_mgr.win_state = win_data.duplicate()
+
+
 # ---------------------------------------------------------------------------
 # Version Migration
 # ---------------------------------------------------------------------------
@@ -585,9 +644,13 @@ func _migrate_save(data: Dictionary) -> Dictionary:
 			data["vehicle_state"] = { "active_vehicles": [], "destroyed_cars": [], "respawn_timers": {} }
 		data["version"] = 2
 	
-	# Future migrations go here:
-	# if version < 3:
-	#     ...
+	if version < 3:
+		if not data.has("win_state"):
+			data["win_state"] = {
+				"kill_path_achieved": false,
+				"befriend_path_achieved": false
+			}
+		data["version"] = 3
 	
 	return data
 

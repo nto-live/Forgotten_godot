@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://leg_country_road_001"]
+[gd_scene load_steps=4 format=3 uid="uid://leg_country_road_001"]
+
+[ext_resource type="Script" path="res://scripts/level/leg_controller.gd" id="1_controller"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit_west"]
 size = Vector2(32, 64)
@@ -7,6 +9,7 @@ size = Vector2(32, 64)
 size = Vector2(32, 64)
 
 [node name="LegRoot" type="Node2D"]
+script = ExtResource("1_controller")
 
 [node name="EntranceMarkers" type="Node2D" parent="."]
 

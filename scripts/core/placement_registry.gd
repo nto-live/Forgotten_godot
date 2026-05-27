@@ -9,7 +9,7 @@ extends Node
 const DATA_PATH := "res://data/npcs/placement.json"
 
 ## Valid presence context values accepted from the JSON data.
-const VALID_CONTEXTS: Array[String] = ["Overworld", "SideScrollerMission", "OneTimeEncounter"]
+const VALID_CONTEXTS: Array[String] = ["Overworld", "SideScrollerMission", "OneTimeEncounter", "Leg"]
 
 ## npc_id -> { context, region_id, screen_x, screen_y, poi_id, leg_id, sub_area, roles, scene_path }
 var placements: Dictionary = {}
@@ -20,6 +20,96 @@ var resolved_encounters: Dictionary = {}
 
 func _ready() -> void:
 	_load_from_json()
+	_generate_procedural_placements()
+
+
+func _generate_procedural_placements() -> void:
+	var rng := RandomNumberGenerator.new()
+	
+	# Generate 1000 procedural NPCs
+	for i in range(1, 1001):
+		var npc_id := "proc_npc_%d" % i
+		rng.seed = hash(npc_id)
+		
+		# Roles: Ambient, Shopkeeper, QuestGiver, Cursed
+		var role_roll := rng.randf()
+		var roles: Array = []
+		var context := "Overworld"
+		
+		if role_roll < 0.60:
+			roles.append("Ambient")
+		elif role_roll < 0.80:
+			roles.append("Shopkeeper")
+		elif role_roll < 0.95:
+			roles.append("QuestGiver")
+		else:
+			roles.append("Cursed")
+		
+		# Context: 80% Overworld, 20% SideScrollerMission
+		if rng.randf() < 0.2:
+			context = "SideScrollerMission"
+			
+		# Distribute across regions: 50% city_center, 15% broken_ski_slope, 15% drive_in_theater, 10% wasteland, 10% dilapidated_city
+		var reg_roll := rng.randf()
+		var region_id := "city_center"
+		var max_col := 7
+		var max_row := 5
+		
+		if reg_roll < 0.50:
+			region_id = "city_center"
+			max_col = 7
+			max_row = 5
+		elif reg_roll < 0.65:
+			region_id = "broken_ski_slope"
+			max_col = 3
+			max_row = 2
+		elif reg_roll < 0.80:
+			region_id = "drive_in_theater"
+			max_col = 2
+			max_row = 2
+		elif reg_roll < 0.90:
+			region_id = "wasteland"
+			max_col = 3
+			max_row = 2
+		else:
+			region_id = "dilapidated_city"
+			max_col = 3
+			max_row = 3
+			
+		var col := rng.randi_range(0, max_col)
+		var row := rng.randi_range(0, max_row)
+		
+		var record := {
+			"npc_id": npc_id,
+			"context": context,
+			"region_id": region_id,
+			"screen_x": col,
+			"screen_y": row,
+			"poi_id": "poi_proc_%d" % (i % 10),
+			"leg_id": "",
+			"sub_area": "",
+			"roles": roles,
+			"scene_path": "res://scripts/npc/procedural_npc.gd",
+			"mobile_schedule": [],
+		}
+		placements[npc_id] = record
+		
+	# The 1001st NPC is the Destroyer!
+	var destroyer_id := "proc_npc_destroyer"
+	var dest_record := {
+		"npc_id": destroyer_id,
+		"context": "Overworld",
+		"region_id": "city_center",
+		"screen_x": 4,
+		"screen_y": 4,
+		"poi_id": "",
+		"leg_id": "",
+		"sub_area": "",
+		"roles": ["Destroyer"],
+		"scene_path": "res://scripts/npc/procedural_npc.gd",
+		"mobile_schedule": [],
+	}
+	placements[destroyer_id] = dest_record
 
 
 # ---------------------------------------------------------------------------

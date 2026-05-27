@@ -23,6 +23,22 @@
       "scene_path": "res://scenes/regions/region_drive_in_theater.tscn",
       "palette": "faded_suburban",
       "default_threat_color": "orange"
+    },
+    {
+      "region_id": "wasteland",
+      "display_name": "Wastelands",
+      "grid_size": { "w": 4, "h": 3 },
+      "scene_path": "res://scenes/regions/region_wasteland.tscn",
+      "palette": "wasteland",
+      "default_threat_color": "orange"
+    },
+    {
+      "region_id": "dilapidated_city",
+      "display_name": "Dilapidated City",
+      "grid_size": { "w": 4, "h": 4 },
+      "scene_path": "res://scenes/regions/region_dilapidated_city.tscn",
+      "palette": "dilapidated",
+      "default_threat_color": "red"
     }
   ]
 }

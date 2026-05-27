@@ -37,6 +37,11 @@ var damage_bonus := 0
 var equipped_weapon_id := "fists"
 
 
+func _ready() -> void:
+	if GameManager.player_stats and "equipped_weapon" in GameManager.player_stats:
+		equip_weapon(GameManager.player_stats.equipped_weapon)
+
+
 func _process(delta: float) -> void:
 	if attack_cooldown > 0:
 		attack_cooldown -= delta

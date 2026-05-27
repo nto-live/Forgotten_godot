@@ -20,6 +20,25 @@ func _ready() -> void:
 	else:
 		randomize()
 	
+	# Upgrade difficulty dynamically based on overworld threat level
+	if GameManager.has_meta("last_poi_difficulty"):
+		var diff_str: String = GameManager.get_meta("last_poi_difficulty")
+		var diff_enum := LevelController.LevelDifficulty.EASY
+		match diff_str:
+			"easy": diff_enum = LevelController.LevelDifficulty.EASY
+			"medium": diff_enum = LevelController.LevelDifficulty.MEDIUM
+			"hard": diff_enum = LevelController.LevelDifficulty.HARD
+			"very_hard": diff_enum = LevelController.LevelDifficulty.VERY_HARD
+		
+		if GameManager.has_meta("last_poi_threat"):
+			var threat: float = GameManager.get_meta("last_poi_threat")
+			var tier_increase := int(threat / 1.5)
+			var new_diff_int := clampi(int(diff_enum) + tier_increase, 0, 3)
+			difficulty = new_diff_int as LevelController.LevelDifficulty
+			print("[LevelGenerator] Difficulty scaled by threat %f: Base=%s, Actual=%s" % [threat, diff_str, LevelController.LevelDifficulty.keys()[difficulty]])
+		else:
+			difficulty = diff_enum
+	
 	level_width = _get_level_width()
 	generate()
 
@@ -42,6 +61,7 @@ func generate() -> void:
 	_setup_level_controller()
 	_create_exit()
 	_create_pickups()
+	_spawn_side_scroller_npcs()
 	
 	# Music is handled by the AudioManager playlist — no per-level override needed.
 
@@ -751,8 +771,8 @@ func _setup_level_controller() -> void:
 	
 	var wave_data := _generate_waves()
 	
-	# Add boss wave at the end for medium+ difficulty
-	if difficulty >= LevelController.LevelDifficulty.MEDIUM:
+	# Add boss wave at the end for medium+ difficulty, OR always for the SEWER level (the final level type)
+	if difficulty >= LevelController.LevelDifficulty.MEDIUM or level_type == LevelController.LevelType.SEWER:
 		var boss_wave := _generate_boss_wave()
 		wave_data.append(boss_wave)
 	
@@ -927,7 +947,10 @@ func _generate_boss_wave() -> Dictionary:
 
 func create_boss_instance(boss_name: String) -> Node2D:
 	var boss := CharacterBody2D.new()
-	boss.set_script(load("res://scripts/enemy/boss_enemy.gd"))
+	if boss_name == "FINAL MAESTRO":
+		boss.set_script(load("res://scripts/bosses/final_maestro.gd"))
+	else:
+		boss.set_script(load("res://scripts/enemy/boss_enemy.gd"))
 	boss.name = "Boss"
 	boss.collision_layer = 2
 	boss.collision_mask = 4
@@ -1025,3 +1048,99 @@ func _create_defeat_screen() -> CanvasLayer:
 	vbox.add_child(menu)
 	
 	return defeat
+
+
+func _spawn_side_scroller_npcs() -> void:
+	if platform_positions.is_empty():
+		return
+		
+	var registry = get_node_or_null("/root/PlacementRegistry")
+	if registry == null:
+		return
+		
+	var current_reg := "city_center"
+	var region_mgr = get_node_or_null("/root/OverworldRegionManager")
+	if region_mgr and "current_region_id" in region_mgr:
+		current_reg = region_mgr.current_region_id
+	elif get_node_or_null("/root/GameManager") and "current_region_id" in get_node_or_null("/root/GameManager"):
+		current_reg = get_node_or_null("/root/GameManager").current_region_id
+		
+	var ss_npcs: Array = []
+	for npc_id in registry.placements:
+		var entry: Dictionary = registry.placements[npc_id]
+		if entry.get("context", "") == "SideScrollerMission":
+			var entry_reg: String = entry.get("region_id", "")
+			if entry_reg == "" or entry_reg == current_reg:
+				ss_npcs.append(entry)
+				
+	if ss_npcs.is_empty():
+		return
+		
+	print("[LevelGenerator] Spawning SideScrollerMission NPCs for region '%s' (found %d eligible NPCs)" % [current_reg, ss_npcs.size()])
+		
+	var rng_ss := RandomNumberGenerator.new()
+	rng_ss.seed = hash(level_type) + difficulty + seed_value
+	
+	var count := rng_ss.randi_range(1, 3)
+	for i in range(count):
+		var entry = ss_npcs[rng_ss.randi() % ss_npcs.size()]
+		var npc_id: String = entry.get("npc_id", "")
+		
+		var plat_idx := rng_ss.randi_range(1, platform_positions.size() - 1) if platform_positions.size() > 1 else 0
+		var plat_pos := platform_positions[plat_idx]
+		
+		var npc := CharacterBody2D.new()
+		npc.set_script(load("res://scripts/npc/procedural_npc.gd"))
+		npc.name = "NPC_" + npc_id
+		npc.position = Vector2(plat_pos.x, plat_pos.y - 16)
+		npc.collision_layer = 0
+		npc.collision_mask = 0
+		npc.add_to_group("npcs")
+		
+		var display_name: String = entry.get("npc_id", npc_id).capitalize()
+		npc.set("npc_name", display_name)
+		npc.set("npc_id", npc_id)
+		
+		# Placeholder Sprite2D (hidden — NPCAppearance draws the character)
+		var sprite := Sprite2D.new()
+		sprite.name = "Sprite2D"
+		sprite.visible = false
+		npc.add_child(sprite)
+		# Procedural appearance — unique look seeded from npc_id
+		var appearance_script := load("res://scripts/npc/npc_appearance.gd")
+		if appearance_script:
+			var appearance := Node2D.new()
+			appearance.set_script(appearance_script)
+			appearance.set("appearance_seed", hash(npc_id))
+			appearance.z_index = 4
+			npc.add_child(appearance)
+		
+		var name_label := Label.new()
+		name_label.text = display_name
+		name_label.add_theme_color_override("font_color", Color(1.0, 1.0, 0.8))
+		name_label.add_theme_font_size_override("font_size", 7)
+		name_label.position = Vector2(-20, -18)
+		name_label.z_index = 10
+		npc.add_child(name_label)
+		
+		var bubble := Label.new()
+		bubble.name = "SpeechBubble"
+		bubble.text = "💬"
+		bubble.add_theme_font_size_override("font_size", 10)
+		bubble.position = Vector2(6, -16)
+		bubble.z_index = 10
+		npc.add_child(bubble)
+		
+		var area := Area2D.new()
+		area.name = "InteractionArea"
+		area.collision_layer = 0
+		area.collision_mask = 1
+		npc.add_child(area)
+		
+		var col := CollisionShape2D.new()
+		var shape := CircleShape2D.new()
+		shape.radius = 28.0
+		col.shape = shape
+		area.add_child(col)
+		
+		add_child(npc)

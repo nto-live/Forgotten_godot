@@ -1,8 +1,55 @@
-[gd_scene load_steps=4 format=3 uid="uid://bqm1menu001"]
+[gd_scene load_steps=7 format=3 uid="uid://bqm1menu001"]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://dft77qm4rblr7" path="res://Assets/Decorations/parked_car.png" id="2_cadillac"]
 [ext_resource type="Texture2D" uid="uid://lpku8nj8ypnv" path="res://Assets/Sprites/Characters/charlie_overworld.png" id="3_charlie"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sheet"]
+bg_color = Color(0.93, 0.91, 0.87, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.7, 0.68, 0.65, 1)
+corner_radius_left_top = 2
+corner_radius_right_top = 8
+corner_radius_left_bottom = 12
+corner_radius_right_bottom = 4
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(3, 5)
+
+[sub_resource type="GDScript" id="GDScript_blood"]
+script/source = "extends RichTextLabel
+## Blood spray-paint effect — thick, goopy, wet blood look.
+## Letters slowly pulse between deep coagulated maroon and fresh arterial red.
+
+var _time: float = 0.0
+
+func _process(delta: float) -> void:
+	_time += delta
+	_update_blood()
+
+func _update_blood() -> void:
+	var word := \"FORGOTTEN\"
+	var bbcode := \"\"
+	for i in word.length():
+		# Slow, heavy pulse like blood oozing
+		var phase := _time * 0.6 + float(i) * 0.55
+		var pulse := (sin(phase) + 1.0) / 2.0
+		# Deep coagulated maroon to fresh wet blood red
+		var r := lerpf(0.35, 0.65, pulse)
+		var g := lerpf(0.0, 0.04, pulse)
+		var b := lerpf(0.02, 0.05, pulse)
+		var c := Color(r, g, b, 1.0)
+		var hex := c.to_html(false)
+		bbcode += \"[color=#\" + hex + \"]\" + word[i] + \"[/color]\"
+	text = \"[center]\" + bbcode + \"[/center]\"
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 14
+font_color = Color(0.5, 0.5, 0.5, 0.4)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -25,36 +72,273 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -150.0
-offset_top = 40.0
-offset_right = 150.0
-offset_bottom = 80.0
+offset_left = -80.0
+offset_top = 25.0
+offset_right = 80.0
+offset_bottom = 45.0
 text = "PROTECTION RACKET"
+label_settings = SubResource("LabelSettings_title")
 horizontal_alignment = 1
+
+[node name="WhiteSheet" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 12.0
+offset_right = 90.0
+offset_bottom = 68.0
+rotation = -0.06
+pivot_offset = Vector2(100, 28)
+theme_override_styles/panel = SubResource("StyleBoxFlat_sheet")
+
+[node name="SheetCrease1" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 3.0
+offset_right = 26.0
+offset_bottom = 53.0
+rotation = 0.04
+color = Color(0.84, 0.82, 0.79, 0.25)
+
+[node name="SheetCrease2" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 0.0
+offset_right = 71.0
+offset_bottom = 56.0
+rotation = -0.02
+color = Color(0.82, 0.80, 0.77, 0.3)
+
+[node name="SheetCrease3" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 2.0
+offset_right = 121.0
+offset_bottom = 54.0
+rotation = 0.05
+color = Color(0.85, 0.83, 0.80, 0.2)
+
+[node name="SheetCrease4" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 5.0
+offset_right = 161.0
+offset_bottom = 50.0
+rotation = -0.03
+color = Color(0.83, 0.81, 0.78, 0.18)
+
+[node name="CornerFold" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 42.0
+offset_right = 200.0
+offset_bottom = 56.0
+rotation = 0.15
+color = Color(0.86, 0.84, 0.80, 0.6)
+
+[node name="ForgottenLabel" type="RichTextLabel" parent="WhiteSheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = -5.0
+offset_bottom = -10.0
+rotation = 0.03
+bbcode_enabled = true
+text = "[center]FORGOTTEN[/center]"
+fit_content = false
+scroll_active = false
+autowrap_mode = 0
+script = SubResource("GDScript_blood")
+theme_override_font_sizes/normal_font_size = 16
+
+[node name="BloodDrip1" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 34.0
+offset_right = 33.0
+offset_bottom = 52.0
+color = Color(0.45, 0.02, 0.02, 0.8)
+
+[node name="BloodDrip2" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 35.0
+offset_right = 57.0
+offset_bottom = 56.0
+color = Color(0.50, 0.03, 0.03, 0.7)
+
+[node name="BloodDrip3" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 33.0
+offset_right = 89.0
+offset_bottom = 50.0
+color = Color(0.40, 0.01, 0.01, 0.75)
+
+[node name="BloodDrip4" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 36.0
+offset_right = 112.0
+offset_bottom = 56.0
+color = Color(0.48, 0.02, 0.03, 0.65)
+
+[node name="BloodDrip5" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 34.0
+offset_right = 143.0
+offset_bottom = 48.0
+color = Color(0.42, 0.02, 0.02, 0.7)
+
+[node name="BloodDrip6" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 35.0
+offset_right = 167.0
+offset_bottom = 53.0
+color = Color(0.52, 0.03, 0.03, 0.6)
+
+[node name="BloodPool1" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 62.0
+offset_bottom = 36.0
+color = Color(0.38, 0.01, 0.01, 0.5)
+
+[node name="BloodPool2" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 31.0
+offset_right = 138.0
+offset_bottom = 37.0
+color = Color(0.42, 0.02, 0.02, 0.45)
+
+[node name="Splat1" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 19.0
+offset_bottom = 12.0
+rotation = 0.3
+color = Color(0.85, 0.06, 0.06, 0.8)
+
+[node name="Splat2" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 5.0
+offset_right = 44.0
+offset_bottom = 9.0
+color = Color(0.9, 0.05, 0.05, 0.7)
+
+[node name="Splat3" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 10.0
+offset_right = 78.0
+offset_bottom = 13.0
+rotation = -0.2
+color = Color(0.82, 0.04, 0.04, 0.75)
+
+[node name="Splat4" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 6.0
+offset_right = 108.0
+offset_bottom = 10.0
+rotation = 0.5
+color = Color(0.88, 0.05, 0.05, 0.65)
+
+[node name="Splat5" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 9.0
+offset_right = 155.0
+offset_bottom = 12.0
+rotation = -0.4
+color = Color(0.85, 0.06, 0.06, 0.7)
+
+[node name="Splat6" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 7.0
+offset_right = 178.0
+offset_bottom = 11.0
+color = Color(0.9, 0.04, 0.04, 0.6)
+
+[node name="Splat7" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 63.0
+offset_bottom = 43.0
+rotation = 0.7
+color = Color(0.88, 0.05, 0.05, 0.75)
+
+[node name="Splat8" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 42.0
+offset_right = 134.0
+offset_bottom = 45.0
+rotation = -0.3
+color = Color(0.83, 0.06, 0.06, 0.7)
+
+[node name="Splat9" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 3.0
+offset_right = 97.0
+offset_bottom = 6.0
+color = Color(0.92, 0.04, 0.04, 0.55)
+
+[node name="SplatStreak1" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 18.0
+offset_right = 34.0
+offset_bottom = 20.0
+rotation = 0.15
+color = Color(0.87, 0.05, 0.05, 0.6)
+
+[node name="SplatStreak2" type="ColorRect" parent="WhiteSheet"]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 20.0
+offset_right = 165.0
+offset_bottom = 22.0
+rotation = -0.1
+color = Color(0.84, 0.04, 0.04, 0.55)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.42
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = -40.0
-offset_right = 60.0
+anchor_bottom = 0.42
+offset_left = -40.0
+offset_top = 5.0
+offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/separation = 4
 
 [node name="NewGameButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+custom_minimum_size = Vector2(70, 16)
 text = "New Game"
 
 [node name="ContinueButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+custom_minimum_size = Vector2(70, 16)
 text = "Continue"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-text = "Quit"
 
 [node name="CadillacSprite" type="TextureRect" parent="."]
 layout_mode = 1

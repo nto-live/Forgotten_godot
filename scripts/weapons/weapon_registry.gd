@@ -77,6 +77,49 @@ static func _ensure_init() -> void:
 		"reach_multiplier": 1.5,
 		"description": "Precise. Long range, high crit chance.",
 	})
+	
+	# --- 1001 Procedurally Generated Weapons ---
+	for i in range(1001):
+		var weapon_id := "proc_weapon_%d" % i
+		
+		var prefixes := ["Shadow", "Golden", "Rusty", "Vampiric", "Polished", "Cursed", "Heavy", "Light", "Silent", "Brutal", "Elite", "Grand", "Slick", "Raging", "Swift"]
+		var cores := ["Blade", "Pipe", "Bat", "Cane", "Iron", "Hammer", "Club", "Katana", "Sabre", "Scepter", "Axe", "Cleaver", "Staff"]
+		var suffixes := ["of Power", "of Agility", "of Fire", "of Storms", "of Doom", "of the Syndicate", "of the Don", "of the Underworld", "of Retribution", "of Frost"]
+		
+		# Generate a deterministic name based on index
+		var prefix: String = prefixes[i % prefixes.size()]
+		var core: String = cores[(i / prefixes.size()) % cores.size()]
+		var suffix: String = suffixes[(i / (prefixes.size() * cores.size())) % suffixes.size()]
+		var w_name := "%s %s %s" % [prefix, core, suffix]
+		
+		# Deterministic stats
+		var dmg := 2 + (i % 6)
+		var kb := 80.0 + float((i * 13) % 150)
+		var speed := 0.1 + float((i * 7) % 40) / 100.0
+		var range_b := 2.0 + float((i * 3) % 12)
+		
+		# Color
+		var h := float(i * 37 % 360) / 360.0
+		var s := 0.6 + float(i % 5) * 0.1
+		var v := 0.8 + float(i % 3) * 0.1
+		var col := Color.from_hsv(h, s, v)
+		
+		var extras := {
+			"description": "A rare procedural weapon variant. Number %d of 1001." % (i + 1)
+		}
+		if i % 7 == 0:
+			extras["lifesteal"] = true
+		if i % 9 == 0:
+			extras["armor_pierce"] = true
+		if i % 5 == 0:
+			extras["crit_chance"] = 0.1 + float(i % 4) * 0.05
+		if i % 11 == 0:
+			extras["stun_duration"] = 0.2 + float(i % 3) * 0.1
+		if i % 13 == 0:
+			extras["fire_damage"] = 1 + (i % 2)
+			
+		_register(weapon_id, w_name, dmg, kb, speed, range_b, col, extras)
+
 
 
 static func _register(id: String, wname: String, dmg: int, kb: float, speed: float, range_b: float, col: Color, extras: Dictionary = {}) -> void:

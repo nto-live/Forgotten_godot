@@ -17,6 +17,11 @@ const SCREEN_WIDTH := 2560
 const SCREEN_HEIGHT := 480
 const EDGE_MARGIN := 4  # Pixels from edge to trigger transition
 
+# Preload NPC scripts so the class hierarchy (NPCBase → ShopkeeperNPC → ProceduralNPC)
+# is resolved at parse time. Using load() at runtime causes "Could not resolve class" errors.
+const NPCBaseScript = preload("res://scripts/npc/npc_base.gd")
+const ProceduralNPCScript = preload("res://scripts/npc/procedural_npc.gd")
+
 ## Theme palette identifier resolved from the active RegionDescriptor.
 ## Falls back to "city_neutral" when no manager is primed.
 var theme_palette: String = "city_neutral"
@@ -103,6 +108,69 @@ func _ready() -> void:
 			var saved_cell: Vector2i = GameManager.get_meta("saved_overworld_cell")
 			if saved_cell != current_screen:
 				current_screen = saved_cell
+
+	# Check if region_mgr set an entry anchor
+	var entry_anchor := ""
+	if region_mgr and region_mgr.has_meta("entry_anchor"):
+		entry_anchor = region_mgr.get_meta("entry_anchor")
+		region_mgr.remove_meta("entry_anchor")
+
+	if not entry_anchor.is_empty():
+		var region_id := "city_center"
+		if region_mgr and region_mgr.get("current_region_id"):
+			region_id = region_mgr.current_region_id
+		
+		match region_id:
+			"city_center":
+				match entry_anchor:
+					"city_junkyard":
+						current_screen = Vector2i(0, 4)
+						player.position = grid.screen_to_world(0, 4) + Vector2(24, SCREEN_HEIGHT / 2)
+					"city_shipyard":
+						current_screen = Vector2i(7, 4)
+						player.position = grid.screen_to_world(7, 4) + Vector2(SCREEN_WIDTH - 24, SCREEN_HEIGHT / 2)
+					"random_city_entrance":
+						var last_cell: Vector2i = GameManager.get_meta("last_city_exit_screen") if GameManager.has_meta("last_city_exit_screen") else Vector2i(0, 2)
+						current_screen = last_cell
+						if last_cell == Vector2i(0, 2):
+							player.position = grid.screen_to_world(0, 2) + Vector2(24, SCREEN_HEIGHT / 2)
+						else:
+							player.position = grid.screen_to_world(4, 5) + Vector2(SCREEN_WIDTH / 2, SCREEN_HEIGHT - 24)
+			"broken_ski_slope":
+				match entry_anchor:
+					"slope_base":
+						current_screen = Vector2i(0, 2)
+						player.position = grid.screen_to_world(0, 2) + Vector2(24, SCREEN_HEIGHT / 2)
+					"summit_lifthouse":
+						current_screen = Vector2i(2, 0)
+						player.position = grid.screen_to_world(2, 0) + Vector2(SCREEN_WIDTH / 2, 24)
+			"drive_in_theater":
+				match entry_anchor:
+					"lot_perimeter":
+						current_screen = Vector2i(1, 0)
+						player.position = grid.screen_to_world(1, 0) + Vector2(24, SCREEN_HEIGHT / 2)
+					"screen_tower":
+						current_screen = Vector2i(0, 1)
+						player.position = grid.screen_to_world(0, 1) + Vector2(SCREEN_WIDTH / 2, SCREEN_HEIGHT - 24)
+			"wasteland":
+				match entry_anchor:
+					"wasteland_border":
+						var last_cell: Vector2i = GameManager.get_meta("last_wasteland_entry_screen") if GameManager.has_meta("last_wasteland_entry_screen") else Vector2i(0, 2)
+						current_screen = last_cell
+						if last_cell == Vector2i(0, 2):
+							player.position = grid.screen_to_world(0, 2) + Vector2(24, SCREEN_HEIGHT / 2)
+						else:
+							current_screen = Vector2i(0, 0)
+							player.position = grid.screen_to_world(0, 0) + Vector2(24, SCREEN_HEIGHT / 2)
+					"wasteland_canyon":
+						var last_cell: Vector2i = GameManager.get_meta("last_wasteland_exit_screen") if GameManager.has_meta("last_wasteland_exit_screen") else Vector2i(3, 1)
+						current_screen = last_cell
+						player.position = grid.screen_to_world(last_cell.x, last_cell.y) + Vector2(SCREEN_WIDTH - 24, SCREEN_HEIGHT / 2)
+			"dilapidated_city":
+				match entry_anchor:
+					"city_outskirts":
+						current_screen = Vector2i(0, 1)
+						player.position = grid.screen_to_world(0, 1) + Vector2(24, SCREEN_HEIGHT / 2)
 	
 	# Ensure player is within the current screen bounds (prevents grey screen)
 	var screen_origin := grid.screen_to_world(current_screen.x, current_screen.y)
@@ -140,27 +208,114 @@ func _check_screen_edge() -> void:
 	
 	var new_screen := current_screen
 	var edge_crossed := false
+	var edge_direction := ""
 	
 	# Check right edge
 	if local_pos.x >= SCREEN_WIDTH - EDGE_MARGIN:
+		edge_direction = "east"
 		if grid.is_valid_screen(current_screen.x + 1, current_screen.y):
 			new_screen = Vector2i(current_screen.x + 1, current_screen.y)
 			edge_crossed = true
 	# Check left edge
 	elif local_pos.x <= EDGE_MARGIN:
+		edge_direction = "west"
 		if grid.is_valid_screen(current_screen.x - 1, current_screen.y):
 			new_screen = Vector2i(current_screen.x - 1, current_screen.y)
 			edge_crossed = true
 	# Check bottom edge
 	elif local_pos.y >= SCREEN_HEIGHT - EDGE_MARGIN:
+		edge_direction = "south"
 		if grid.is_valid_screen(current_screen.x, current_screen.y + 1):
 			new_screen = Vector2i(current_screen.x, current_screen.y + 1)
 			edge_crossed = true
 	# Check top edge
 	elif local_pos.y <= EDGE_MARGIN:
+		edge_direction = "north"
 		if grid.is_valid_screen(current_screen.x, current_screen.y - 1):
 			new_screen = Vector2i(current_screen.x, current_screen.y - 1)
 			edge_crossed = true
+
+	# Check for linear and alternative leg pathway transition crossings
+	var region_id := "city_center"
+	var region_mgr = get_node_or_null("/root/OverworldRegionManager")
+	if region_mgr and region_mgr.get("current_region_id"):
+		region_id = region_mgr.current_region_id
+
+	if (edge_crossed or edge_direction != ""):
+		var leg_id := ""
+		var inbound_dir := ""
+		
+		if region_id == "city_center":
+			if current_screen == Vector2i(0, 4) and edge_direction == "west":
+				leg_id = "mountain_road"
+				inbound_dir = "west"
+			elif current_screen == Vector2i(7, 4) and edge_direction == "east":
+				leg_id = "country_road"
+				inbound_dir = "west"
+			elif current_screen == Vector2i(0, 2) and edge_direction == "west":
+				GameManager.set_meta("last_city_exit_screen", Vector2i(0, 2))
+				GameManager.set_meta("last_wasteland_entry_screen", Vector2i(0, 2))
+				leg_id = "city_wasteland_pass"
+				inbound_dir = "west"
+			elif current_screen == Vector2i(4, 5) and edge_direction == "south":
+				GameManager.set_meta("last_city_exit_screen", Vector2i(4, 5))
+				GameManager.set_meta("last_wasteland_entry_screen", Vector2i(0, 0))
+				leg_id = "city_wasteland_pass"
+				inbound_dir = "west"
+		elif region_id == "broken_ski_slope":
+			if current_screen == Vector2i(0, 2) and edge_direction == "west":
+				leg_id = "mountain_road"
+				inbound_dir = "east"
+			elif current_screen == Vector2i(2, 0) and edge_direction == "north":
+				leg_id = "lift_cable"
+				inbound_dir = "north"
+		elif region_id == "drive_in_theater":
+			if current_screen == Vector2i(1, 0) and edge_direction == "west":
+				leg_id = "country_road"
+				inbound_dir = "east"
+			elif current_screen == Vector2i(0, 1) and edge_direction == "south":
+				leg_id = "lift_cable"
+				inbound_dir = "south"
+		elif region_id == "wasteland":
+			if current_screen == Vector2i(0, 2) and edge_direction == "west":
+				GameManager.set_meta("last_city_exit_screen", Vector2i(0, 2))
+				leg_id = "city_wasteland_pass"
+				inbound_dir = "east"
+			elif current_screen == Vector2i(0, 0) and edge_direction == "west":
+				GameManager.set_meta("last_city_exit_screen", Vector2i(4, 5))
+				leg_id = "city_wasteland_pass"
+				inbound_dir = "east"
+			elif current_screen == Vector2i(3, 1) and edge_direction == "east":
+				GameManager.set_meta("last_wasteland_exit_screen", Vector2i(3, 1))
+				leg_id = "wasteland_boss_pass"
+				inbound_dir = "west"
+			elif current_screen == Vector2i(3, 2) and edge_direction == "east":
+				GameManager.set_meta("last_wasteland_exit_screen", Vector2i(3, 2))
+				leg_id = "wasteland_boss_pass"
+				inbound_dir = "west"
+		elif region_id == "dilapidated_city":
+			if current_screen == Vector2i(0, 1) and edge_direction == "west":
+				leg_id = "wasteland_boss_pass"
+				inbound_dir = "east"
+
+		if not leg_id.is_empty():
+			# Save positions
+			GameManager.set_meta("saved_overworld_position", check_node.position)
+			GameManager.set_meta("saved_overworld_cell", current_screen)
+			var leg_mgr = get_node_or_null("/root/LegManager")
+			if leg_mgr:
+				var success = leg_mgr.enter_leg(leg_id, inbound_dir)
+				if not success:
+					# Push back slightly to prevent collision loop
+					if edge_direction == "west":
+						check_node.position.x += 16
+					elif edge_direction == "east":
+						check_node.position.x -= 16
+					elif edge_direction == "north":
+						check_node.position.y += 16
+					elif edge_direction == "south":
+						check_node.position.y -= 16
+			return
 	
 	if edge_crossed and new_screen != current_screen:
 		if not grid.is_screen_locked(new_screen.x, new_screen.y):
@@ -234,16 +389,37 @@ func _get_active_vehicle() -> Node2D:
 	return null
 
 
-func _load_screen(col: int, row: int) -> void:
-	# Remove old screen content
+func _unload_screen() -> void:
 	if active_screen_node:
-		active_screen_node.queue_free()
+		if active_screen_node.get_parent() and active_screen_node.get_parent().name == "ScreenGrid":
+			active_screen_node.visible = false
+		else:
+			active_screen_node.queue_free()
 		active_screen_node = null
+
+
+func _load_screen(col: int, row: int) -> void:
+	_unload_screen()
 	
-	# Clear old threat indicators (they were children of the old screen)
+	# Clear old threat indicators
 	_threat_indicators.clear()
 	
-	# Create a simple container node for screen content
+	# Check if custom screen node exists under ScreenGrid
+	var custom_screen: Node2D = null
+	if has_node("ScreenGrid"):
+		var grid_node = get_node("ScreenGrid")
+		var node_name := "Screen_%d_%d" % [col, row]
+		if grid_node.has_node(node_name):
+			custom_screen = grid_node.get_node(node_name)
+	
+	if custom_screen:
+		custom_screen.position = grid.screen_to_world(col, row)
+		custom_screen.visible = true
+		active_screen_node = custom_screen
+		_play_screen_music(col, row)
+		return
+	
+	# Create a simple container node for screen content procedurally
 	var screen_container := Node2D.new()
 	screen_container.name = "Screen_%d_%d" % [col, row]
 	screen_container.position = grid.screen_to_world(col, row)
@@ -297,6 +473,18 @@ func _load_screen(col: int, row: int) -> void:
 	
 	# Spawn NPCs for this screen
 	_spawn_npcs(screen_container, col, row)
+	
+	# Spawn 100 items scattered overworld items for this screen
+	_spawn_overworld_items(screen_container, col, row)
+	
+	# Spawn 100 abilities scattered overworld abilities for this screen
+	_spawn_overworld_abilities(screen_container, col, row)
+	
+	# Spawn 100 defensive items scattered overworld defensive items for this screen
+	_spawn_defensive_items(screen_container, col, row)
+	
+	# Spawn 1001 weapons scattered overworld weapons for this screen
+	_spawn_overworld_weapons(screen_container, col, row)
 	
 	# Place barricades on edges that don't lead anywhere
 	var blocked_edges := _get_blocked_edges(col, row)
@@ -788,6 +976,10 @@ func _check_poi_interaction() -> void:
 				var poi_data: Dictionary = player.get_meta("nearby_poi_data")
 				if poi_data.has("pass_destination"):
 					GameManager.set_meta("pass_destination", poi_data["pass_destination"])
+				if poi_data.has("difficulty"):
+					GameManager.set_meta("last_poi_difficulty", poi_data["difficulty"])
+				var threat := BanditInvasion.get_poi_threat(current_screen.x, current_screen.y)
+				GameManager.set_meta("last_poi_threat", threat)
 			GameManager.change_scene.call_deferred(scene)
 
 
@@ -917,6 +1109,25 @@ func _update_camera_limits(screen_pos: Vector2i) -> void:
 
 
 func _setup_grid_layout() -> void:
+	var region_id := "city_center"
+	var region_mgr = get_node_or_null("/root/OverworldRegionManager")
+	if region_mgr and region_mgr.get("current_region_id"):
+		region_id = region_mgr.current_region_id
+	
+	match region_id:
+		"city_center":
+			_setup_city_center_layout()
+		"broken_ski_slope":
+			_setup_broken_ski_slope_layout()
+		"drive_in_theater":
+			_setup_drive_in_theater_layout()
+		"wasteland":
+			_setup_wasteland_layout()
+		"dilapidated_city":
+			_setup_dilapidated_city_layout()
+
+
+func _setup_city_center_layout() -> void:
 	# Define the city layout — which screen type goes where
 	# Row 0 (north): Park (start), residential, commercial, water
 	grid.set_screen_type(0, 0, OverworldGrid.ScreenType.PARK)
@@ -1354,6 +1565,197 @@ func _setup_grid_layout() -> void:
 	})
 
 
+func _setup_broken_ski_slope_layout() -> void:
+	# Define screen types for Broken Ski Slope (4x3)
+	for x in range(4):
+		for y in range(3):
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.RESIDENTIAL) # default
+			
+	grid.set_screen_type(1, 0, OverworldGrid.ScreenType.SEWER_DISTRICT) # crevasse
+	grid.set_screen_type(3, 0, OverworldGrid.ScreenType.PARK) # avalanche field
+	grid.set_screen_type(3, 1, OverworldGrid.ScreenType.CATHEDRAL) # hermit chapel
+	grid.set_screen_type(3, 2, OverworldGrid.ScreenType.DOCK) # gondola graveyard
+	
+	# Add POIs
+	grid.add_poi(2, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Summit Lifthouse",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(0, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Slope Base",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(1, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Ski Lodge",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(3, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/broken_ski_slope/avalanche_field.tscn",
+		"name": "Avalanche Field",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(3, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_CATHEDRAL,
+		"name": "Hermit Chapel",
+		"level_type": "cathedral",
+		"difficulty": "hard",
+	})
+	grid.add_poi(3, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Gondola Graveyard",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(1, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_SEWER,
+		"name": "Ice Crevasse",
+		"level_type": "sewer",
+		"difficulty": "medium",
+	})
+	grid.add_poi(0, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Patrol Tower",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+
+
+func _setup_drive_in_theater_layout() -> void:
+	# Define screen types for Drive-In (3x3)
+	for x in range(3):
+		for y in range(3):
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.COMMERCIAL) # default
+			
+	grid.set_screen_type(0, 2, OverworldGrid.ScreenType.INDUSTRIAL) # cadillacs
+	grid.set_screen_type(1, 2, OverworldGrid.ScreenType.INDUSTRIAL)
+	grid.set_screen_type(2, 1, OverworldGrid.ScreenType.CATHEDRAL) # boss arena
+	
+	# Add POIs
+	grid.add_poi(0, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/drive_in_theater/projection_booth.tscn",
+		"name": "Projection Booth",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(0, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Screen Tower",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(1, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/drive_in_theater/concession_stand.tscn",
+		"name": "Concession Stand",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(2, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/drive_in_theater/ticket_gatehouse.tscn",
+		"name": "Ticket Gate",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(2, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/drive_in_theater/park_boss_arena.tscn",
+		"name": "Reel King Arena",
+		"level_type": "cathedral",
+		"difficulty": "hard",
+	})
+	grid.add_poi(2, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": "res://scenes/levels/drive_in_theater/restroom_block.tscn",
+		"name": "Restroom Block",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+
+
+func _setup_wasteland_layout() -> void:
+	# Define screen types for Wasteland (4x3)
+	for x in range(4):
+		for y in range(3):
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.INDUSTRIAL) # default
+			
+	grid.set_screen_type(1, 1, OverworldGrid.ScreenType.SEWER_DISTRICT)
+	grid.set_screen_type(3, 1, OverworldGrid.ScreenType.SEWER_DISTRICT) # canyon
+	
+	# Add POIs
+	grid.add_poi(3, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET, # Gatekeeper Boss
+		"name": "Gatekeeper Canyon",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(1, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Scrap Depot",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	grid.add_poi(2, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Radio Mast Ruins",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+
+
+func _setup_dilapidated_city_layout() -> void:
+	# Define screen types for Dilapidated City (4x4)
+	for x in range(4):
+		for y in range(4):
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.CATHEDRAL) # default
+			
+	grid.set_screen_type(2, 2, OverworldGrid.ScreenType.SEWER_DISTRICT)
+	grid.set_screen_type(3, 3, OverworldGrid.ScreenType.RESIDENTIAL) # Final boss arena
+	
+	# Add POIs
+	grid.add_poi(3, 3, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET, # Final Maestro
+		"name": "Maestro Palace",
+		"level_type": "street",
+		"difficulty": "very_hard",
+	})
+	grid.add_poi(1, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_PASS,
+		"name": "Broken Tollgate",
+		"level_type": "pass",
+		"difficulty": "hard",
+	})
+	grid.add_poi(2, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_CATHEDRAL,
+		"name": "Grand Cathedral Ruins",
+		"level_type": "cathedral",
+		"difficulty": "hard",
+	})
+
+
 func _setup_player_sprite() -> void:
 	var sprite: Sprite2D = player.get_node("Sprite2D")
 	if sprite and sprite.texture == null:
@@ -1672,7 +2074,10 @@ func _create_woman_npc(parent: Node2D, local_pos: Vector2) -> void:
 func _create_generic_npc(parent: Node2D, local_pos: Vector2, npc_id: String, display_name: String, color: Color) -> void:
 	## Create a generic NPC with dialogue support at the given position.
 	var npc := CharacterBody2D.new()
-	npc.set_script(load("res://scripts/npc/npc_base.gd"))
+	if npc_id.begins_with("proc_npc_"):
+		npc.set_script(ProceduralNPCScript)
+	else:
+		npc.set_script(NPCBaseScript)
 	npc.name = "NPC_" + npc_id
 	npc.position = local_pos
 	npc.collision_layer = 0
@@ -1698,12 +2103,33 @@ func _create_generic_npc(parent: Node2D, local_pos: Vector2, npc_id: String, dis
 		tex = _load_npc_texture(npc_file_map[npc_id])
 	if tex:
 		sprite.texture = tex
+		sprite.z_index = 4
+		npc.add_child(sprite)
+	elif npc_id.begins_with("proc_npc_"):
+		# Procedural NPC — use NPCAppearance for a unique human look
+		sprite.visible = false
+		npc.add_child(sprite)
+		var appearance_script := load("res://scripts/npc/npc_appearance.gd")
+		if appearance_script:
+			var appearance := Node2D.new()
+			appearance.set_script(appearance_script)
+			appearance.set("appearance_seed", hash(npc_id))
+			# Apply role-based tint to outfit color
+			var roles_arr: Variant = npc.get("roles") if npc.has_method("get") else []
+			if roles_arr is Array:
+				if roles_arr.has("Cursed"):
+					appearance.set("role_tint", Color(0.3, 1.0, 0.4))
+				elif roles_arr.has("Shopkeeper"):
+					appearance.set("role_tint", Color(1.0, 0.95, 0.6))
+			appearance.z_index = 4
+			npc.add_child(appearance)
 	else:
+		# Generic fallback colored square
 		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
 		img.fill(color)
 		sprite.texture = ImageTexture.create_from_image(img)
-	sprite.z_index = 4
-	npc.add_child(sprite)
+		sprite.z_index = 4
+		npc.add_child(sprite)
 	
 	# Name label above head
 	var name_label := Label.new()
@@ -2357,3 +2783,567 @@ func _adopt_stray_dog(stray_dog: Node2D) -> void:
 	
 	# Play bark sfx
 	AudioManager.play_sfx("dogBark")
+
+
+func _spawn_overworld_items(parent: Node2D, col: int, row: int) -> void:
+	var items_list := _get_all_items_data()
+	var collected_list = GameManager.collected_overworld_items
+	
+	for i in range(items_list.size()):
+		var item_col := (i * 7) % 8
+		var item_row := (i * 5) % 6
+		
+		if item_col != col or item_row != row:
+			continue
+			
+		var item_id := "item_%d" % (i + 1)
+		if item_id in collected_list:
+			continue
+			
+		var data: Array = items_list[i]
+		var item_name: String = data[0]
+		var effect_type: String = data[1]
+		var effect_value: int = data[2]
+		var color_str: String = data[3]
+		
+		var local_x := 120.0 + float((i * 370) % 2200)
+		var local_y := 60.0 + float((i * 130) % 360)
+		
+		if local_y >= 200.0 and local_y <= 280.0:
+			local_y += 100.0
+			
+		for rx in [640.0, 1280.0, 1920.0]:
+			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
+				local_x += 80.0
+				
+		local_x = clampf(local_x, 40.0, 2520.0)
+		local_y = clampf(local_y, 40.0, 440.0)
+		
+		var OverworldItemScript = load("res://scripts/overworld/overworld_item.gd")
+		var item = Area2D.new()
+		item.set_script(OverworldItemScript)
+		item.name = "OverworldItem_" + item_id
+		item.item_id = item_id
+		item.item_name = item_name
+		item.effect_type = effect_type
+		item.effect_value = effect_value
+		item.color = Color.from_string(color_str, Color.WHITE)
+		item.position = Vector2(local_x, local_y)
+		item.collected.connect(_on_overworld_item_collected)
+		
+		parent.add_child(item)
+
+
+func _on_overworld_item_collected(item_id: String) -> void:
+	if item_id not in GameManager.collected_overworld_items:
+		GameManager.collected_overworld_items.append(item_id)
+		if item_id == "item_100":
+			var stats := GameManager.player_stats
+			if stats:
+				stats.increase_max_ammo(3)
+		SaveManager.save_game()
+
+
+func _get_all_items_data() -> Array:
+	return [
+		["Luciano's Gold Cufflinks", "MAX_LIFE", 1, "#FFE700"],
+		["Heavy Brass Knuckles", "MAX_LIFE", 1, "#A0A0A0"],
+		["Silk Fedora", "XP", 50, "#D0D0D0"],
+		["Monogrammed Cigar Case", "MAX_AMMO", 2, "#906040"],
+		["Double-Breasted Vest", "MAX_LIFE", 1, "#303030"],
+		["Pocket Watch of the Don", "XP", 100, "#FFE700"],
+		["Polished Leather Oxfords", "MAX_LIFE", 1, "#503020"],
+		["Silver Tie Clip", "CASH", 30, "#E0E0E0"],
+		["Engraved Mob Ring", "MAX_LIFE", 1, "#FFE700"],
+		["Lucrative Ledger", "CASH", 250, "#50C050"],
+		["Vintage Bootlegger Flask", "HEAL", 5, "#D06030"],
+		["Felt Trilby", "XP", 40, "#705040"],
+		["Gold-Plated Fountain Pen", "CASH", 50, "#FFE700"],
+		["Black Onyx Pinky Ring", "MAX_AMMO", 1, "#202020"],
+		["Velvet Pocket Square", "CASH", 10, "#E02020"],
+		["Steel Money Clip", "CASH", 75, "#C0C0C0"],
+		["Ivory Cigar Cutter", "MAX_AMMO", 1, "#FFFFF0"],
+		["Hand-Tailored Suspenders", "MAX_LIFE", 1, "#404040"],
+		["Polishing Cloth", "XP", 15, "#C0C0D0"],
+		["Lucky Poker Chip", "TICKETS", 1, "#E02020"],
+		["Lucky Shiny Penny", "CASH", 1, "#D08030"],
+		["Rusty Iron Spike", "XP", 5, "#706050"],
+		["Discarded Newspaper", "XP", 10, "#E0E0E0"],
+		["Empty Soda Can", "CASH", 2, "#30A0E0"],
+		["Tattered Playing Card", "XP", 10, "#A0A0A0"],
+		["Lost Car Key", "CASH", 15, "#808080"],
+		["Broken Pocket Mirror", "XP", 10, "#F0F0F0"],
+		["Shiny Soda Tab", "XP", 2, "#D0D0D0"],
+		["Cracked Marble", "XP", 5, "#30D0E0"],
+		["Discarded Matchbook", "XP", 5, "#D04020"],
+		["Bent Paperclip", "XP", 2, "#909090"],
+		["Faded Movie Ticket", "TICKETS", 1, "#E04040"],
+		["Old Shoe Sole", "XP", 5, "#504030"],
+		["Dull Pocketknife", "XP", 10, "#808080"],
+		["Loose Copper Wire", "CASH", 5, "#D07040"],
+		["Stubby Pencil", "XP", 2, "#E0C030"],
+		["Soiled Bandage", "HEAL", 1, "#FFE0D0"],
+		["Scrap Sheet Music", "XP", 25, "#FFFFF0"],
+		["Rusty Washer", "XP", 2, "#605040"],
+		["Lost Brass Button", "XP", 10, "#D0B030"],
+		["Gothic Gargoyle Shard", "MAX_LIFE", 1, "#808085"],
+		["Mysterious Obsidian Rune", "XP", 100, "#202025"],
+		["Vial of Holy Water", "HEAL", 10, "#80C0FF"],
+		["Aromatic Sage Bundle", "XP", 20, "#80A080"],
+		["Polished Jade Beetle", "MAX_AMMO", 1, "#30A050"],
+		["Engraved Silver Crucifix", "MAX_LIFE", 1, "#D0D0D8"],
+		["Strange Tarot Deck", "XP", 50, "#B040B0"],
+		["Creepy Porcelain Doll Eye", "XP", 10, "#F0F0FF"],
+		["Incense Burner", "XP", 30, "#C080FF"],
+		["Ancient Key Replica", "TICKETS", 1, "#C0A040"],
+		["Stained Glass Fragment", "XP", 15, "#E03030"],
+		["Small Gargoyle Figurine", "MAX_LIFE", 1, "#707070"],
+		["Dried Rosebud", "XP", 10, "#A04050"],
+		["Bizarre Metal Pentagram", "XP", 50, "#404048"],
+		["Velvet Box of Sage", "XP", 25, "#508050"],
+		["Carved Bone Dice", "CASH", 10, "#FFFFF0"],
+		["Mystic Rune Stone", "XP", 40, "#30D0FF"],
+		["Tiny Silver Bell", "XP", 15, "#E0E0FF"],
+		["Old Leather Grimoire", "XP", 150, "#604030"],
+		["Feather of a Watcher", "XP", 20, "#C0E0FF"],
+		["Encrypted Floppy Disk", "XP", 100, "#404040"],
+		["Copper Coil", "CASH", 10, "#C07030"],
+		["Glass Vacuum Tube", "XP", 20, "#E0A040"],
+		["Lithium Battery Cell", "AMMO", 5, "#30A0FF"],
+		["Stripped Circuit Board", "CASH", 30, "#308030"],
+		["Prototype Diode", "XP", 25, "#E02080"],
+		["Magnetic Storage Tape", "XP", 40, "#505050"],
+		["Glowing Green Resistor", "MAX_AMMO", 1, "#30FF30"],
+		["Heavy Iron Magnet", "XP", 10, "#707070"],
+		["Soldering Iron", "CASH", 15, "#A0A0B0"],
+		["Plexiglass Lens", "XP", 20, "#C0E0FF"],
+		["Laser Diode", "MAX_AMMO", 1, "#FF2020"],
+		["Silicon Wafer Piece", "CASH", 50, "#607060"],
+		["Alloy Gear Wheel", "XP", 15, "#808080"],
+		["Pneumatic Valve", "CASH", 20, "#8080B0"],
+		["Coaxial Cable", "XP", 10, "#505050"],
+		["Tiny LCD Display", "XP", 35, "#30D030"],
+		["Transistor Array", "XP", 20, "#E08030"],
+		["High-Capacity Capacitor", "MAX_AMMO", 2, "#4080D0"],
+		["Handheld Multimeter", "CASH", 40, "#E0E030"],
+		["Stale Glazed Donut", "HEAL", 3, "#FFE0B0"],
+		["Expensive VSOP Brandy", "MAX_LIFE", 1, "#C06030"],
+		["Hand-Rolled Cuban Cigar", "XP", 50, "#604030"],
+		["Box of Gourmet Chocolates", "HEAL", 8, "#503020"],
+		["Aged Cheddar Wedge", "HEAL", 4, "#FFD030"],
+		["Sparkling Champagne Bottle", "MAX_LIFE", 1, "#FFFFF0"],
+		["Can of Premium Sardines", "HEAL", 5, "#A0B0B0"],
+		["Jar of Pickled Eggs", "HEAL", 6, "#FFFFE0"],
+		["Gourmet Coffee Beans", "XP", 20, "#402010"],
+		["Felt-Wrapped Chocolate Bar", "HEAL", 5, "#302010"],
+		["Spiced Beef Jerky", "HEAL", 4, "#502010"],
+		["Vintage Port Wine", "MAX_LIFE", 1, "#802030"],
+		["Fresh Red Apple", "HEAL", 3, "#FF3030"],
+		["Crusty Sourdough Roll", "HEAL", 3, "#FFE0B0"],
+		["Tin of Mint Drops", "XP", 10, "#E0E0FF"],
+		["Rare Honey Jar", "HEAL", 7, "#FFE040"],
+		["Smoked Salmon Slice", "HEAL", 5, "#FF8060"],
+		["Artisan Cheese Wheel", "MAX_LIFE", 1, "#FFD060"],
+		["Luxury Caviar Tin", "CASH", 100, "#202020"],
+		["The Golden Wedding Cake", "MAX_LIFE", 3, "#FFE700"]
+	]
+
+
+func _spawn_overworld_abilities(parent: Node2D, col: int, row: int) -> void:
+	var stats := GameManager.player_stats
+	if not stats:
+		return
+		
+	var abilities_list := _get_all_abilities_data()
+	
+	for i in range(abilities_list.size()):
+		# Modulo scatter: col = 11, row = 7 (ensures different distribution from items)
+		var ab_col := (i * 11) % 8
+		var ab_row := (i * 7) % 6
+		
+		if ab_col != col or ab_row != row:
+			continue
+			
+		var ability_id := "ability_%d" % (i + 1)
+		# Check if already acquired
+		if stats.has_ability(ability_id):
+			continue
+			
+		var data: Array = abilities_list[i]
+		var ab_name: String = data[0]
+		var discipline: String = data[1]
+		var effect_type: String = data[2]
+		var effect_value: int = data[3]
+		var color_str: String = data[4]
+		
+		# Inner screen coordinates
+		var local_x := 180.0 + float((i * 410) % 2100)
+		var local_y := 80.0 + float((i * 170) % 320)
+		
+		# Avoid screen transition borders
+		if local_y >= 200.0 and local_y <= 280.0:
+			local_y += 100.0
+			
+		for rx in [640.0, 1280.0, 1920.0]:
+			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
+				local_x += 80.0
+				
+		local_x = clampf(local_x, 60.0, 2500.0)
+		local_y = clampf(local_y, 60.0, 420.0)
+		
+		var OverworldAbilityScript = load("res://scripts/overworld/overworld_ability.gd")
+		var ability_node = Area2D.new()
+		ability_node.set_script(OverworldAbilityScript)
+		ability_node.name = "OverworldAbility_" + ability_id
+		ability_node.ability_id = ability_id
+		ability_node.ability_name = ab_name
+		ability_node.discipline = discipline
+		ability_node.effect_type = effect_type
+		ability_node.effect_value = effect_value
+		ability_node.color = Color.from_string(color_str, Color.WHITE)
+		ability_node.position = Vector2(local_x, local_y)
+		ability_node.collected.connect(_on_overworld_ability_collected)
+		
+		parent.add_child(ability_node)
+
+
+func _on_overworld_ability_collected(ability_id: String) -> void:
+	SaveManager.save_game()
+
+
+func _get_all_abilities_data() -> Array:
+	return [
+		# Category 1: Mobster Cunning (Abilities 1-20, Red "#FF3333")
+		["Brass Knuckle Polish", "Mobster Cunning", "XP", 25, "#FF3333"],
+		["Weighted Handwraps", "Mobster Cunning", "XP", 40, "#FF3333"],
+		["Street-Fighter Stance", "Mobster Cunning", "XP", 30, "#FF3333"],
+		["Cheap Shot", "Mobster Cunning", "XP", 50, "#FF3333"],
+		["Sucker Punch", "Mobster Cunning", "XP", 45, "#FF3333"],
+		["Lead Blackjack", "Mobster Cunning", "XP", 35, "#FF3333"],
+		["Shakedown Reflex", "Mobster Cunning", "CASH", 50, "#FF3333"],
+		["Intimidating Stare", "Mobster Cunning", "XP", 40, "#FF3333"],
+		["Brawler's Counter", "Mobster Cunning", "XP", 35, "#FF3333"],
+		["Iron Fists", "Mobster Cunning", "XP", 60, "#FF3333"],
+		["Alleyway Sweep", "Mobster Cunning", "XP", 40, "#FF3333"],
+		["Gut Punch", "Mobster Cunning", "XP", 45, "#FF3333"],
+		["Switchblade Flick", "Mobster Cunning", "XP", 50, "#FF3333"],
+		["Heavy Blackjack", "Mobster Cunning", "XP", 75, "#FF3333"],
+		["Furious Flurry", "Mobster Cunning", "XP", 50, "#FF3333"],
+		["Mean Street Sweep", "Mobster Cunning", "XP", 40, "#FF3333"],
+		["Brass Knuckle Spike", "Mobster Cunning", "XP", 45, "#FF3333"],
+		["Underboss Grasp", "Mobster Cunning", "XP", 50, "#FF3333"],
+		["Cruel Intention", "Mobster Cunning", "XP", 45, "#FF3333"],
+		["Vendetta Focus", "Mobster Cunning", "XP", 150, "#FF3333"],
+
+		# Category 2: Athletic Prowess (Abilities 21-40, Green "#33FF33")
+		["Asphalt Sprint", "Athletic Prowess", "XP", 25, "#33FF33"],
+		["High-Top Spring", "Athletic Prowess", "XP", 35, "#33FF33"],
+		["Cathedral Climb", "Athletic Prowess", "XP", 30, "#33FF33"],
+		["Featherweight Step", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Backdash Breeze", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Aero Glide", "Athletic Prowess", "XP", 35, "#33FF33"],
+		["Ledge Grabber", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Sprint-Jump Momentum", "Athletic Prowess", "XP", 35, "#33FF33"],
+		["Quick Step", "Athletic Prowess", "XP", 30, "#33FF33"],
+		["Lightfoot Dash", "Athletic Prowess", "XP", 35, "#33FF33"],
+		["Wall Push", "Athletic Prowess", "XP", 50, "#33FF33"],
+		["Rooftop Leaper", "Athletic Prowess", "XP", 45, "#33FF33"],
+		["Slippery Escape", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Double Jump Booster", "Athletic Prowess", "XP", 45, "#33FF33"],
+		["Black Ice Traveler", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Gravity Defier", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Transit Hustle", "Athletic Prowess", "XP", 50, "#33FF33"],
+		["Lithe Silhouette", "Athletic Prowess", "XP", 40, "#33FF33"],
+		["Air Dash", "Athletic Prowess", "XP", 75, "#33FF33"],
+		["Infinite Wings", "Athletic Prowess", "XP", 100, "#33FF33"],
+
+		# Category 3: Iron Will (Abilities 41-60, Blue "#3377FF")
+		["Thick Overcoat", "Iron Will", "MAX_LIFE", 1, "#3377FF"],
+		["Tuxedo Lining", "Iron Will", "XP", 50, "#3377FF"],
+		["Street Tonic", "Iron Will", "HEAL", 5, "#3377FF"],
+		["Adrenaline Rush", "Iron Will", "XP", 40, "#3377FF"],
+		["Tenacity", "Iron Will", "XP", 35, "#3377FF"],
+		["Endure Pain", "Iron Will", "XP", 40, "#3377FF"],
+		["Steel Plate", "Iron Will", "MAX_LIFE", 1, "#3377FF"],
+		["Regenerator", "Iron Will", "HEAL", 10, "#3377FF"],
+		["Sober Focus", "Iron Will", "XP", 35, "#3377FF"],
+		["Second Wind", "Iron Will", "XP", 60, "#3377FF"],
+		["Vigor", "Iron Will", "MAX_LIFE", 1, "#3377FF"],
+		["Hardened Shell", "Iron Will", "XP", 35, "#3377FF"],
+		["Healthy Appetite", "Iron Will", "HEAL", 8, "#3377FF"],
+		["Solid Bone", "Iron Will", "XP", 40, "#3377FF"],
+		["Will to Survive", "Iron Will", "MAX_LIFE", 2, "#3377FF"],
+		["Rejuvenating Sleep", "Iron Will", "HEAL", 5, "#3377FF"],
+		["Stone Guardian", "Iron Will", "XP", 50, "#3377FF"],
+		["Toxic Immunity", "Iron Will", "XP", 60, "#3377FF"],
+		["Unstoppable Force", "Iron Will", "XP", 80, "#3377FF"],
+		["Immortal Mobster", "Iron Will", "MAX_LIFE", 3, "#3377FF"],
+
+		# Category 4: Street Smart (Abilities 61-80, Gold "#FFE700")
+		["Penny Pincher", "Street Smart", "CASH", 50, "#FFE700"],
+		["Street Scholar", "Street Smart", "XP", 75, "#FFE700"],
+		["Tuba Kid's Bargain", "Street Smart", "CASH", 100, "#FFE700"],
+		["Magnetized Pocket", "Street Smart", "XP", 40, "#FFE700"],
+		["Finder's Luck", "Street Smart", "XP", 45, "#FFE700"],
+		["High Roller", "Street Smart", "CASH", 150, "#FFE700"],
+		["Smart Spending", "Street Smart", "TICKETS", 1, "#FFE700"],
+		["Syndicate Tax", "Street Smart", "CASH", 120, "#FFE700"],
+		["Wisdom of the Streets", "Street Smart", "XP", 100, "#FFE700"],
+		["Quick Recovery", "Street Smart", "XP", 40, "#FFE700"],
+		["Pawn Shop Favor", "Street Smart", "CASH", 200, "#FFE700"],
+		["Lucky Find", "Street Smart", "TICKETS", 2, "#FFE700"],
+		["Fast Learner", "Street Smart", "XP", 150, "#FFE700"],
+		["Cash Flow", "Street Smart", "CASH", 250, "#FFE700"],
+		["Bribe Fund", "Street Smart", "XP", 120, "#FFE700"],
+		["Scavenger", "Street Smart", "MAX_AMMO", 5, "#FFE700"],
+		["Golden Touch", "Street Smart", "CASH", 350, "#FFE700"],
+		["Master Collector", "Street Smart", "XP", 100, "#FFE700"],
+		["Godfather's Treasury", "Street Smart", "CASH", 500, "#FFE700"],
+		["Emperor of the City", "Street Smart", "XP", 250, "#FFE700"],
+
+		# Category 5: Operatic Harmony (Abilities 81-100, Purple "#CC33FF")
+		["Vocal Warmup", "Operatic Harmony", "XP", 25, "#CC33FF"],
+		["Scream Extension", "Operatic Harmony", "XP", 30, "#CC33FF"],
+		["Resonant Chamber", "Operatic Harmony", "XP", 35, "#CC33FF"],
+		["Soprano Echo", "Operatic Harmony", "XP", 40, "#CC33FF"],
+		["Stunning Shiver", "Operatic Harmony", "XP", 45, "#CC33FF"],
+		["Deep Diaphragm", "Operatic Harmony", "XP", 50, "#CC33FF"],
+		["Acoustic Shock", "Operatic Harmony", "XP", 40, "#CC33FF"],
+		["Tenor Blast", "Operatic Harmony", "XP", 60, "#CC33FF"],
+		["Vocal Stamina", "Operatic Harmony", "XP", 55, "#CC33FF"],
+		["Melodic Wave", "Operatic Harmony", "XP", 50, "#CC33FF"],
+		["Baritone Boom", "Operatic Harmony", "XP", 60, "#CC33FF"],
+		["Operatic Crescendo", "Operatic Harmony", "XP", 75, "#CC33FF"],
+		["Sonic Shield", "Operatic Harmony", "XP", 60, "#CC33FF"],
+		["Aria of Peace", "Operatic Harmony", "HEAL", 5, "#CC33FF"],
+		["Vibrato Pulse", "Operatic Harmony", "XP", 70, "#CC33FF"],
+		["Symphonic Blast", "Operatic Harmony", "XP", 120, "#CC33FF"],
+		["Chorus of the Damned", "Operatic Harmony", "XP", 100, "#CC33FF"],
+		["Prima Donna", "Operatic Harmony", "XP", 150, "#CC33FF"],
+		["Grand Finale", "Operatic Harmony", "XP", 250, "#CC33FF"]
+	]
+
+
+func _spawn_defensive_items(parent: Node2D, col: int, row: int) -> void:
+	var items_list := _get_defensive_items_data()
+	var collected_list = GameManager.collected_defensive_items
+	
+	for i in range(items_list.size()):
+		var item_col := (i * 3) % 8
+		var item_row := (i * 7) % 6
+		
+		if item_col != col or item_row != row:
+			continue
+			
+		var item_id := "def_%d" % (i + 1)
+		var actual_inventory_id := item_id
+		if i == 99:
+			actual_inventory_id = "DoomsdayMusicBox"
+			
+		if item_id in collected_list:
+			continue
+			
+		var data: Array = items_list[i]
+		var item_name: String = data[0]
+		var effect_type: String = data[1]
+		var effect_value: int = data[2]
+		var color_str: String = data[3]
+		
+		# Offset position from standard items
+		var local_x := 240.0 + float((i * 410) % 2000)
+		var local_y := 120.0 + float((i * 170) % 300)
+		
+		if local_y >= 200.0 and local_y <= 280.0:
+			local_y += 100.0
+			
+		for rx in [640.0, 1280.0, 1920.0]:
+			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
+				local_x += 80.0
+				
+		local_x = clampf(local_x, 40.0, 2520.0)
+		local_y = clampf(local_y, 40.0, 440.0)
+		
+		var OverworldItemScript = load("res://scripts/overworld/overworld_item.gd")
+		var item = Area2D.new()
+		item.set_script(OverworldItemScript)
+		item.name = "DefensiveItem_" + item_id
+		item.item_id = actual_inventory_id
+		item.item_name = item_name
+		item.effect_type = effect_type
+		item.effect_value = effect_value
+		item.color = Color.from_string(color_str, Color.WHITE)
+		item.position = Vector2(local_x, local_y)
+		item.collected.connect(func(_id): _on_defensive_item_collected(item_id))
+		
+		parent.add_child(item)
+
+
+func _on_defensive_item_collected(item_id: String) -> void:
+	if item_id not in GameManager.collected_defensive_items:
+		GameManager.collected_defensive_items.append(item_id)
+		SaveManager.save_game()
+
+
+func _get_defensive_items_data() -> Array:
+	return [
+		["Tweed Trenchcoat", "DEFENSE", 1, "#CCFFFF"],
+		["Leather Elbow Pads", "DEFENSE", 1, "#CCFFFF"],
+		["Padded Suspenders", "DEFENSE", 1, "#CCFFFF"],
+		["Steel-Toed Oxfords", "DEFENSE", 1, "#CCFFFF"],
+		["Reinforced Collar Pins", "DEFENSE", 1, "#CCFFFF"],
+		["Starch-Stiffened Shirt", "DEFENSE", 1, "#CCFFFF"],
+		["Felt Hat Liner", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Woolen Socks", "DEFENSE", 1, "#CCFFFF"],
+		["Leather Driving Gloves", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Brass Belt Buckle", "DEFENSE", 1, "#CCFFFF"],
+		["Luciano's Old Badge", "DEFENSE", 1, "#CCFFFF"],
+		["Pawn Shop Pocket Bible", "DEFENSE", 1, "#CCFFFF"],
+		["Sturdy Metal Shoehorn", "DEFENSE", 1, "#CCFFFF"],
+		["Laminated Ledger Folder", "DEFENSE", 1, "#CCFFFF"],
+		["Wool Fedora Cover", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Double-Fold Wallet", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Silver Flask", "DEFENSE", 1, "#CCFFFF"],
+		["Reinforced Tailor Tape", "DEFENSE", 1, "#CCFFFF"],
+		["Industrial Safety Goggles", "DEFENSE", 1, "#CCFFFF"],
+		["Canvas Courier Bag", "DEFENSE", 1, "#CCFFFF"],
+		["Rubber Sole Inserts", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Iron Keyring", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Silk Scarf", "DEFENSE", 1, "#CCFFFF"],
+		["Hardcover Account Book", "DEFENSE", 1, "#CCFFFF"],
+		["Steel Cigar Tube", "DEFENSE", 1, "#CCFFFF"],
+		["Double-Stitched Lapel", "DEFENSE", 1, "#CCFFFF"],
+		["Braided Leather Cord", "DEFENSE", 1, "#CCFFFF"],
+		["Asbestos Oven Mitt", "DEFENSE", 1, "#CCFFFF"],
+		["Pewter Pocket Watch", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Corduroy Trousers", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Cast-Iron Skillet", "DEFENSE", 1, "#CCFFFF"],
+		["Tailor's Scissors", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Leather Belt", "DEFENSE", 1, "#CCFFFF"],
+		["Brass Key Organizer", "DEFENSE", 1, "#CCFFFF"],
+		["Double-Woven Silk Vest", "DEFENSE", 1, "#CCFFFF"],
+		["Steel Money Clip Shield", "DEFENSE", 1, "#CCFFFF"],
+		["Padded Bowtie", "DEFENSE", 1, "#CCFFFF"],
+		["Silver Pocket Mirror", "DEFENSE", 1, "#CCFFFF"],
+		["Durable Utility Sheath", "DEFENSE", 1, "#CCFFFF"],
+		["Tattooist's Apron", "DEFENSE", 1, "#CCFFFF"],
+		["Lodge Cabin Map Case", "DEFENSE", 1, "#CCFFFF"],
+		["Wrapped Copper Band", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Brass knuckles Plate", "DEFENSE", 1, "#CCFFFF"],
+		["Canvas Boot Gaiters", "DEFENSE", 1, "#CCFFFF"],
+		["Laminated Identity Card", "DEFENSE", 1, "#CCFFFF"],
+		["Welder's Spark Guard", "DEFENSE", 1, "#CCFFFF"],
+		["Steel Pocket Combs", "DEFENSE", 1, "#CCFFFF"],
+		["Insulated Wire Spool", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Woolen Cloak", "DEFENSE", 1, "#CCFFFF"],
+		["Padded Suit Shoulders", "DEFENSE", 1, "#CCFFFF"],
+		["Copper Coin Stack", "DEFENSE", 1, "#CCFFFF"],
+		["Hardwood Cane Shaft", "DEFENSE", 1, "#CCFFFF"],
+		["Brass Inkwell", "DEFENSE", 1, "#CCFFFF"],
+		["Double-Lined Felt Gloves", "DEFENSE", 1, "#CCFFFF"],
+		["Welded Chain Necklace", "DEFENSE", 1, "#CCFFFF"],
+		["Scrapyard Steel Plate", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Denim Jacket", "DEFENSE", 1, "#CCFFFF"],
+		["Leather Tool Roll", "DEFENSE", 1, "#CCFFFF"],
+		["Tin Cigar Box", "DEFENSE", 1, "#CCFFFF"],
+		["Plumber's Pipe Clamp", "DEFENSE", 1, "#CCFFFF"],
+		["Laminated Theater Ticket", "DEFENSE", 1, "#CCFFFF"],
+		["Canvas Belt Pouch", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Lead Weight", "DEFENSE", 1, "#CCFFFF"],
+		["Stiff Leather Notepad", "DEFENSE", 1, "#CCFFFF"],
+		["Duct Tape Wrap", "DEFENSE", 1, "#CCFFFF"],
+		["Rubberized Apron", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Brass Armlet", "DEFENSE", 1, "#CCFFFF"],
+		["Silver Cigarette Case", "DEFENSE", 1, "#CCFFFF"],
+		["Steel Pocket Ruler", "DEFENSE", 1, "#CCFFFF"],
+		["Padded Knee Braces", "DEFENSE", 1, "#CCFFFF"],
+		["Heavy Corduroy Cap", "DEFENSE", 1, "#CCFFFF"],
+		["Thick Felt Scarf", "DEFENSE", 1, "#CCFFFF"],
+		["Leather Document Tube", "DEFENSE", 1, "#CCFFFF"],
+		["Steel-Banded Hatband", "DEFENSE", 1, "#CCFFFF"],
+		["Copper Watch Chain", "DEFENSE", 1, "#CCFFFF"],
+		
+		# Category 2: Cursed Defensive Relics (76-90, Red/Crimson "#FF0033")
+		["Cursed Iron Shackles", "DEFENSE", 5, "#FF0033"],
+		["Mark of the Damned", "DEFENSE", 8, "#FF0033"],
+		["Voodoo Doll of the Boss", "DEFENSE", 10, "#FF0033"],
+		["Demon Eyes Amulet", "DEFENSE", 4, "#FF0033"],
+		["Cursed Obsidian Scarab", "DEFENSE", 6, "#FF0033"],
+		["Pharaoh's Gold Mask", "DEFENSE", 200, "#FF0033"],
+		["Amulet of Screaming Souls", "DEFENSE", 5, "#FF0033"],
+		["Rusty Sewer Hook", "DEFENSE", 3, "#FF0033"],
+		["Coffin Nail Talisman", "DEFENSE", 5, "#FF0033"],
+		["Ring of Withered Flesh", "DEFENSE", 5, "#FF0033"],
+		["Grave Soil Sachet", "DEFENSE", 4, "#FF0033"],
+		["Vampiric Cufflinks", "DEFENSE", 3, "#FF0033"],
+		["Shackles of Avarice", "DEFENSE", 500, "#FF0033"],
+		["Gothic Plague Mask", "DEFENSE", 4, "#FF0033"],
+		["Cursed Blood Stone", "DEFENSE", 6, "#FF0033"],
+		
+		# Category 3: Near-Broken/OP Defensive Gear (91-99, Gold "#FFCC00")
+		["Godfather's Titanium Fedora", "DEFENSE", 10, "#FFCC00"],
+		["Cheater's Kevlar Vest", "DEFENSE", 8, "#FFCC00"],
+		["Absolute Aegis Shield", "DEFENSE", 15, "#FFCC00"],
+		["Luckiest Penny Ever", "DEFENSE", 250, "#FFCC00"],
+		["Luciano's Iron Will", "DEFENSE", 12, "#FFCC00"],
+		["Bulletproof Tuxedo", "DEFENSE", 8, "#FFCC00"],
+		["Saint's Golden Halo", "DEFENSE", 10, "#FFCC00"],
+		["Miraculous Heart Pendant", "DEFENSE", 15, "#FFCC00"],
+		["Lucifer's Crimson Cloak", "DEFENSE", 10, "#FFCC00"],
+		
+		# Category 4: The Screen-Wiper (100, Rainbow/Magenta "#FF00FF")
+		["Doomsday Music Box", "DEFENSE", 1, "#FF00FF"]
+	]
+
+
+func _spawn_overworld_weapons(parent: Node2D, col: int, row: int) -> void:
+	for i in range(1001):
+		var w_col := (i * 13) % 8
+		var w_row := (i * 9) % 6
+		
+		if w_col != col or w_row != row:
+			continue
+			
+		var weapon_id := "proc_weapon_%d" % i
+		var unique_pickup_id := "weapon_proc_%d" % i
+		
+		if unique_pickup_id in GameManager.collected_overworld_items:
+			continue
+			
+		# Modulo coordinates distribution to avoid overlapping items & abilities
+		var local_x := 240.0 + float((i * 470) % 2000)
+		var local_y := 120.0 + float((i * 190) % 300)
+		
+		if local_y >= 200.0 and local_y <= 280.0:
+			local_y += 100.0
+			
+		for rx in [640.0, 1280.0, 1920.0]:
+			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
+				local_x += 80.0
+				
+		local_x = clampf(local_x, 80.0, 2480.0)
+		local_y = clampf(local_y, 80.0, 400.0)
+		
+		var OverworldWeaponScript = load("res://scripts/overworld/overworld_weapon.gd")
+		var weapon = Area2D.new()
+		weapon.set_script(OverworldWeaponScript)
+		weapon.name = "OverworldWeapon_" + unique_pickup_id
+		weapon.weapon_id = weapon_id
+		weapon.position = Vector2(local_x, local_y)
+		weapon.collected.connect(func(w_id):
+			var unique_id := "weapon_proc_%s" % w_id.substr(12)
+			if unique_id not in GameManager.collected_overworld_items:
+				GameManager.collected_overworld_items.append(unique_id)
+				SaveManager.save_game()
+		)
+		
+		parent.add_child(weapon)
+
+
+func trigger_proc_screen_kill() -> void:
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.name == "BanditPatrol":
+			enemy.queue_free()
+	AudioManager.play_sfx("shoot")
+
+

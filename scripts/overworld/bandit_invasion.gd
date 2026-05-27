@@ -120,6 +120,16 @@ func get_threat_tier(col: int, row: int) -> int:
 	return int(threat)
 
 
+func get_average_threat() -> float:
+	if _threat_levels.is_empty():
+		return 0.0
+	var total := 0.0
+	for val in _threat_levels.values():
+		total += val
+	return total / _threat_levels.size()
+
+
+
 func get_threat_color(threat: float) -> Color:
 	if threat >= 5.0:
 		# Red with pulsing (caller can animate the "!" indicator)

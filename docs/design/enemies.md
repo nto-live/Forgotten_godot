@@ -678,7 +678,151 @@ A deranged traffic engineer who rigged the city center overpass with an insane n
 
 ---
 
+
+---
+
+
+---
+
+## Specialized Command Operatives (Enemies 26 to 125)
+
+Protection Racket features 100 specialized tactical command operatives. Each has a curated visual profile, combat archetype, custom stats, and special capabilities.
+
+### Operatives 26-45: Frontline Enforcers (Two Machine Guns Archetype)
+These frontline troopers are equipped with dual fast-firing machine guns, creating dense, straight-line bullet patterns that force the player to crouch or use vertical platforms to dodge.
+- **HP**: 3 | **DMG**: 1 per bullet | **Speed**: 2.5 m/s | **XP**: 15 | **Cash**: 10
+- **Ability (Dual Machine Guns)**: Fires 4 rapid rounds in a horizontal burst.
+- **Enforcers**:
+  1. **Vanguard Infantry**: Standard infantryman in blue fatigues.
+  2. **Strike Trooper**: Classic blue-helmeted frontline trooper.
+  3. **Alley Guard**: Shielded Urban combat specialist in bright orange.
+  4. **Range Guard**: Wilderness commando wearing skull-shaped helmet.
+  5. **Neo-Enforcer**: Enhanced cybernetic trooper with high reaction speed.
+  6. **Desert Ranger**: Specialized desert skirmisher wearing sand-tinted goggles.
+  7. **Jungle Ranger**: Camouflaged marksman wearing high-tech ghillie suit.
+  8. **Laser Specialist**: Heavy energy trooper with back-mounted battery.
+  9. **Comms Officer**: Communications officer carrying tracking antennas.
+  10. **Toxo-Guard**: Hazardous materials combatant with chemical canisters.
+  11. **Flak-Gunner**: Anti-air infantryman carrying portable flak turrets.
+  12. **Frag-Grenadier**: Grenadier carrying a belt of micro-fragmentation bombs.
+  13. **Heat-Trooper**: Anti-tank trooper utilizing shoulder-mounted launchers.
+  14. **Hazard-Trooper**: Chemical containment unit emitting toxic vapours.
+  15. **Heavy Gunner**: Tank crewman with reinforced blast armour.
+  16. **Shock Trooper**: Tactical entry specialist carrying flashbangs.
+  17. **Recruit Infantry**: Recruits carrying standard assault carbines.
+  18. **Section Leader**: Command unit that buffs nearby allies' firing rates.
+  19. **Night Stalker**: Night-vision commando wearing dark green monocle.
+  20. **Aero Guard**: High-altitude aviator wearing heavy G-suits.
+
+### Operatives 46-65: Frost Commandos (Freeze Ray Archetype)
+Equipped with cryo-technology, these commandos fire cryogenic beams or freeze rays that temporarily reduce Charlie's movement speed or stun him entirely.
+- **HP**: 4 | **DMG**: 1 | **Speed**: 2.0 m/s | **XP**: 18 | **Cash**: 12
+- **Ability (Freeze Ray)**: Fires a continuous frosty beam. On hit, slows Charlie by 50% for 2 seconds.
+- **Commandos**:
+  21. **Snow Serpent**: Heavy arctic trooper wearing white snow gear.
+  22. **Ice Raider**: Arctic pilot driving light snowcraft.
+  23. **Snow Wolf**: Elite arctic hunter wielding dual cryo-blades.
+  24. **Frostbite**: Trapper wearing heavy polar bear pelt coat.
+  25. **Alpine Skier**: Skier commando equipped with tactical white goggles.
+  26. **Sub-Zero Patrol**: Heavy weapon arctic survivalist.
+  27. **Ice Barrier**: Arctic combat engineer with ice-climbing crampons.
+  28. **Windchill**: Arctic vehicle specialist wearing a heated thermal visor.
+  29. **Dee-Jay**: Arctic communications expert wearing high-tech warm ear defenders.
+  30. **Polar Sentry**: Stationary cryo-turret operator.
+  31. **Glacial Vanguard**: Vanguard carrying an ice-alloy shield.
+  32. **Cryo-Trooper**: Research lab security unit armed with freeze canisters.
+  33. **Permafrost Guard**: Elite soldier with frozen body plating.
+  34. **Blizzard Scout**: Arctic scout utilizing tactical skis.
+  35. **Cold Front**: Arctic armored vehicle coordinator.
+  36. **Avalanche Guard**: Heavy enforcer who triggers localized ice falls.
+  37. **Tundra Stalker**: Stealth operative clad in pure white camo.
+  38. **Ice Storm**: Polar pilot wearing heavily insulated pressure suit.
+  39. **Sleet Specialist**: Tactical combatant who sprays freezing mist.
+  40. **Boreas Guard**: Named after the north wind, fires homing ice shards.
+
+### Operatives 66-85: Heavy Iron Throwers (Hammer Throw & Hammer Toss Archetype)
+These troopers utilize mechanical strength or hydraulic exoskeletons to throw spinning hammers in high, lobbed trajectories or throw them directly at the player.
+- **HP**: 3 | **DMG**: 2 | **Speed**: 2.2 m/s | **XP**: 16 | **Cash**: 11
+- **Ability (Hammer Throw/Toss)**: Hurls a heavy hammer. It arcs through the air, dealing high contact damage and knockback.
+- **Heavy Throwers**:
+  41. **Metal-Head**: Heavy weaponry specialist with a hydraulic arm harness.
+  42. **Mercenary Major**: Mercenary commander with rocket-powered prosthetic arm.
+  43. **Salvo Demolisher**: Heavy demolitionist carrying massive ordnance belts.
+  44. **Tactical Bullhorn**: Tactical negotiator equipped with heavy throwing gear.
+  45. **Heavy Duty**: Firepower specialist wearing high-density ballistic plating.
+  46. **Roadblock**: Heavy machine gunner who tosses heavy canisters when reloading.
+  47. **Gung-Ho**: Marine enforcer who hurls fragmentation anchors.
+  48. **Leatherneck**: Roughneck marine who throws heavy entrenching tools.
+  49. **Rock 'n Roll**: Vintage gunner wearing double ammo bandoliers.
+  50. **Fast Draw**: Missile specialist who throws empty launch tubes as clubs.
+  51. **Backblast**: Anti-aircraft gunner who hurls heavy spent casings.
+  52. **Steam Roller**: Heavy transport driver with iron-reinforced gauntlets.
+  53. **Tollbooth**: Combat engineer carrying heavy sledgehammers.
+  54. **Hardtop**: Tank driver who flings heavy gears and tools.
+  55. **Wild Bill**: Helicopter pilot who throws heavy steel spurs.
+  56. **Crankcase**: Ground vehicle driver who throws heavy lug wrenches.
+  57. **Grand Slam**: Heavy artillery coordinator carrying launching pads.
+  58. **Short-Fuse**: Mortar specialist throwing heavy explosive capsules.
+  59. **Barricade**: Riot control officer who hurls weighted magnetic bola traps.
+  60. **Grid-Iron**: Football-helmeted commando throwing exploding pigskin bombs.
+
+### Operatives 86-105: Cinder Smasher (Gigantic Cinder Block Hammers Archetype)
+Elite heavy troopers who carry massive, two-handed sledgehammers made of industrial cinder blocks. Their overhead slams are slow but create local shockwaves.
+- **HP**: 5 | **DMG**: 3 | **Speed**: 1.8 m/s | **XP**: 22 | **Cash**: 15
+- **Ability (Cinder Slam)**: Slow overhead strike. Creates a shockwave on the ground and shakes the screen.
+- **Smashers**:
+  61. **Iron Mask**: Iron-masked weapon merchant carrying custom beryllium cinder-block hammer.
+  62. **Iron Grenadier**: Elite personal guard wearing ornate black-and-gold armor.
+  63. **Iron Anvil**: Heavy demolition trooper carrying massive concrete blocks.
+  64. **Road Pig Thug**: Dreadnok anarchist who wields a heavy cinder block attached to a steel pipe.
+  65. **Thrasher**: Dreadnok thug who drives armored vehicles and swings spiked masonry.
+  66. **Ripper**: Dreadnok specialist who utilizes pneumatic jackhammers and heavy blocks.
+  67. **Torch Arsonist**: Dreadnok arsonist carrying scorched stone blocks.
+  68. **Buzzer Thug**: Dreadnok chainsaws-and-cinder block enthusiast.
+  69. **Shadow Zandar**: Master of stealth wearing high-impact shoulder protectors.
+  70. **Zartan Disguise**: Master of disguise utilizing heavy stone weapons that shift colors.
+  71. **Wild Poacher**: Poacher wearing animal pelts and carrying fossilized stone clubs.
+  72. **Hydro-Vanguard**: Scuba shock trooper carrying weighted anchor blocks.
+  73. **Cyber-Vanguard**: Cybernetically augmented trooper with pneumatic stone-crushing fists.
+  74. **Techno-Builder**: Battlefield technician who builds barricades out of heavy blocks.
+  75. **Marine Anchor**: Marine demolition specialist swinging heavy concrete anchors.
+  76. **Bio-Vanguard**: Biosphere defender armed with radioactive slag hammers.
+  77. **Sledgehammer Vanguard**: Specialized demolition Viper carrying concrete-crushing mallets.
+  78. **Cinder Sentry**: Heavy Arctic guard wielding frozen stone columns.
+  79. **Mason Vanguard**: Fortification builder throwing and smashing with raw concrete slabs.
+  80. **Goliath Smasher**: Hulking genetic experiment standing 8 feet tall wielding double cinder-block hammers.
+
+### Operatives 106-125: Elite Command (Specialized Boss-Lite Archetype)
+The most dangerous specialized command operatives. They blend multiple styles: they can fire freeze rays, hurl spinning projectiles, or launch rapid machine gun barrages.
+- **HP**: 6 | **DMG**: 2 | **Speed**: 3.0 m/s | **XP**: 30 | **Cash**: 25
+- **Ability (Tactical Shift)**: Cycles between a machine gun burst, a freeze beam, or a hammer toss.
+- **Elite Command**:
+  81. **Grand Commander**: Supreme leader wearing his iconic chrome faceplate.
+  82. **Intel Duchess**: Intelligence officer wearing sleek black leather and firing rapid bursts.
+  83. **Shadow Assassin**: Ninja assassin wielding dual swords and throwing heavy shurikens.
+  84. **Saboteur Firefly**: Saboteur throwing explosive canisters and laying laser tripwires.
+  85. **Mad Chemist**: Mad scientist utilizing cryogenic beams and mind-control rays.
+  86. **Crimson Twin Right**: Crimson Guard commander who coordinates attacks with his twin.
+  87. **Crimson Twin Left**: Crimson Guard commander who mirrors his brother's acrobatic dodges.
+  88. **Emperor Vanguard**: Genetically engineered emperor firing dual laser pistols and throwing gold crowns.
+  89. **Silver Skull Assassin**: Venezuelan assassin wearing white-and-red skull armor.
+  90. **Chrome Steel Trooper**: Brazilian chrome steel trooper emitting freezing waves.
+  91. **Deadeye Marksman**: Sniper who fires tracking cryo-darts from extreme ranges.
+  92. **Acrobatic Flyer**: Tactical aviator deploying sweeping dual bullet spreads.
+  93. **Bombstriker**: Demolitions expert throwing highly explosive masonry blocks.
+  94. **Zanya Outlaw**: Dreadnok punk who uses heavy sledgehammers and sprays poison perfume.
+  95. **Monkeywrench Thug**: Dreadnok bomb-maker throwing clusters of ticking timers.
+  96. **Shadow Tracker**: Camouflaged scout who teleports and strikes with high knockback.
+  97. **Blade Master Sartina**: Hidden master assassin throwing spinning dual-bladed throwing axes.
+  98. **Primeval Priestess**: Cobra-La high priestess utilizing organic freeze rays.
+  99. **Serpent Leader**: Cobra-La leader who moves like a serpent and slashes with tail-mounted blades.
+  100. **Winged Enforcer**: Winged monster flying overhead and dropping concrete columns.
+
+---
+
+
 ## Debug Color Reference
+
 
 Each enemy type has a unique `self.modulate` color applied in `_ready()` for visual identification during testing. If an enemy is misbehaving, match its color to this table to identify the type.
 

@@ -48,6 +48,9 @@ audio/midi/
 *.mid
 *.midi
 
+# OGG audio files
+*.ogg
+
 
 # Conversion scripts & artifacts
 convert_log.txt

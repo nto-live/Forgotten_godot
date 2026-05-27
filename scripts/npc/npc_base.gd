@@ -1,7 +1,8 @@
 class_name NPCBase
 extends CharacterBody2D
-## Base NPC class with interaction and dialogue support.
-## Integrates with DialogueManager for conversation flow.
+## Base NPC class with interaction, dialogue, and relationship-based favor support.
+## Integrates with DialogueManager and RelationshipTracker for conversation flow
+## and tier-gated behavior.
 
 signal interaction_started
 signal interaction_ended
@@ -15,11 +16,20 @@ enum PresenceContext { OVERWORLD, SIDE_SCROLLER_MISSION, ONE_TIME_ENCOUNTER }
 @export var presence_context: PresenceContext = PresenceContext.OVERWORLD
 @export var roles: Array[String] = []
 
+## Favors this NPC can perform when relationship is high enough.
+## Supported values: "heal", "give_ammo", "give_cash_25", "give_cash_50",
+##                   "give_xp_100", "open_shortcut"
+## Multiple favors are tried in order; the first applicable one fires.
+@export var favors: Array[String] = []
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var interaction_area: Area2D = $InteractionArea
 
 var player_in_range := false
 var is_interacting := false
+
+## Tracks whether we've already granted the first-talk relationship bump this session.
+var _talked_this_session := false
 
 
 func _ready() -> void:
@@ -54,6 +64,11 @@ func start_interaction() -> void:
 	is_interacting = true
 	interaction_started.emit()
 
+	# Grant a small relationship bump the first time the player talks this session.
+	if not _talked_this_session:
+		_talked_this_session = true
+		RelationshipTracker.change_relationship(npc_id, 1)
+
 	# Try to start dialogue through the manager
 	var started := DialogueManager.start_dialogue(npc_id)
 	if not started:
@@ -65,6 +80,9 @@ func start_interaction() -> void:
 ## Called when DialogueManager signals that dialogue has ended for this NPC.
 func _on_dialogue_ended(ended_npc_id: String) -> void:
 	if ended_npc_id == npc_id and is_interacting:
+		# After dialogue, perform a favor if relationship is high enough.
+		if can_do_favor():
+			do_favor()
 		end_interaction()
 
 
@@ -90,3 +108,87 @@ func end_interaction() -> void:
 ## Returns true if this NPC has the given role assigned.
 func has_role(role: String) -> bool:
 	return roles.has(role)
+
+
+# ---------------------------------------------------------------------------
+# Relationship helpers
+# ---------------------------------------------------------------------------
+
+## Returns this NPC's current relationship value.
+func get_relationship() -> int:
+	return RelationshipTracker.get_relationship(npc_id)
+
+
+## Returns this NPC's current relationship tier name (e.g. "Friendly").
+func get_tier() -> String:
+	return RelationshipTracker.get_tier(npc_id)
+
+
+## Returns true if the player's relationship with this NPC is Friendly or higher.
+func can_do_favor() -> bool:
+	return favors.size() > 0 and RelationshipTracker.is_at_least_friendly(npc_id)
+
+
+## Performs the first applicable favor from the favors list.
+## Favors are gated by tier: basic favors at Friendly, bigger ones at Trusted/Bonded.
+func do_favor() -> void:
+	var stats: PlayerStats = GameManager.player_stats
+	if not stats:
+		return
+
+	var rel := get_relationship()
+	var dialogue_ui = get_node_or_null("/root/DialogueUI")
+
+	for favor in favors:
+		match favor:
+			"heal":
+				if rel >= RelationshipTracker.FAVOR_THRESHOLD and stats.life < stats.max_life:
+					stats.heal(GameConfig.WOMAN_HEAL_AMOUNT)
+					AudioManager.play_sfx("heal")
+					_show_favor_message(dialogue_ui, "%s: \"Here, let me patch you up.\"" % npc_name)
+					return
+
+			"give_ammo":
+				if rel >= RelationshipTracker.TRUSTED_THRESHOLD and stats.ammo < stats.max_ammo:
+					stats.restore_ammo(10)
+					_show_favor_message(dialogue_ui, "%s: \"Take some ammunition. You'll need it.\"" % npc_name)
+					return
+
+			"give_cash_25":
+				if rel >= RelationshipTracker.TRUSTED_THRESHOLD:
+					stats.add_cash(25)
+					_show_favor_message(dialogue_ui, "%s: \"A little something for the road.\"" % npc_name)
+					return
+
+			"give_cash_50":
+				if rel >= RelationshipTracker.BONDED_THRESHOLD:
+					stats.add_cash(50)
+					_show_favor_message(dialogue_ui, "%s: \"I've been saving this for someone who deserves it.\"" % npc_name)
+					return
+
+			"give_xp_100":
+				if rel >= RelationshipTracker.TRUSTED_THRESHOLD:
+					stats.add_xp(100)
+					_show_favor_message(dialogue_ui, "%s: \"I'll teach you what I know.\"" % npc_name)
+					return
+
+			"open_shortcut":
+				if rel >= RelationshipTracker.BONDED_THRESHOLD:
+					_open_shortcut_for_player()
+					_show_favor_message(dialogue_ui, "%s: \"I know a way through. Follow me.\"" % npc_name)
+					return
+
+
+## Displays a short flavor message via DialogueUI if available.
+func _show_favor_message(dialogue_ui: Node, message: String) -> void:
+	if dialogue_ui and dialogue_ui.has_method("show_message"):
+		dialogue_ui.show_message(message)
+
+
+## Called when the "open_shortcut" favor fires. Override in subclasses for specific behavior.
+func _open_shortcut_for_player() -> void:
+	# Default: signal nearby blocker gates that this NPC vouches for the player.
+	var gates := get_tree().get_nodes_in_group("npc_assist_gates")
+	for gate in gates:
+		if gate.has_method("unlock_via_relationship"):
+			gate.unlock_via_relationship(npc_id)

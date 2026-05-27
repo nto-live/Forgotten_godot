@@ -16,6 +16,11 @@ const TIER_NAMES := {
 	Tier.BONDED: "Bonded",
 }
 
+## Minimum relationship values required for each tier.
+const FAVOR_THRESHOLD   := 1  ## Friendly — NPCs begin doing small favors.
+const TRUSTED_THRESHOLD := 3  ## Trusted — NPCs offer bigger help and discounts.
+const BONDED_THRESHOLD  := 5  ## Bonded — NPCs go out of their way for you.
+
 ## Dictionary of npc_id -> int relationship value.
 var _relationships: Dictionary = {}
 
@@ -88,3 +93,22 @@ func get_save_data() -> Dictionary:
 ## Loads relationship data from a save.
 func load_save_data(data: Dictionary) -> void:
 	_relationships = data.duplicate()
+
+
+# ---------------------------------------------------------------------------
+# Convenience tier helpers
+# ---------------------------------------------------------------------------
+
+## Returns true if the NPC is at least Friendly (value >= FAVOR_THRESHOLD).
+func is_at_least_friendly(npc_id: String) -> bool:
+	return get_relationship(npc_id) >= FAVOR_THRESHOLD
+
+
+## Returns true if the NPC is at least Trusted (value >= TRUSTED_THRESHOLD).
+func is_at_least_trusted(npc_id: String) -> bool:
+	return get_relationship(npc_id) >= TRUSTED_THRESHOLD
+
+
+## Returns true if the NPC is at least Bonded (value >= BONDED_THRESHOLD).
+func is_at_least_bonded(npc_id: String) -> bool:
+	return get_relationship(npc_id) >= BONDED_THRESHOLD

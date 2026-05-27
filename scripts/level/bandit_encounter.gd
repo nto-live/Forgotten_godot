@@ -483,8 +483,33 @@ func _spawn_enemies() -> void:
 
 
 func _get_enemy_composition() -> Array[String]:
-	var pool: Array[String] = ["StreetBrute", "RiotEnforcer", "RazorHound", "BoneSoldier", "SmokeMystic", "SewerCrawler", "MolotovJuggler", "ChainWhipper", "MirrorPhantom", "FireballGunner", "MechHarpy"]
+	var easy_pool: Array[String] = ["StreetBrute", "RazorHound", "SewerCrawler"]
+	var normal_pool: Array[String] = ["StreetBrute", "RiotEnforcer", "RazorHound", "BoneSoldier", "SmokeMystic", "SewerCrawler"]
+	var hard_pool: Array[String] = ["MolotovJuggler", "ChainWhipper", "MirrorPhantom", "FireballGunner", "MechHarpy", "RiotEnforcer"]
+	
+	var pool := normal_pool
 	var count := randi_range(1, 3)
+	
+	match threat_level:
+		1:
+			pool = easy_pool
+			count = randi_range(1, 2)
+		2:
+			pool = normal_pool
+			count = 2
+		3:
+			pool = normal_pool + hard_pool
+			count = randi_range(2, 3)
+		4:
+			pool = hard_pool
+			count = 3
+		5:
+			pool = hard_pool
+			count = randi_range(3, 4)
+		_:
+			pool = normal_pool
+			count = randi_range(1, 3)
+			
 	var result: Array[String] = []
 	for i in count:
 		result.append(pool[randi() % pool.size()])

@@ -50,6 +50,7 @@ func _ready() -> void:
 
 	_ensure_sfx_files()
 	_build_playlist()
+	print("[AudioManager] Found %d tracks in %s" % [_playlist.size(), MUSIC_DIR])
 
 	# Start the playlist immediately (random first track)
 	if _playlist.size() > 0:
@@ -71,10 +72,10 @@ func _build_playlist() -> void:
 	var file_name := dir.get_next()
 	while file_name != "":
 		if not dir.current_is_dir():
-			# Accept .ogg files (skip .import shadow files)
+			# Accept .ogg files (skip .import shadow files and .gdkeep)
 			if file_name.ends_with(".ogg") and not file_name.ends_with(".import"):
-				# Exclude Victory track from the random rotation
-				if not file_name.to_lower().begins_with("victory"):
+				# Only skip the .gdkeep placeholder and Victory track
+				if file_name != ".gdkeep" and not file_name.to_lower().begins_with("victory"):
 					var full_path := MUSIC_DIR + file_name
 					_playlist.append(full_path)
 		file_name = dir.get_next()

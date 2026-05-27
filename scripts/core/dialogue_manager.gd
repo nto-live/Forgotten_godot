@@ -26,6 +26,145 @@ var _active_npc_id: String = ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_all_dialogue()
+	_generate_procedural_dialogue()
+
+
+func _generate_procedural_dialogue() -> void:
+	var first_names := ["Silas", "Cassian", "Maeve", "Gideon", "Beatrix", "Vance", "Kaelen", "Fiona", "Dante", "Helena", "Julian", "Clara", "Orion", "Lyra", "Jasper", "Iris", "Valerian", "Seraphina", "Dorian", "Elowen"]
+	var last_names := ["Stone", "Vance", "Blackwood", "Frost", "Ironwood", "Sterling", "Holloway", "Thorne", "Clay", "Miller", "Ashford", "Kingsley", "Lockwood", "Cross", "Vane", "Mercer", "Rook", "Gallow", "Grimm", "Bane"]
+	var titles := ["the Cursed", "the Blind", "the Broken", "the Mysterious", "the Lost", "the Mad", "the Wise", "the Silent", "the Exile", "the Ghost", "the Drunkard", "the Scholar", "the Scavenger", "the Smuggler"]
+	
+	var backstories := [
+		"I once ran a successful baking business until a radioactive pie exploded in my face.",
+		"I spent twenty years cataloging the species of toxic sewer rats. Fascinating creatures.",
+		"I am a retired safe-cracker. Now I just crack walnuts for the local squirrels.",
+		"A radioactive leak gave me perfect pitch, but it also made my cassock glow in the dark.",
+		"I keep finding weird coins inside old radio transmitters. I think the music is cursed.",
+		"They kicked me out of the cathedral for blessing loaded handguns before choir practice.",
+		"I grow flowers using graveyard soil. The blooms are illegal, but they smell delicious.",
+		"My radio broadcasts get intercepted by alien signals. Or maybe it's just heavy static.",
+		"I collect copper wiring from abandoned vending machines. It's a tough but honest living.",
+		"I sold my soul to a mysterious merchant for a golden pocket watch that ticks backwards."
+	]
+
+	var quest_items := ["VintageWineBottle", "GoldenPocketWatch", "OperaTicketStub", "FamilyPhotograph", "SilverCigarCase", "FlourBag", "Crucifix"]
+
+	var rng := RandomNumberGenerator.new()
+	
+	for i in range(1, 1001):
+		var npc_id := "proc_npc_%d" % i
+		rng.seed = hash(npc_id)
+		
+		var f_name: String = first_names[rng.randi() % first_names.size()]
+		var l_name: String = last_names[rng.randi() % last_names.size()]
+		var title: String = titles[rng.randi() % titles.size()]
+		var display_name := "%s %s %s" % [f_name, l_name, title]
+		
+		# Role
+		var role_roll := rng.randf()
+		var role := "Ambient"
+		if role_roll < 0.60:
+			role = "Ambient"
+		elif role_roll < 0.80:
+			role = "Shopkeeper"
+		elif role_roll < 0.95:
+			role = "QuestGiver"
+		else:
+			role = "Cursed"
+
+		var backstory: String = backstories[rng.randi() % backstories.size()]
+		var conversations := {}
+		
+		match role:
+			"Ambient":
+				conversations["start"] = {
+					"priority": 1,
+					"lines": [
+						{"text": "Hello, Charlie. My name is %s." % display_name},
+						{"text": backstory},
+						{"text": "Stay safe out there in the decline."}
+					],
+					"choices": []
+				}
+			"Shopkeeper":
+				conversations["start"] = {
+					"priority": 1,
+					"lines": [
+						{"text": "Greetings, traveler! I am %s." % display_name},
+						{"text": "I sell random goods from the decline. Care to trade?"}
+					],
+					"choices": [
+						{"text": "Show me what you have.", "next": "open_shop"},
+						{"text": "No thank you.", "next": null}
+					]
+				}
+				conversations["open_shop"] = {
+					"lines": [
+						{"text": "Right away. Let's see what strikes your eye..."}
+					],
+					"effect": "open_proc_shop"
+				}
+			"QuestGiver":
+				var q_item: String = quest_items[rng.randi() % quest_items.size()]
+				conversations["start"] = {
+					"priority": 1,
+					"condition": "not_quest_complete_proc_quest_%d" % i,
+					"lines": [
+						{"text": "Charlie! I am %s." % display_name},
+						{"text": "I desperately need a %s for my research." % q_item}
+					],
+					"choices": [
+						{"text": "I have one right here!", "condition": "has_item_%s" % q_item, "next": "complete_quest"},
+						{"text": "I will keep an eye out for it.", "next": null}
+					]
+				}
+				conversations["complete_quest"] = {
+					"lines": [
+						{"text": "Incredible! Thank you so much! Here is a reward."}
+					],
+					"effect": "complete_proc_quest_%s_%d" % [q_item, i]
+				}
+				conversations["quest_done"] = {
+					"priority": 2,
+					"condition": "quest_complete_proc_quest_%d" % i,
+					"lines": [
+						{"text": "Thank you again for the %s. You are a savior!" % q_item}
+					],
+					"choices": []
+				}
+			"Cursed":
+				conversations["start"] = {
+					"priority": 1,
+					"lines": [
+						{"text": "Charlie... I am %s..." % display_name},
+						{"text": "The shadows... they whisper of your doom... feel the curse creep through your veins..."}
+					],
+					"effect": "apply_curse",
+					"choices": []
+				}
+		
+		_dialogue_data[npc_id] = {
+			"npc_id": npc_id,
+			"npc_name": display_name,
+			"conversations": conversations
+		}
+		
+	# Destroyer Dialogue
+	var dest_id := "proc_npc_destroyer"
+	var dest_convs := {}
+	dest_convs["start"] = {
+		"priority": 1,
+		"lines": [
+			{"text": "Behold... the absolute end of all things!"}
+		],
+		"effect": "trigger_screen_kill",
+		"choices": []
+	}
+	_dialogue_data[dest_id] = {
+		"npc_id": dest_id,
+		"npc_name": "Gorgon the Shattered",
+		"conversations": dest_convs
+	}
 
 
 # ---------------------------------------------------------------------------
@@ -242,6 +381,11 @@ func _evaluate_condition(condition: String) -> bool:
 		var quest_id: String = condition.substr("quest_complete_".length())
 		return _quests.get(quest_id, "") == "complete"
 
+	# not_quest_complete_X
+	if condition.begins_with("not_quest_complete_"):
+		var quest_id: String = condition.substr("not_quest_complete_".length())
+		return _quests.get(quest_id, "") != "complete"
+
 	# cake_quest_not_started — special shorthand
 	if condition == "cake_quest_not_started":
 		return not _quests.has("cake_quest")
@@ -402,6 +546,74 @@ func _apply_effect(effect: String) -> void:
 		var ally_id: String = effect.substr("recruit_ally_".length())
 		if not GameManager.recruited_allies.has(ally_id):
 			GameManager.recruited_allies.append(ally_id)
+		return
+
+	# open_proc_shop
+	if effect == "open_proc_shop":
+		var npcs = get_tree().get_nodes_in_group("npcs")
+		for npc in npcs:
+			if npc.get("npc_id") == _active_npc_id and npc.has_method("open_shop"):
+				npc.open_shop()
+				break
+		return
+
+	# apply_curse
+	if effect == "apply_curse":
+		var roll := randf()
+		if roll < 0.25:
+			stats.take_damage(int(stats.max_life * 0.2)) # take 20% max life damage
+			AudioManager.play_sfx("hit")
+		elif roll < 0.50:
+			stats.add_cash(-10) # lose 10 cash
+		elif roll < 0.75:
+			stats.add_xp(50) # mysterious positive curse
+		else:
+			# Apply visual modulate to player
+			var player_node = get_tree().get_first_node_in_group("player")
+			if player_node:
+				player_node.modulate = Color(0.6, 0.2, 0.8) # purple curse!
+		AudioManager.play_sfx("shoot")
+		return
+
+	# trigger_screen_kill
+	if effect == "trigger_screen_kill":
+		# Trigger the event
+		var overworld = get_tree().current_scene
+		if overworld and overworld.has_method("trigger_proc_screen_kill"):
+			overworld.trigger_proc_screen_kill()
+		else:
+			# If in side-scroller, kill all enemies via level generator / level controller
+			var active_waves = get_tree().get_nodes_in_group("level_controller")
+			for controller in active_waves:
+				if controller.has_method("trigger_proc_screen_kill"):
+					controller.trigger_proc_screen_kill()
+				elif controller.has_method("defeat_all_active_enemies"):
+					controller.defeat_all_active_enemies()
+					
+		# Mark destroyer broken in save manager
+		SaveManager.set("destroyer_broken", true)
+		SaveManager.save_game()
+		
+		# Break the NPC visual
+		var npcs = get_tree().get_nodes_in_group("npcs")
+		for npc in npcs:
+			if npc.get("npc_id") == "proc_npc_destroyer" and npc.has_method("shatter"):
+				npc.shatter()
+				break
+		return
+
+	# complete_proc_quest_X_Y
+	if effect.begins_with("complete_proc_quest_"):
+		var parts := effect.substr("complete_proc_quest_".length()).split("_")
+		if parts.size() >= 2:
+			var q_item := parts[0]
+			var idx := int(parts[1])
+			if stats.has_item(q_item):
+				stats.remove_item(q_item)
+				_quests["proc_quest_%d" % idx] = "complete"
+				stats.add_xp(100)
+				stats.add_cash(50)
+				AudioManager.play_sfx("levelup")
 		return
 
 	push_warning("DialogueManager: Unknown effect '%s'" % effect)

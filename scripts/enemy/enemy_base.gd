@@ -41,10 +41,26 @@ const GRAVITY := 480.0
 
 
 func _ready() -> void:
+	var multiplier := 1.0
+	var bandit_inv = get_node_or_null("/root/BanditInvasion")
+	if bandit_inv and bandit_inv.has_method("get_average_threat"):
+		var avg_threat: float = bandit_inv.get_average_threat()
+		# Scale up to 2.5x health/damage/rewards at max threat (5.0)
+		multiplier = 1.0 + (avg_threat / 5.0) * 1.5
+		print("[EnemyBase] Dynamic scaling: average threat is %f. Multiplier: %f" % [avg_threat, multiplier])
+
+	health = maxi(1, int(round(health * multiplier)))
+	damage = maxi(1, int(round(damage * multiplier)))
+	xp_reward = maxi(1, int(round(xp_reward * multiplier)))
+	cash_reward = maxi(1, int(round(cash_reward * multiplier)))
+
 	current_health = health
 	add_to_group("enemies")
 	_setup_sprite()
 	_setup_eyes()
+	if multiplier > 1.0:
+		var blend_factor := clampf((multiplier - 1.0) / 1.5, 0.0, 0.75)
+		modulate = modulate.lerp(Color(1.0, 0.3, 0.2), blend_factor)
 	# Randomize patrol behavior
 	_spawn_x = global_position.x
 	_patrol_dir = 1.0 if randf() > 0.5 else -1.0

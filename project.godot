@@ -10,6 +10,8 @@ config/name="Protection Racket"
 config/description="A Zelda II-style action RPG set in a gritty urban world."
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
+boot_splash/image="res://icon.png"
+config/icon="res://icon.png"
 
 [autoload]
 
@@ -32,6 +34,8 @@ PauseMenu="*res://scripts/ui/pause_menu.gd"
 FleePrompt="*res://scripts/ui/flee_prompt.gd"
 AbilityCelebration="*res://scripts/ui/ability_celebration.gd"
 RumbleManager="*res://scripts/core/rumble_manager.gd"
+PlaceDatabase="*res://scripts/core/place_database.gd"
+AchievementManager="*res://scripts/core/achievement_manager.gd"
 
 [display]
 
@@ -154,5 +158,6 @@ flee={
 
 [rendering]
 
+rendering_device/driver.windows="d3d12"
 textures/canvas_textures/default_texture_filter=0
 environment/defaults/default_clear_color=Color(0.08, 0.08, 0.12, 1)

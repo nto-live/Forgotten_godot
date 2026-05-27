@@ -32,8 +32,55 @@ func start_waves() -> void:
 	if waves.is_empty():
 		level_cleared.emit()
 		return
+		
+	var player_stats := GameManager.player_stats
+	if player_stats and player_stats.has_item("DoomsdayMusicBox"):
+		player_stats.remove_item("DoomsdayMusicBox")
+		_trigger_doomsday_wipe()
+		return
+		
 	await get_tree().create_timer(1.0).timeout
 	_advance_wave()
+
+
+func _trigger_doomsday_wipe() -> void:
+	var canvas_layer := CanvasLayer.new()
+	canvas_layer.layer = 100
+	add_child(canvas_layer)
+	
+	var flash := ColorRect.new()
+	flash.color = Color.WHITE
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas_layer.add_child(flash)
+	
+	AudioManager.play_sfx("levelup")
+	
+	var label := Label.new()
+	label.text = "DOOMSDAY WIPED"
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", Color.RED)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas_layer.add_child(label)
+	
+	var tween := create_tween()
+	tween.tween_property(flash, "modulate:a", 0.0, 1.5)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 1.5)
+	tween.tween_callback(canvas_layer.queue_free)
+	
+	is_cleared = true
+	level_cleared.emit()
+	AudioManager.play_victory_then_playlist()
+	GameManager.save_progress()
+	
+	var dog := get_tree().get_first_node_in_group("dog_companion")
+	if dog and dog.has_method("on_poi_cleared"):
+		dog.on_poi_cleared()
+		
+	var sabbatical := get_tree().get_first_node_in_group("sabbatical")
+	if sabbatical and sabbatical.has_method("increment_pois_cleared"):
+		sabbatical.increment_pois_cleared()
 
 
 func _advance_wave() -> void:
@@ -204,3 +251,7 @@ func get_current_wave() -> int:
 
 func get_total_waves() -> int:
 	return waves.size()
+
+
+func trigger_proc_screen_kill() -> void:
+	_trigger_doomsday_wipe()

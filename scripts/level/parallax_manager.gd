@@ -82,6 +82,7 @@ func _add_texture_layer(tex: Texture2D, config: Dictionary) -> void:
 	sprite.centered = false
 	sprite.position = Vector2(0, -240)
 	sprite.z_index = config.z_index
+	sprite.modulate = sprite.modulate * _get_threat_modulate()
 	layer.add_child(sprite)
 
 
@@ -116,7 +117,20 @@ func _add_layer(img: Image, config: Dictionary) -> void:
 	sprite.centered = false
 	sprite.position = Vector2(0, -240)
 	sprite.z_index = config.z_index
+	sprite.modulate = sprite.modulate * _get_threat_modulate()
 	layer.add_child(sprite)
+
+
+func _get_threat_modulate() -> Color:
+	var multiplier := Color(1.0, 1.0, 1.0)
+	var bandit_inv = get_node_or_null("/root/BanditInvasion")
+	if bandit_inv and bandit_inv.has_method("get_average_threat"):
+		var avg_threat: float = bandit_inv.get_average_threat()
+		# Scale dynamically to reddish/orange tint as threat goes up (0.0 to 5.0)
+		var factor := avg_threat / 5.0
+		# Lerp from standard white to a dramatically hostile reddish-apocalyptic orange
+		multiplier = Color(1.0, 1.0, 1.0).lerp(Color(1.2, 0.45, 0.3), factor)
+	return multiplier
 
 
 func _generate_layer_texture(level_type: LevelController.LevelType, layer_id: int, size: Vector2i) -> Image:
