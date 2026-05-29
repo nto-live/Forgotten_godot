@@ -222,7 +222,7 @@ func _get_all_abilities_static_info() -> Array:
 		# Category 1: Mobster Cunning
 		{"name": "Brass Knuckle Polish", "discipline": "Mobster Cunning", "effect": "+10% Melee Speed", "desc": "Keeps your brass knuckles friction-free and lightning-fast."},
 		{"name": "Weighted Handwraps", "discipline": "Mobster Cunning", "effect": "+1 Melee Damage", "desc": "Adds lead weights to your gloves for bone-shattering strikes."},
-		{"name": "Street-Fighter Stance", "discipline": "Mobster Cunning", "effect": "+15% Melee Knockback", "desc": "A low, balanced stance that leverages your body weight."},
+		{"name": "Brawler's Stance", "discipline": "Mobster Cunning", "effect": "+15% Melee Knockback", "desc": "A low, balanced stance that leverages your body weight."},
 		{"name": "Cheap Shot", "discipline": "Mobster Cunning", "effect": "+20% Backstab Damage", "desc": "Deals extra damage when striking enemies from behind."},
 		{"name": "Sucker Punch", "discipline": "Mobster Cunning", "effect": "10% Stun Chance", "desc": "Melee hits have a chance to briefly daze standard opponents."},
 		{"name": "Lead Blackjack", "discipline": "Mobster Cunning", "effect": "+1 Melee Range", "desc": "Extends the reach of your close-range blackjack sweeps."},

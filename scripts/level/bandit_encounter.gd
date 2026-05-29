@@ -483,10 +483,9 @@ func _spawn_enemies() -> void:
 
 
 func _get_enemy_composition() -> Array[String]:
-	var easy_pool: Array[String] = ["StreetBrute", "RazorHound", "SewerCrawler"]
-	var normal_pool: Array[String] = ["StreetBrute", "RiotEnforcer", "RazorHound", "BoneSoldier", "SmokeMystic", "SewerCrawler"]
-	var hard_pool: Array[String] = ["MolotovJuggler", "ChainWhipper", "MirrorPhantom", "FireballGunner", "MechHarpy", "RiotEnforcer"]
-	
+	var easy_pool: Array[String] = ["StreetBrute", "RazorHound", "SewerCrawler", "Flying01", "Magic01"]
+	var normal_pool: Array[String] = ["StreetBrute", "RiotEnforcer", "RazorHound", "BoneSoldier", "SmokeMystic", "SewerCrawler", "Flying02", "Magic02"]
+	var hard_pool: Array[String] = ["MolotovJuggler", "ChainWhipper", "MirrorPhantom", "FireballGunner", "MechHarpy", "RiotEnforcer", "Flying03", "Magic03"]
 	var pool := normal_pool
 	var count := randi_range(1, 3)
 	
@@ -544,7 +543,12 @@ func _create_enemy(enemy_type: String) -> Node2D:
 		"MechHarpy":
 			script_path = "res://scripts/enemy/mech_harpy.gd"
 		_:
-			return null
+			if enemy_type.begins_with("Flying"):
+				script_path = "res://scripts/enemy/flying_enemy.gd"
+			elif enemy_type.begins_with("Magic"):
+				script_path = "res://scripts/enemy/magic_enemy.gd"
+			else:
+				return null
 	
 	var script_res = ResourceLoader.load(script_path)
 	if script_res == null:
@@ -563,7 +567,9 @@ func _create_enemy(enemy_type: String) -> Node2D:
 	enemy.name = enemy_type
 	enemy.collision_layer = 2
 	enemy.collision_mask = 4
-	
+	if enemy_type.begins_with("Flying"):
+		enemy.collision_mask = 0
+
 	# Sprite
 	var sprite := Sprite2D.new()
 	sprite.name = "Sprite2D"
@@ -577,7 +583,7 @@ func _create_enemy(enemy_type: String) -> Node2D:
 	col.position = Vector2(0, -12)
 	var shape := RectangleShape2D.new()
 	var col_size := Vector2(12, 24)
-	if enemy_type == "RazorHound":
+	if enemy_type == "RazorHound" or enemy_type.begins_with("Flying"):
 		col_size = Vector2(12, 12)
 	shape.size = col_size
 	col.shape = shape

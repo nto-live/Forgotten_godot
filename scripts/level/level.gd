@@ -1,6 +1,6 @@
 class_name LevelController
 extends Node2D
-## Level controller managing wave-based encounters (Zelda II style).
+## Level controller managing wave-based encounters.
 
 signal wave_started(wave_index: int)
 signal wave_cleared(wave_index: int)

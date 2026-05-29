@@ -116,10 +116,10 @@ AudioManager.stop_music()
 ### Source MIDI Files
 Original MIDI files are preserved in `Assets/music/` alongside the soundfonts for future re-rendering if needed:
 - `Assets/music/*.mid` — source MIDI files
-- `Assets/music/GenesiSF.SF2` — Genesis/Mega Drive soundfont (primary)
+- `Assets/music/retro_fm.SF2` — FM synthesis soundfont (primary)
 - `Assets/music/Casio_CTK-230_GM.sf2` — Casio General MIDI (alternative, softer)
-- `Assets/music/Pac-Man-W2_.sf2` — Pac-Man style (alternative, arcade)
-- `Assets/music/SegaPCM_Basses.sf2` — Sega PCM bass patches (supplemental)
+- `Assets/music/arcade_synth.sf2` — Arcade style (alternative, arcade)
+- `Assets/music/pcm_basses.sf2` — PCM bass patches (supplemental)
 
 ### Missing Track: d_CR5390
 - Source MIDI exists (`Assets/music/d_CR5390.mid`) but WAV conversion pending

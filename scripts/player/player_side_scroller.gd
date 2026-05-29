@@ -1,6 +1,6 @@
 class_name PlayerSideScroller
 extends CharacterBody2D
-## Zelda II-style side-scroller controller for Charlie.
+## Side-scrolling action RPG controller for Charlie.
 ## Handles movement, jumping, crouching, ladder climbing, and damage response.
 
 signal hit_taken(damage: int)

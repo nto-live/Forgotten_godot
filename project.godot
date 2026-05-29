@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="Protection Racket"
-config/description="A Zelda II-style action RPG set in a gritty urban world."
+config/description="A side-scrolling action RPG set in a gritty urban world."
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 boot_splash/image="res://icon.png"

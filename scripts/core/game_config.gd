@@ -195,7 +195,7 @@ const SCENE_LEVEL_PASS := "res://scenes/level_pass.tscn"
 const SCENE_BANDIT_ENCOUNTER := "res://scenes/bandit_encounter.tscn"
 
 # -------------------------------------------------------
-# Overworld (top-down, screen-based Zelda II style)
+# Overworld (top-down, screen-based navigation)
 # -------------------------------------------------------
 const OVERWORLD_SCREEN_WIDTH := 2560   # 8 native screens wide (8 * 320)
 const OVERWORLD_SCREEN_HEIGHT := 480   # 2 native screens tall (2 * 240)

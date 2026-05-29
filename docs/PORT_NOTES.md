@@ -2,13 +2,13 @@
 
 ## Overview
 This is a port of the Unity "Protection Racket" project to Godot 4.3.
-The game is a Zelda II-style action RPG set in a gritty urban world.
+The game is a side-scrolling action RPG set in a gritty urban world.
 
 ## Architecture
 
 ### Game Modes
 - **Overworld**: Top-down city exploration with grid-based map
-- **Side-Scroller Levels**: Zelda II-style combat with wave-based encounters
+- **Side-Scroller Levels**: Side-scrolling combat with wave-based encounters
 
 ### Core Systems (Autoloads)
 - `GameManager` - Scene management, pause, global state

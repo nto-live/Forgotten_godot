@@ -76,7 +76,7 @@ Signals: `sabbatical_triggered` · `sabbatical_completed`
 
 ## Player
 
-**player_side_scroller.gd** (`class_name PlayerSideScroller`) — Zelda II-style side-scrolling movement and physics.
+**player_side_scroller.gd** (`class_name PlayerSideScroller`) — Side-scrolling movement and physics.
 `apply_hit(damage, knockback_dir)` · `set_attacking(bool)` · `set_speed_multiplier(float)`
 Signals: `hit_taken(damage)` · `died`
 Children: `Sprite2D`, `AnimationPlayer`, `GroundCheck`, `LadderCheck`, `PlayerStats`, `PlayerCombat`, `Hurtbox`
@@ -176,7 +176,7 @@ Exports: `smoothing_speed`, `overworld_zoom`, `sidescroller_zoom`
 
 ## Overworld
 
-**overworld_scene.gd** — Overworld scene root. Manages screen-based navigation (Zelda II style). Handles screen transitions, loading/unloading screen content, and POI spawning.
+**overworld_scene.gd** — Overworld scene root. Manages screen-based navigation. Handles screen transitions, loading/unloading screen content, and POI spawning.
 Signals: `screen_changed(new_col, new_row)`
 
 **overworld_grid.gd** (`class_name OverworldGrid`) — Grid data structure (8×6 screens, 2560×480px each).

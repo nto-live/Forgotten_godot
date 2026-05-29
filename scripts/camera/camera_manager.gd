@@ -1,7 +1,7 @@
 class_name CameraManager
 extends Camera2D
 ## Manages camera behavior for overworld and side-scroller modes.
-## In overworld mode, camera is locked to screen bounds (Zelda II style).
+## In overworld mode, camera is locked to screen bounds (screen-based navigation).
 ## In side-scroller mode, camera follows player with smooth scrolling.
 
 enum CameraMode { OVERWORLD, SIDE_SCROLLER }

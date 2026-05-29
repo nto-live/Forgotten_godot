@@ -26,7 +26,7 @@ Abilities are grouped into five distinct thematic disciplines, each represented 
 |---|---|---|---|---|
 | 1 | **Brass Knuckle Polish** | Mobster Cunning | `+10% Melee Speed` | Keeps your brass knuckles friction-free and lightning-fast. |
 | 2 | **Weighted Handwraps** | Mobster Cunning | `+1 Melee Damage` | Adds lead weights to your gloves for bone-shattering strikes. |
-| 3 | **Street-Fighter Stance** | Mobster Cunning | `+15% Melee Knockback` | A low, balanced stance that leverages your body weight. |
+| 3 | **Brawler's Stance** | Mobster Cunning | `+15% Melee Knockback` | A low, balanced stance that leverages your body weight. |
 | 4 | **Cheap Shot** | Mobster Cunning | `+20% Backstab Damage` | Deals extra damage when striking enemies from behind. |
 | 5 | **Sucker Punch** | Mobster Cunning | `10% Stun Chance` | Melee hits have a chance to briefly daze standard opponents. |
 | 6 | **Lead Blackjack** | Mobster Cunning | `+1 Melee Range` | Extends the reach of your close-range blackjack sweeps. |

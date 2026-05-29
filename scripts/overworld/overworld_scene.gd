@@ -1,5 +1,5 @@
 extends Node2D
-## Overworld scene root. Manages screen-based navigation (Zelda II style).
+## Overworld scene root. Manages screen-based navigation.
 ## The overworld is an 8×6 grid of large screens (2560×480px each).
 ## Camera is locked to the current screen. Transitions slide to adjacent screens.
 
@@ -3016,7 +3016,7 @@ func _get_all_abilities_data() -> Array:
 		# Category 1: Mobster Cunning (Abilities 1-20, Red "#FF3333")
 		["Brass Knuckle Polish", "Mobster Cunning", "XP", 25, "#FF3333"],
 		["Weighted Handwraps", "Mobster Cunning", "XP", 40, "#FF3333"],
-		["Street-Fighter Stance", "Mobster Cunning", "XP", 30, "#FF3333"],
+		["Brawler's Stance", "Mobster Cunning", "XP", 30, "#FF3333"],
 		["Cheap Shot", "Mobster Cunning", "XP", 50, "#FF3333"],
 		["Sucker Punch", "Mobster Cunning", "XP", 45, "#FF3333"],
 		["Lead Blackjack", "Mobster Cunning", "XP", 35, "#FF3333"],

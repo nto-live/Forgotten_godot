@@ -12,11 +12,11 @@ The player controls **Charlie**, a portly Italian-American theatrical mob boss a
 
 Core pillars:
 
-* 8-bit pixel art presentation (NES/Mega Man style)
+* 8-bit pixel art presentation (NES-era style)
 * top-down NYC overworld grid
 * side-scrolling action combat with ornate architecture backdrops
 * RPG-style leveling
-* mobster opera tone (inspired by The Three Tenors)
+* mobster opera tone (inspired by classic Italian opera)
 * deliberate, weighty movement
 * cinematic but simple NES-inspired design
 * voice-based special attacks (opera powers)
@@ -38,7 +38,7 @@ The game uses two camera/gameplay modes:
 
 #### Overworld Mode
 
-Top-down 2D exploration with screen-based navigation (Zelda II-style).
+Top-down 2D exploration with screen-based navigation.
 
 Used for:
 
@@ -85,7 +85,7 @@ A player travels **Overworld → Side-Scroller Leg → Overworld**, and can retu
 
 ### Overworld Regions
 
-Each overworld region is a Zelda II-style screen grid, but regions vary in size, theme, and density. The full set of regions:
+Each overworld region is a screen-based grid, but regions vary in size, theme, and density. The full set of regions:
 
 | Region | Type | Status | Connecting Leg(s) |
 |--------|------|--------|-------------------|
@@ -138,7 +138,7 @@ This three-way classification is referenced by every `npcs-batchN.md` document. 
 
 8-bit pixel art with NYC crime-era architecture. NES-era color restrictions and tile density.
 
-**Overworld**: A Zelda II-style screen-based city grid. The overworld is an 8×6 grid of large explorable screens. Each screen is a full chunk of city (8 screens wide × 2 screens tall in pixel area). When Charlie walks to the edge of a screen, the view transitions to the adjacent screen — content is continuous (roads, sidewalks, and buildings connect across screen boundaries) but the camera is locked to one screen at a time. No tropical or island feel — this is concrete, steel, and brick.
+**Overworld**: A screen-based city grid. The overworld is an 8×6 grid of large explorable screens. Each screen is a full chunk of city (8 screens wide × 2 screens tall in pixel area). When Charlie walks to the edge of a screen, the view transitions to the adjacent screen — content is continuous (roads, sidewalks, and buildings connect across screen boundaries) but the camera is locked to one screen at a time. No tropical or island feel — this is concrete, steel, and brick.
 
 **Side-Scroller Backgrounds**: Multi-layer parallax scrolling backgrounds showing NYC depth. Ornate storefronts, brick facades, fire escapes, and skyline silhouettes at different scroll speeds.
 
@@ -156,7 +156,7 @@ Rules:
 
 ### Overworld Map Style
 
-The overworld uses a **screen-based grid system** inspired by Zelda II's overworld. The city is divided into a grid of large, individually-loaded screens that Charlie navigates in real-time top-down view.
+The overworld uses a **screen-based grid system**. The city is divided into a grid of large, individually-loaded screens that Charlie navigates in real-time top-down view.
 
 **Structure:**
 
@@ -252,7 +252,7 @@ All side-scrolling combat levels use **multi-layer parallax scrolling** to creat
 
 ### Character Design Reference
 
-**Charlie** - Inspired by The Three Tenors:
+**Charlie** - Inspired by classic Italian opera singers:
 * Portly/rotund build (wider sprite base)
 * Italian heritage (expressive features, dramatic gestures)
 * Always in formal attire: Black tuxedo, white shirt, black tie
@@ -349,7 +349,7 @@ Abilities are permanent upgrades found as pickups in levels. Once collected, the
 
 #### Thrust Design Notes
 
-- Upthrust and downthrust are inspired directly by Zelda II's Link — they add vertical combat options to the side-scrolling melee system
+- Upthrust and downthrust add vertical combat options to the side-scrolling melee system
 - Upthrust is the primary counter to aerial enemies (Floating Watchers, airborne bosses)
 - Downthrust rewards aggressive aerial play — bouncing off enemies lets Charlie stay airborne and avoid ground hazards
 - Both thrusts use the same damage as standing melee but with directional hitboxes

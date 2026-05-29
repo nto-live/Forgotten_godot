@@ -251,39 +251,15 @@ func _place_building_row(start_x: int, start_y: int, total_width: int, row_heigh
 
 
 func _create_single_building(bx: int, by: int, bw: int, bh: int) -> void:
-	var roof_colors := [
-		Color(0.55, 0.23, 0.23),  # Brick red
-		Color(0.42, 0.26, 0.15),  # Brown
-		Color(0.35, 0.35, 0.42),  # Slate gray
-		Color(0.3, 0.2, 0.2),     # Dark
-	]
-	var color: Color = roof_colors[rng.randi() % roof_colors.size()]
-	
+	var palette := _get_building_palette()
+	var color: Color = palette[rng.randi() % palette.size()]
 	var img := Image.create(bw, bh, false, Image.FORMAT_RGBA8)
 	img.fill(color)
 	
-	# Windows (lit yellow dots)
-	var window_spacing_x := 12
-	var window_spacing_y := 14
-	for wx in range(4, bw - 4, window_spacing_x):
-		for wy in range(4, bh - 4, window_spacing_y):
-			var lit := rng.randf() < 0.6
-			var wc := Color(0.9, 0.85, 0.4, 0.8) if lit else Color(0.2, 0.2, 0.25, 0.5)
-			for dx in range(mini(3, bw - wx)):
-				for dy in range(mini(4, bh - wy)):
-					if wx + dx < bw and wy + dy < bh:
-						img.set_pixel(wx + dx, wy + dy, wc)
-	
-	# Border/outline
-	for px in range(bw):
-		img.set_pixel(px, 0, color.darkened(0.4))
-		if bh > 1:
-			img.set_pixel(px, bh - 1, color.darkened(0.4))
-	for py in range(bh):
-		img.set_pixel(0, py, color.darkened(0.4))
-		if bw > 1:
-			img.set_pixel(bw - 1, py, color.darkened(0.4))
-	
+	_apply_building_window_pattern(img, color)
+	_apply_building_detail(img, bw, bh, color)
+	_apply_building_outline(img, color)
+
 	var tex := ImageTexture.create_from_image(img)
 	var sprite := Sprite2D.new()
 	sprite.texture = tex
@@ -301,6 +277,158 @@ func _create_single_building(bx: int, by: int, bw: int, bh: int) -> void:
 	shape.size = Vector2(bw, bh)
 	col.shape = shape
 	body.add_child(col)
+
+func _get_building_palette() -> Array:
+	match screen_type:
+		OverworldGrid.ScreenType.RESIDENTIAL:
+			return [
+				Color(0.62, 0.37, 0.25),
+				Color(0.44, 0.30, 0.22),
+				Color(0.52, 0.44, 0.34),
+			]
+		OverworldGrid.ScreenType.COMMERCIAL:
+			return [
+				Color(0.20, 0.24, 0.33),
+				Color(0.16, 0.18, 0.26),
+				Color(0.30, 0.30, 0.40),
+			]
+		OverworldGrid.ScreenType.INDUSTRIAL:
+			return [
+				Color(0.38, 0.34, 0.28),
+				Color(0.26, 0.26, 0.24),
+				Color(0.28, 0.30, 0.26),
+			]
+		OverworldGrid.ScreenType.CATHEDRAL:
+			return [
+				Color(0.42, 0.45, 0.48),
+				Color(0.34, 0.36, 0.39),
+				Color(0.26, 0.28, 0.32),
+			]
+		OverworldGrid.ScreenType.DOCK:
+			return [
+				Color(0.38, 0.29, 0.20),
+				Color(0.30, 0.28, 0.24),
+				Color(0.24, 0.30, 0.30),
+			]
+		OverworldGrid.ScreenType.SEWER_DISTRICT:
+			return [
+				Color(0.18, 0.22, 0.18),
+				Color(0.16, 0.18, 0.20),
+				Color(0.14, 0.16, 0.18),
+			]
+		_:
+			return [
+				Color(0.55, 0.23, 0.23),
+				Color(0.42, 0.26, 0.15),
+				Color(0.35, 0.35, 0.42),
+				Color(0.30, 0.20, 0.20),
+			]
+
+func _apply_building_window_pattern(img: Image, base_color: Color) -> void:
+	var bw := img.get_width()
+	var bh := img.get_height()
+	var spacing_x := 10 if screen_type == OverworldGrid.ScreenType.COMMERCIAL else 12
+	var spacing_y := 12 if screen_type == OverworldGrid.ScreenType.COMMERCIAL else 14
+	for wx in range(4, bw - 4, spacing_x):
+		for wy in range(4, bh - 4, spacing_y):
+			var lit := rng.randf() < 0.7
+			var wc := Color(0.92, 0.88, 0.45, 0.85) if lit else Color(0.18, 0.18, 0.22, 0.55)
+			for dx in range(mini(3, bw - wx)):
+				for dy in range(mini(4, bh - wy)):
+					if wx + dx < bw and wy + dy < bh:
+						img.set_pixel(wx + dx, wy + dy, wc)
+
+func _apply_building_detail(img: Image, bw: int, bh: int, base_color: Color) -> void:
+	if screen_type == OverworldGrid.ScreenType.CATHEDRAL:
+		_draw_gothic_cross(img, bw, bh)
+	elif screen_type == OverworldGrid.ScreenType.INDUSTRIAL:
+		_draw_smokestack(img, bw, bh)
+	elif screen_type == OverworldGrid.ScreenType.DOCK:
+		_draw_shipping_crates(img, bw, bh)
+	elif screen_type == OverworldGrid.ScreenType.SEWER_DISTRICT:
+		_draw_pipe_vent(img, bw, bh)
+	elif screen_type == OverworldGrid.ScreenType.COMMERCIAL:
+		_draw_neon_sign(img, bw, bh)
+	elif screen_type == OverworldGrid.ScreenType.RESIDENTIAL:
+		_draw_rooftop_garden(img, bw, bh)
+	elif rng.randf() < 0.12:
+		_draw_rooftop_garden(img, bw, bh)
+
+func _apply_building_outline(img: Image, base_color: Color) -> void:
+	var bw := img.get_width()
+	var bh := img.get_height()
+	for px in range(bw):
+		img.set_pixel(px, 0, base_color.darkened(0.42))
+		if bh > 1:
+			img.set_pixel(px, bh - 1, base_color.darkened(0.42))
+	for py in range(bh):
+		img.set_pixel(0, py, base_color.darkened(0.42))
+		if bw > 1:
+			img.set_pixel(bw - 1, py, base_color.darkened(0.42))
+
+func _draw_neon_sign(img: Image, bw: int, bh: int) -> void:
+	var sign_width := int(mini(12, bw - 8))
+	var sign_height := 4
+	var sign_x := int(bw / 2 - sign_width / 2)
+	var sign_y := int(mini(8, bh - 10))
+	for x in range(sign_x, sign_x + sign_width):
+		for y in range(sign_y, sign_y + sign_height):
+			img.set_pixel(x, y, Color(0.88, 0.24, 0.34))
+	for x in range(sign_x + 1, sign_x + sign_width - 1, 2):
+		img.set_pixel(x, sign_y + 1, Color(0.98, 0.85, 0.24))
+
+func _draw_smokestack(img: Image, bw: int, bh: int) -> void:
+	var stack_width := int(mini(6, bw / 4))
+	var stack_height := int(mini(18, bh / 3))
+	var stack_x := int(bw - stack_width - 4)
+	var stack_y := int(bh - stack_height - 4)
+	for x in range(stack_x, stack_x + stack_width):
+		for y in range(stack_y, stack_y + stack_height):
+			img.set_pixel(x, y, Color(0.15, 0.15, 0.15))
+	for y in range(stack_y, stack_y + stack_height, 4):
+		for x in range(stack_x + 1, stack_x + stack_width - 1):
+			img.set_pixel(x, y, Color(0.3, 0.3, 0.3))
+
+func _draw_shipping_crates(img: Image, bw: int, bh: int) -> void:
+	var crate_w := mini(10, bw - 8)
+	var crate_h := 6
+	var crate_x := 4
+	var crate_y := bh - crate_h - 4
+	for x in range(crate_x, crate_x + crate_w):
+		for y in range(crate_y, crate_y + crate_h):
+			img.set_pixel(x, y, Color(0.45, 0.33, 0.20))
+	for x in range(crate_x + 1, crate_x + crate_w - 1):
+		img.set_pixel(x, crate_y + 2, Color(0.35, 0.25, 0.16))
+
+func _draw_pipe_vent(img: Image, bw: int, bh: int) -> void:
+	var pipe_x := 4
+	var pipe_y := bh - 10
+	for x in range(pipe_x, pipe_x + 4):
+		for y in range(pipe_y, pipe_y + 8):
+			img.set_pixel(x, y, Color(0.22, 0.22, 0.24))
+	for x in range(pipe_x + 5, pipe_x + 9):
+		img.set_pixel(x, pipe_y + 2, Color(0.18, 0.18, 0.20))
+
+func _draw_gothic_cross(img: Image, bw: int, bh: int) -> void:
+	var cross_x := int(bw / 2)
+	var cross_y := 4
+	if cross_x < 2:
+		return
+	for y in range(cross_y, min(cross_y + 10, bh - 4)):
+		img.set_pixel(cross_x, y, Color(0.85, 0.85, 0.85))
+	for x in range(cross_x - 2, cross_x + 3):
+		img.set_pixel(x, cross_y + 4, Color(0.85, 0.85, 0.85))
+
+func _draw_rooftop_garden(img: Image, bw: int, bh: int) -> void:
+	var garden_w := mini(12, bw - 10)
+	var garden_h := 6
+	var garden_x := 4
+	var garden_y := 4
+	for x in range(garden_x, garden_x + garden_w):
+		for y in range(garden_y, garden_y + garden_h):
+			img.set_pixel(x, y, Color(0.12, 0.35, 0.14))
+	for x in range(garden_x, garden_x + garden_w, 3):
+		img.set_pixel(x, garden_y + 2, Color(0.18, 0.42, 0.18))
 
 
 func _create_decorations() -> void:

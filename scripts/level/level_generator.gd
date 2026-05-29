@@ -843,23 +843,42 @@ func _get_enemy_pool() -> Array[String]:
 		LevelController.LevelType.STREET:
 			match difficulty:
 				LevelController.LevelDifficulty.EASY:
-					return ["StreetBrute"]
+					return ["StreetBrute"] + _get_flying_variants(1, 2) + _get_magic_variants(1, 1)
 				LevelController.LevelDifficulty.MEDIUM:
-					return ["StreetBrute", "RazorHound"]
+					return ["StreetBrute", "RazorHound"] + _get_flying_variants(1, 4) + _get_magic_variants(1, 3)
 				_:  # HARD, VERY_HARD
-					return ["StreetBrute", "RiotEnforcer", "RazorHound"]
+					return ["StreetBrute", "RiotEnforcer", "RazorHound"] + _get_flying_variants(1, 8) + _get_magic_variants(1, 6)
 		LevelController.LevelType.CATHEDRAL:
-			return ["SmokeMystic", "SmokeMystic"]
+			return ["SmokeMystic", "FloatingWatcher"] + _get_flying_variants(9, 6) + _get_magic_variants(7, 7)
 		LevelController.LevelType.SEWER:
-			return ["SewerCrawler", "BoneSoldier", "SmokeMystic"]
+			return ["SewerCrawler", "BoneSoldier", "SmokeMystic"] + _get_flying_variants(15, 6) + _get_magic_variants(14, 7)
 		_:
 			return ["StreetBrute"]
+
+
+func _get_flying_variants(start := 1, count := 20) -> Array[String]:
+	var result: Array[String] = []
+	for i in start..start + count - 1:
+		if i > 20:
+			break
+		result.append("Flying%02d" % i)
+	return result
+
+
+func _get_magic_variants(start := 1, count := 20) -> Array[String]:
+	var result: Array[String] = []
+	for i in start..start + count - 1:
+		if i > 20:
+			break
+		result.append("Magic%02d" % i)
+	return result
 
 
 func create_enemy_instance(enemy_type: String) -> Node2D:
 	var script_path: String
 	var collision_size := Vector2(12.0, 24.0)
-	
+	var collision_mask_value := 4
+
 	match enemy_type:
 		"StreetBrute":
 			script_path = "res://scripts/enemy/street_brute.gd"
@@ -878,8 +897,15 @@ func create_enemy_instance(enemy_type: String) -> Node2D:
 		"FloatingWatcher":
 			script_path = "res://scripts/enemy/floating_watcher.gd"
 		_:
-			script_path = "res://scripts/enemy/street_brute.gd"
-	
+			if enemy_type.begins_with("Flying"):
+				script_path = "res://scripts/enemy/flying_enemy.gd"
+				collision_mask_value = 0
+				collision_size = Vector2(12.0, 12.0)
+			elif enemy_type.begins_with("Magic"):
+				script_path = "res://scripts/enemy/magic_enemy.gd"
+			else:
+				script_path = "res://scripts/enemy/street_brute.gd"
+
 	var enemy := CharacterBody2D.new()
 	var script_res := load(script_path)
 	if script_res == null:
@@ -888,12 +914,11 @@ func create_enemy_instance(enemy_type: String) -> Node2D:
 		return null
 	enemy.set_script(script_res)
 	enemy.name = enemy_type
-	
+
 	# Collision layer 2 = Enemy
 	enemy.collision_layer = 2
-	enemy.collision_mask = 4  # Collide with ground
-	
-	# Sprite2D child (offset so origin is at feet)
+	enemy.collision_mask = collision_mask_value
+
 	var sprite := Sprite2D.new()
 	sprite.name = "Sprite2D"
 	sprite.position = Vector2(0, -collision_size.y * 0.5)

@@ -1,6 +1,6 @@
 # Enemy Archetypes
 
-Quick-reference guide for all 10 enemy types in Protection Racket. Each enemy has distinct behavior patterns inspired by Zelda II's tactical combat — learn the pattern, find the opening, punish.
+Quick-reference guide for all 10 enemy types in Protection Racket. Each enemy has distinct behavior patterns with tactical combat — learn the pattern, find the opening, punish.
 
 ---
 

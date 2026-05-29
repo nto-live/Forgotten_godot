@@ -131,7 +131,7 @@ $Shortcut.TargetPath = "{target}"
 $Shortcut.Arguments = '--path "{PROJECT_DIR}"'
 $Shortcut.WorkingDirectory = "{working_dir}"
 $Shortcut.IconLocation = "{icon_path}, 0"
-$Shortcut.Description = "Protection Racket - A Zelda II-style action RPG"
+$Shortcut.Description = "Protection Racket - A side-scrolling action RPG"
 $Shortcut.Save()
 '''
     
