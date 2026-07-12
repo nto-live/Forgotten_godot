@@ -1,6 +1,12 @@
 extends Node
 ## Central game manager. Persists across scenes via autoload.
 
+# Global NPC type hierarchy preloads to resolve compilation dependencies at startup
+const NPCBaseScript = preload("res://scripts/npc/npc_base.gd")
+const ShopInventoryEntryScript = preload("res://scripts/npc/shop_inventory_entry.gd")
+const ShopkeeperNPCScript = preload("res://scripts/npc/shopkeeper_npc.gd")
+const ProceduralNPCScript = preload("res://scripts/npc/procedural_npc.gd")
+
 signal scene_changed(scene_name: String)
 signal game_paused(paused: bool)
 

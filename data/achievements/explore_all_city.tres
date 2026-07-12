@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "explore_all_city"
+title = "City Slicker"
+description = "Visit all screens in the City."
+category = "exploration"
+condition_type = "flag"
+condition_target = "explored_all_city"
+condition_value = 1
+is_hidden = false
+reward_red_orbs = 15

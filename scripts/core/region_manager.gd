@@ -8,8 +8,14 @@ extends Node
 ## Emitted after a region has been entered and the scene is ready.
 signal region_entered(region_id: String, entry_anchor: String)
 
+## Emitted when a new region is unlocked via connector completion.
+signal region_unlocked(region_id: String)
+
 ## The currently active region identifier. Defaults to city_center for backward compat.
 var current_region_id: String = "city_center"
+
+## Regions the player has unlocked. Park is always available from the start.
+var unlocked_regions: Array[String] = ["park"]
 
 ## The active RegionDescriptor for the current region.
 var current_descriptor = null
@@ -121,3 +127,24 @@ func _caller_is_authorized() -> bool:
 		_transition_authorized = false
 		return true
 	return false
+
+
+# ---------------------------------------------------------------------------
+# Region Unlock System
+# ---------------------------------------------------------------------------
+
+## Unlock a region by id. Park is always unlocked. Wastelands and City require
+## connector level completion before they become accessible.
+func unlock_region(region_id: String) -> void:
+	if region_id in unlocked_regions:
+		return
+	unlocked_regions.append(region_id)
+	region_unlocked.emit(region_id)
+
+
+## Returns true if the given region has been unlocked by the player.
+func is_region_unlocked(region_id: String) -> bool:
+	# Park is always unlocked regardless of state.
+	if region_id == "park":
+		return true
+	return region_id in unlocked_regions

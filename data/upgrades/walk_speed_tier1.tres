@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeTier" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/upgrade_tier.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tier = 1
+cost_red_orbs = 50
+stat_name = "walk_speed"
+value = 1.0
+description = "Walking Speed I — Move a little faster on foot."

@@ -8,7 +8,7 @@
 
 The player controls **Charlie**, a portly Italian-American theatrical mob boss and opera singer with an ear for combat, navigating a crime-controlled New York City. The game combines top-down overworld exploration with side-scrolling combat stages.
 
-**Setting**: New York City - A gritty 1980s metro filled with ornate storefronts, brick buildings, cathedral interiors, and underground sewer networks.
+**Setting**: A world spanning three distinct regions — a gritty 1980s New York City filled with ornate storefronts, brick buildings, and underground sewer networks; a scorched Mad Max-style wasteland of wrecked vehicles and scrap fortresses; and a dilapidated ruined city of collapsed skyscrapers where the final boss awaits.
 
 Core pillars:
 
@@ -61,62 +61,137 @@ Used for:
 * cathedral missions
 * sewer missions
 * road ambushes
-* **inter-overworld traversal legs** — long, bidirectional side-scrolling corridors that connect one overworld region to another (e.g. City → Broken Ski Slope, City → Drive-In Theater). See section 4.
+* **inter-overworld traversal legs** — long, bidirectional side-scrolling corridors packed with hard enemies that connect the three main overworld regions (City → Wasteland → Dilapidated City) and secret regions. See section 4.
 
 ---
 
 ## 4. World Structure
 
-Protection Racket's world is **not a single overworld**. The world is a network of **multiple overworld regions** connected by **side-scrolling traversal legs**. The starting region is the city center, but the world extends past its grid into other large explorable regions, each with their own 8×6 (or smaller) screen grids, NPCs, POIs, and threat systems.
+Protection Racket's world is built around **three main overworld regions** connected by **side-scrolling traversal legs**. The player progresses linearly through these three regions, with each representing a distinct stage of the game. Two additional **secret regions** branch off the City for players who discover them.
 
-### Top-Level Flow
+### Top-Level Flow (Main Progression)
 
 ```
-[OVERWORLD A: City Center]  --leg-->  [SIDE-SCROLLER LEG]  --leg-->  [OVERWORLD B: Broken Ski Slope]
-                                                                                |
-                                                                                |
-                                                                            --leg-->  [OVERWORLD C: Drive-In Theater]
-                                                                                |
-                                                                                v
-                                                                          (further regions)
+[OVERWORLD 1: THE CITY]  --leg-->  [OVERWORLD 2: THE WASTELAND]  --leg-->  [OVERWORLD 3: THE DILAPIDATED CITY]
+     (8×6 grid)          city_wasteland_pass     (4×3 grid)       wasteland_boss_pass      (4×4 grid)
+   Starting hub           (always open)        Mad Max desert     (beat Gatekeeper)      Ruined city / Final Boss
 ```
 
-A player travels **Overworld → Side-Scroller Leg → Overworld**, and can return through the same leg if they remember the route. Travel is **bidirectional** — legs are not one-way and Charlie can choose to retreat back to the previous region at any time, provided he survives the leg.
+The player begins in the City, explores outward into the Wasteland when ready, defeats the Gatekeeper boss to unlock the passage to the Dilapidated City, and confronts the Final Maestro there.
 
-### Overworld Regions
+Travel is **bidirectional** — legs are not one-way. Charlie can retreat to a previous region at any time, provided he survives the leg.
 
-Each overworld region is a Zelda II-style screen grid, but regions vary in size, theme, and density. The full set of regions:
+### The Three Main Overworld Regions
 
-| Region | Type | Status | Connecting Leg(s) |
-|--------|------|--------|-------------------|
-| City Center | 8×6 grid (the existing main map) | Implemented (partial) | Leads to Highway Ruins, Refinery Outskirts, Toxic Marshes, Mountain Road, Country Road |
-| Broken Ski Slope | 4×3 grid (small mountain region) | Designed (this revision) | Mountain Road leg ↔ City; Lift Cable leg ↔ Drive-In Theater |
-| Drive-In Theater | 3×3 grid (suburban lot region) | Designed (this revision) | Country Road leg ↔ City; Lift Cable leg ↔ Broken Ski Slope |
-| Refinery Outskirts | TBD | Planned | Industrial Catwalk leg ↔ City |
-| Toxic Marshes | TBD | Planned | Canal Boat leg ↔ City Docks |
-| Highway Ruins | TBD | Planned | Collapsed Overpass leg ↔ City Town Square |
+#### Overworld 1: The City (City Center)
 
-Only **City Center** is implemented today. The Broken Ski Slope and Drive-In Theater are the two newly-designated regions documented in `locations-broken-ski-slope.md` and `locations-drive-in-theater.md`.
+| Property | Value |
+|----------|-------|
+| Grid | 8×6 (48 screens) |
+| Theme | 1980s gritty NYC — brick buildings, neon signs, docks, cathedrals, sewers |
+| Palette | Warm brick reds, dark grays, neon accents |
+| Difficulty | Easy → Hard (scales north to south) |
+| Connecting Legs | city_wasteland_pass (west edge / south edge → Wasteland) |
+
+The starting region and main hub. Dense urban grid with neighborhoods ranging from the safe Park (starting screen) through commercial midtown, industrial docks, and the dangerous southern industrial zone. Contains the bulk of the game's POIs, NPCs, shops, and quest content.
+
+**Key Landmarks:**
+- Central Park (R0,C0) — safe starting zone, Woman NPC
+- The Cathedral (R2,C0) — hard difficulty, echo bonus for voice attacks
+- Coastal Fortress (R5,C7) — original endgame boss (now mid-game gate)
+- Foundry (R5,C1) — unlocks secret Mountain Road leg
+- Junkyard (R4,C0) — exit point to the Wasteland
+
+#### Overworld 2: The Wasteland
+
+| Property | Value |
+|----------|-------|
+| Grid | 4×3 (12 screens) |
+| Theme | Post-apocalyptic desert — Mad Max scorched earth, wrecked vehicles, scrap fortresses, dust storms |
+| Palette | Sandy orange-brown, rusted metal, burned black, faded red |
+| Difficulty | Medium → Hard |
+| Connecting Legs | city_wasteland_pass ↔ City (west edge); wasteland_boss_pass → Dilapidated City (east edge, locked) |
+
+A scorched desert wasteland between the city and the ruins. Scattered with wrecked war rigs, scrap metal fortresses, and desperate raiders. The terrain is open and hostile — sparse dirt tracks replace city roads, and rusted vehicle husks serve as obstacles instead of buildings.
+
+**Key Landmarks:**
+- Border Checkpoint (0,0) — entry point from the city
+- Scrap Fortress (1,1) — raider stronghold, hard enemies
+- War Rig Graveyard (2,1) — field of destroyed vehicles
+- Gatekeeper Canyon (3,1) — **boss fight required to unlock passage to the Dilapidated City**
+- Burned Fuel Depot (0,2) — loot and danger
+- Radio Mast Ruins (2,0) — communication tower, quest content
+
+**Traversal Leg: city_wasteland_pass (City → Wasteland)**
+- Always unlocked — the player can walk into the wasteland at any time
+- Populated with **6 hard enemies** (RiotEnforcer, BoneSoldier, SmokeMystic, ChainWhipper, MolotovJuggler)
+- Enemies are placed, not wave-gated — the player can fight or try to sprint past
+- Defeated enemies are permanently cleared
+- Theme: Transition from crumbling city outskirts to open desert
+
+#### Overworld 3: The Dilapidated City
+
+| Property | Value |
+|----------|-------|
+| Grid | 4×4 (16 screens) |
+| Theme | Ruined metropolis — collapsed skyscrapers, rubble-choked streets, crumbling cathedrals, eerie silence |
+| Palette | Dark charred concrete, exposed rebar gray, muted brick, ash white |
+| Difficulty | Hard → Very Hard |
+| Connecting Legs | wasteland_boss_pass ↔ Wasteland (west edge) |
+
+The endgame region. A once-great city now reduced to rubble and silence. Crumbling skyscrapers cast long shadows over streets choked with debris. This is where the Final Maestro has made his throne — the Maestro Palace at the deepest corner of the ruins.
+
+**Key Landmarks:**
+- Ruined Gate (0,0) — northern entry from the wasteland
+- Collapsed Factory (1,0) — industrial ruins
+- Broken Overpass (0,1) — infrastructure decay
+- Grand Cathedral Ruins (2,1) — very hard cathedral-type level
+- Flooded Undercity (0,2) — sewer-type level, flooded lower sections
+- Rubble Arena (2,2) — very hard combat arena
+- Throne Approach (3,2) — gauntlet before the final boss
+- **Maestro Palace (3,3)** — the Final Boss arena
+
+**Traversal Leg: wasteland_boss_pass (Wasteland → Dilapidated City)**
+- **Locked** until the player defeats the Gatekeeper boss in the Wasteland's canyon
+- Populated with **8 very hard enemies** (ChainWhipper, MirrorPhantom, FireballGunner, MechHarpy, FloatingWatcher, SmokeMystic)
+- This is the gauntlet — a brutal corridor that tests whether the player is ready for the endgame
+- Defeated enemies are permanently cleared
+- Theme: Narrow canyon passage opening into the shattered city outskirts
+
+### Secret Regions (Hidden / Optional)
+
+Two additional regions branch off the City for thorough players who complete specific quests. These are NOT part of the main progression — they're rewards for exploration.
+
+| Region | Grid | Theme | Unlock Condition | Connecting Leg |
+|--------|------|-------|------------------|----------------|
+| Broken Ski Slope | 4×3 | Abandoned mountain ski resort, snow, broken lifts | Defeat the Foundry boss in City (R5,C1) | Mountain Road leg ↔ City |
+| Drive-In Theater | 3×3 | Defunct suburban drive-in, dead cars, projection booth | Complete Marshal Gentry's quest in City | Country Road leg ↔ City |
+
+These secret regions connect to each other via the **Lift Cable** leg (requires quest items from both regions). They contain unique bosses, lore, items, and NPCs not found elsewhere.
 
 ### Side-Scrolling Traversal Legs
 
-A traversal leg is a **dedicated side-scroller scene** that is **not a combat mission**. It looks and plays like a side-scrolling level, but its goal is movement rather than wave clearance. Legs may include enemies, NPCs, hazards, and one-time encounters, but the player's objective is to reach the far edge.
+A traversal leg is a **dedicated side-scroller scene** connecting two overworld regions. It looks and plays like a side-scrolling level, but its goal is movement rather than wave clearance. Legs contain placed enemies (not wave-gated), hazards, and one-time encounters.
 
-**Properties of a traversal leg:**
+**Properties of all traversal legs:**
 
-* Linear horizontal layout (left-to-right or right-to-left depending on direction of travel)
-* Bidirectional — the same leg scene loads regardless of travel direction; the player simply enters from the opposite side
-* Persists state across both directions (cleared encounters, picked-up items, met NPCs)
-* Has a **distinct visual theme** matching the connecting regions
-* Has its own **enemies, NPCs, and one-time encounters** that do not appear elsewhere
-* Cannot be fast-traveled until the player has crossed it at least once in each direction
-* Defeat in a leg returns the player to the **entrance side** of the leg, never to a saved overworld position from a different region
+* Linear horizontal layout (left-to-right or right-to-left depending on travel direction)
+* Bidirectional — same scene loads regardless of direction; player spawns at the matching edge
+* Persists state across both directions (cleared encounters, looted items, met NPCs)
+* Has placed **hard or very hard enemies** that can be fought or avoided
+* Defeated enemies stay dead permanently (tracked in leg state)
+* Defeat in a leg returns the player to the **entrance side**, not to a saved overworld position
+* Cannot be fast-traveled until crossed in both directions
 
-**Leg unlock rules:**
+**Leg Catalog:**
 
-* Legs are gated by story milestones, key items, or NPC quests
-* Once unlocked, a leg is permanently traversable in both directions
-* Some legs require Charlie to be in a specific state (e.g. has the dog, has a vehicle, has a key)
+| Leg | Connects | Difficulty | Enemies | Unlock |
+|-----|----------|-----------|---------|--------|
+| city_wasteland_pass | City ↔ Wasteland | Hard | 6 (RiotEnforcer, BoneSoldier, SmokeMystic, ChainWhipper, MolotovJuggler) | Always open |
+| wasteland_boss_pass | Wasteland ↔ Dilapidated City | Very Hard | 8 (ChainWhipper, MirrorPhantom, FireballGunner, MechHarpy, FloatingWatcher, SmokeMystic) | Beat Gatekeeper boss |
+| mountain_road | City ↔ Broken Ski Slope | Hard | One-time encounters | Beat Foundry boss (secret) |
+| country_road | City ↔ Drive-In Theater | Medium | One-time encounters | Marshal Gentry quest (secret) |
+| lift_cable | Broken Ski Slope ↔ Drive-In Theater | Hard | One-time encounters | Two quest items (secret) |
 
 ### NPC Presence Types
 

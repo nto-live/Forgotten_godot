@@ -9,36 +9,38 @@
       "default_threat_color": "white"
     },
     {
+      "region_id": "wasteland",
+      "display_name": "The Wasteland",
+      "grid_size": { "w": 4, "h": 3 },
+      "scene_path": "res://scenes/overworld.tscn",
+      "palette": "wasteland_desert",
+      "default_threat_color": "orange"
+    },
+    {
+      "region_id": "dilapidated_city",
+      "display_name": "The Dilapidated City",
+      "grid_size": { "w": 4, "h": 4 },
+      "scene_path": "res://scenes/overworld.tscn",
+      "palette": "ruins_dark",
+      "default_threat_color": "red"
+    },
+    {
       "region_id": "broken_ski_slope",
       "display_name": "Broken Ski Slope",
       "grid_size": { "w": 4, "h": 3 },
-      "scene_path": "res://scenes/regions/region_broken_ski_slope.tscn",
+      "scene_path": "res://scenes/overworld.tscn",
       "palette": "snow",
-      "default_threat_color": "yellow"
+      "default_threat_color": "yellow",
+      "secret": true
     },
     {
       "region_id": "drive_in_theater",
       "display_name": "Drive-In Theater",
       "grid_size": { "w": 3, "h": 3 },
-      "scene_path": "res://scenes/regions/region_drive_in_theater.tscn",
+      "scene_path": "res://scenes/overworld.tscn",
       "palette": "faded_suburban",
-      "default_threat_color": "orange"
-    },
-    {
-      "region_id": "wasteland",
-      "display_name": "Wastelands",
-      "grid_size": { "w": 4, "h": 3 },
-      "scene_path": "res://scenes/regions/region_wasteland.tscn",
-      "palette": "wasteland",
-      "default_threat_color": "orange"
-    },
-    {
-      "region_id": "dilapidated_city",
-      "display_name": "Dilapidated City",
-      "grid_size": { "w": 4, "h": 4 },
-      "scene_path": "res://scenes/regions/region_dilapidated_city.tscn",
-      "palette": "dilapidated",
-      "default_threat_color": "red"
+      "default_threat_color": "orange",
+      "secret": true
     }
   ]
 }

@@ -8,6 +8,8 @@ signal vehicle_entered(player: Node2D)
 signal vehicle_exited(player: Node2D)
 signal vehicle_destroyed()
 signal vehicle_respawned()
+signal vehicle_upgraded(stat: String, level: int)
+signal vehicle_damaged(amount: float)
 
 ## Maximum durability (hits before destruction).
 @export var max_durability: int = 3
@@ -17,6 +19,34 @@ signal vehicle_respawned()
 
 ## Movement speed while driving.
 @export var drive_speed: float = 300.0
+
+## --- Upgrade Levels ---
+## Current speed upgrade level.
+var speed_level: int = 0
+
+## Current armor upgrade level.
+var armor_level: int = 0
+
+## Current weapon upgrade level.
+var weapon_level: int = 0
+
+## Equipped weapons (array of VehicleWeaponBase nodes).
+var equipped_weapons: Array = []
+
+## Whether boost is currently available.
+var boost_available: bool = true
+
+## Horn cooldown timer (counts down to 0).
+var horn_cooldown_timer: float = 0.0
+
+## Base max speed (before upgrades).
+var base_max_speed: float = 300.0
+
+## Base max HP (before upgrades).
+var base_max_hp: float = 100.0
+
+## Current HP (for upgrade-based health system).
+var current_hp: float = 100.0
 
 ## Whether this vehicle is currently occupied by the player.
 var is_occupied: bool = false
@@ -248,3 +278,75 @@ func _on_interaction_body_entered(body: Node2D) -> void:
 func _on_interaction_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		_player_nearby = false
+
+
+# ---------------------------------------------------------------------------
+# Upgrade System
+# ---------------------------------------------------------------------------
+
+## Returns the effective max speed based on speed upgrade level.
+func get_max_speed() -> float:
+	var speed_data = _load_upgrade_data("speed")
+	if speed_data:
+		return base_max_speed * speed_data.get_value(speed_level)
+	return base_max_speed
+
+
+## Returns the effective max HP based on armor upgrade level.
+func get_max_hp() -> float:
+	var armor_data = _load_upgrade_data("armor")
+	if armor_data:
+		return armor_data.get_value(armor_level)
+	return base_max_hp
+
+
+## Returns the weapon damage multiplier based on weapon upgrade level.
+func get_weapon_damage_multiplier() -> float:
+	var weapon_data = _load_upgrade_data("weapons")
+	if weapon_data:
+		return weapon_data.get_value(weapon_level)
+	return 1.0
+
+
+## Upgrade a stat by one level. Returns true if successful.
+func upgrade_stat(stat: String) -> bool:
+	match stat:
+		"speed":
+			var data = _load_upgrade_data("speed")
+			if data and speed_level < data.get_max_level():
+				speed_level += 1
+				vehicle_upgraded.emit(stat, speed_level)
+				return true
+		"armor":
+			var data = _load_upgrade_data("armor")
+			if data and armor_level < data.get_max_level():
+				armor_level += 1
+				current_hp = get_max_hp()
+				vehicle_upgraded.emit(stat, armor_level)
+				return true
+		"weapons":
+			var data = _load_upgrade_data("weapons")
+			if data and weapon_level < data.get_max_level():
+				weapon_level += 1
+				vehicle_upgraded.emit(stat, weapon_level)
+				return true
+	return false
+
+
+## Apply damage using the HP-based system (for upgraded vehicles).
+func apply_damage(amount: float) -> void:
+	if _is_destroyed:
+		return
+	current_hp -= amount
+	vehicle_damaged.emit(amount)
+	if current_hp <= 0.0:
+		current_hp = 0.0
+		_destroy()
+
+
+## Load upgrade data resource for a given stat.
+func _load_upgrade_data(stat: String) -> Resource:
+	var path := "res://data/vehicles/%s_upgrade.tres" % stat
+	if ResourceLoader.exists(path):
+		return load(path)
+	return null

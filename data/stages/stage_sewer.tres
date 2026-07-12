@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/stage_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "level_sewer"
+display_name = "The Sewers"
+scene_path = "res://scenes/level_sewer.tscn"
+theme = "sewer"
+difficulty_tier = 2
+is_connector = false
+connector_from = ""
+connector_to = ""
+has_boss = true
+boss_id = "the_pipe_bandit"
+secret_count = 2
+enemy_types = Array[String](["SewerCrawler", "RazorHound"])
+hazard_types = Array[String](["pit", "spikes"])

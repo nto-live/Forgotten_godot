@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SingingAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/singing_ability.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "echo_dash"
+ability_name = "Echo Dash"
+description = "Dash forward through enemies, leaving damaging sound echoes in your wake."
+damage = 2.0
+ability_range = 48.0
+cooldown = 3.0
+area_of_effect = 16.0
+unlock_cost = 150
+upgrade_costs = Array[int]([200, 350, 500])
+damage_per_level = 1.0
+ability_type = "movement"

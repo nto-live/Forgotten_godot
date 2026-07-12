@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rel_first_friend"
+title = "First Friend"
+description = "Reach Bonded tier with any NPC."
+category = "relationship"
+condition_type = "threshold"
+condition_target = "relationship_any"
+condition_value = 5
+is_hidden = false
+reward_red_orbs = 10

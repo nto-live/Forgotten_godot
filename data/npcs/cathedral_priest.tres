@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NPCDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/schedule_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="sched_1"]
+script = ExtResource("2")
+time_start = 6.0
+time_end = 12.0
+location = Vector2(120, 80)
+activity = "work"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_2"]
+script = ExtResource("2")
+time_start = 12.0
+time_end = 18.0
+location = Vector2(160, 120)
+activity = "patrol"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_3"]
+script = ExtResource("2")
+time_start = 18.0
+time_end = 6.0
+location = Vector2(100, 60)
+activity = "sleep"
+event_trigger = ""
+
+[resource]
+script = ExtResource("1")
+id = "cathedral_priest"
+display_name = "Father Cornelius"
+job_type = "quest_giver"
+home_region = "city"
+schedule = [SubResource("sched_1"), SubResource("sched_2"), SubResource("sched_3")]
+dialogue_file = "res://data/dialogue/cathedral_priest.json"
+quests = ["cathedral_delivery"]
+shop_inventory = ""
+sprite = null
+is_rescueable = false
+rescue_location = ""

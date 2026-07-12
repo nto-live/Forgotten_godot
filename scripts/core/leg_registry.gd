@@ -7,8 +7,33 @@ extends Node
 const DATA_PATH := "res://data/legs/legs.json"
 
 ## Const fallback data used when the JSON file cannot be loaded.
-## Contains all three traversal legs so the game is always playable.
+## Primary legs connect the three main overworld regions (City → Wasteland → Dilapidated City).
+## Secret legs connect to hidden side-regions (Broken Ski Slope, Drive-In Theater).
 const FALLBACK_LEGS: Array[Dictionary] = [
+	# --- Primary progression legs ---
+	{
+		"leg_id": "city_wasteland_pass",
+		"scene_path": "res://scenes/legs/leg_city_wasteland_pass.tscn",
+		"endpoints": [
+			{ "name": "entrance_west", "region": "city_center", "anchor": "random_city_entrance" },
+			{ "name": "entrance_east", "region": "wasteland", "anchor": "wasteland_border" }
+		],
+		"source_region": "city_center",
+		"dest_region": "wasteland",
+		"unlock_condition": ""
+	},
+	{
+		"leg_id": "wasteland_boss_pass",
+		"scene_path": "res://scenes/legs/leg_wasteland_boss_pass.tscn",
+		"endpoints": [
+			{ "name": "entrance_west", "region": "wasteland", "anchor": "wasteland_canyon" },
+			{ "name": "entrance_east", "region": "dilapidated_city", "anchor": "city_outskirts" }
+		],
+		"source_region": "wasteland",
+		"dest_region": "dilapidated_city",
+		"unlock_condition": "quest_complete_gatekeeper_boss"
+	},
+	# --- Secret region legs ---
 	{
 		"leg_id": "mountain_road",
 		"scene_path": "res://scenes/legs/leg_mountain_road.tscn",
@@ -41,28 +66,6 @@ const FALLBACK_LEGS: Array[Dictionary] = [
 		"source_region": "broken_ski_slope",
 		"dest_region": "drive_in_theater",
 		"unlock_condition": "has_item_lift_cable_generator_part AND has_item_lift_cable_projector_motor"
-	},
-	{
-		"leg_id": "city_wasteland_pass",
-		"scene_path": "res://scenes/legs/leg_city_wasteland_pass.tscn",
-		"endpoints": [
-			{ "name": "entrance_west", "region": "city_center", "anchor": "random_city_entrance" },
-			{ "name": "entrance_east", "region": "wasteland", "anchor": "wasteland_border" }
-		],
-		"source_region": "city_center",
-		"dest_region": "wasteland",
-		"unlock_condition": ""
-	},
-	{
-		"leg_id": "wasteland_boss_pass",
-		"scene_path": "res://scenes/legs/leg_wasteland_boss_pass.tscn",
-		"endpoints": [
-			{ "name": "entrance_west", "region": "wasteland", "anchor": "wasteland_canyon" },
-			{ "name": "entrance_east", "region": "dilapidated_city", "anchor": "city_outskirts" }
-		],
-		"source_region": "wasteland",
-		"dest_region": "dilapidated_city",
-		"unlock_condition": "quest_complete_gatekeeper_boss"
 	}
 ]
 

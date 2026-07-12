@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://leg_city_wasteland_pass_001"]
+[gd_scene load_steps=13 format=3 uid="uid://leg_city_wasteland_pass_001"]
 
 [ext_resource type="Script" path="res://scripts/level/leg_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/level/blocker_ability_gate.gd" id="2_ability"]
 [ext_resource type="Script" path="res://scripts/level/blocker_npc_assist_gate.gd" id="3_npc"]
 [ext_resource type="Script" path="res://scripts/level/blocker_rng_bypass.gd" id="4_rng"]
+[ext_resource type="Script" path="res://scripts/level/leg_enemy_spawner.gd" id="5_spawner"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1600, 20)
@@ -120,3 +121,9 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTriggers/exit_east"]
 shape = SubResource("RectangleShape2D_exit_east")
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("5_spawner")
+leg_id = "city_wasteland_pass"
+difficulty = "hard"
+ground_y = 320.0

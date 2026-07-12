@@ -3,7 +3,7 @@ extends Node
 ## See docs/design/save-system.md for the complete schema.
 
 const SAVE_PATH := "user://savegame.json"
-const SAVE_VERSION := 3
+const SAVE_VERSION := 5
 
 var destroyer_broken := false
 
@@ -51,6 +51,13 @@ func save_game() -> void:
 		"destroyer_broken": destroyer_broken,
 		"achievements": AchievementManager.get_save_data() if has_node("/root/AchievementManager") else {},
 		"win_state": _gather_win_state(),
+		"rpg": _gather_rpg_data(),
+		"park_restoration": _gather_park_restoration_data(),
+		"world_progression": _gather_world_progression_data(),
+		"quest_manager": _gather_quest_manager_data(),
+		"npc_schedules": _gather_npc_schedule_data(),
+		"story": _gather_story_data(),
+		"stage_progress": _gather_stage_progress_data(),
 	}
 	
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -264,11 +271,67 @@ func _gather_recruited_allies() -> Array:
 
 
 func _gather_vehicle_state() -> Dictionary:
-	return {
+	var state := {
 		"active_vehicles": [],
 		"destroyed_cars": [],
 		"respawn_timers": {},
+		"upgrades": _gather_vehicle_upgrades(),
 	}
+	return state
+
+
+## Gather vehicle upgrade levels and equipped weapons for all vehicles.
+func _gather_vehicle_upgrades() -> Dictionary:
+	var upgrades := {}
+	var tree := get_tree()
+	if not tree:
+		return upgrades
+
+	var vehicles := tree.get_nodes_in_group("vehicles")
+	# Also check for VehicleBase instances directly
+	if vehicles.is_empty():
+		var scene := tree.current_scene
+		if scene:
+			vehicles = _find_vehicles_in_tree(scene)
+
+	for vehicle_node in vehicles:
+		if not vehicle_node is VehicleBase:
+			continue
+		var vb: VehicleBase = vehicle_node as VehicleBase
+		var vehicle_id: String = vb.name
+		if vb.has_meta("vehicle_id"):
+			vehicle_id = str(vb.get_meta("vehicle_id"))
+
+		var weapon_names: Array = []
+		for weapon in vb.equipped_weapons:
+			if weapon is Node:
+				weapon_names.append(weapon.get_class())
+
+		upgrades[vehicle_id] = {
+			"speed_level": vb.speed_level,
+			"armor_level": vb.armor_level,
+			"weapon_level": vb.weapon_level,
+			"equipped_weapons": weapon_names,
+		}
+
+	# Also store on GameManager meta for persistence across scene changes
+	if GameManager.has_meta("vehicle_upgrades"):
+		var existing: Dictionary = GameManager.get_meta("vehicle_upgrades")
+		for key in existing.keys():
+			if not upgrades.has(key):
+				upgrades[key] = existing[key]
+
+	return upgrades
+
+
+## Recursively find VehicleBase nodes in the scene tree.
+func _find_vehicles_in_tree(node: Node) -> Array[Node]:
+	var results: Array[Node] = []
+	if node is VehicleBase:
+		results.append(node)
+	for child in node.get_children():
+		results.append_array(_find_vehicles_in_tree(child))
+	return results
 
 
 func _gather_dead_npcs() -> Array:
@@ -321,6 +384,13 @@ func load_game() -> void:
 	_apply_dead_npcs(data.get("dead_npcs", []))
 	destroyer_broken = data.get("destroyer_broken", false)
 	_apply_win_state(data.get("win_state", {}))
+	_apply_rpg_data(data.get("rpg", {}))
+	_apply_park_restoration_data(data.get("park_restoration", {}))
+	_apply_world_progression_data(data.get("world_progression", {}))
+	_apply_quest_manager_data(data.get("quest_manager", {}))
+	_apply_npc_schedule_data(data.get("npc_schedules", {}))
+	_apply_story_data(data.get("story", {}))
+	_apply_stage_progress_data(data.get("stage_progress", {}))
 	
 	if has_node("/root/AchievementManager") and data.has("achievements"):
 		get_node("/root/AchievementManager").load_save_data(data.get("achievements", {}))
@@ -530,6 +600,36 @@ func _apply_recruited_allies(allies: Array) -> void:
 func _apply_vehicle_state(state: Dictionary) -> void:
 	GameManager.set_meta("vehicle_state", state)
 
+	# Store vehicle upgrades on GameManager for vehicles to pick up when they load
+	var upgrades: Dictionary = state.get("upgrades", {})
+	GameManager.set_meta("vehicle_upgrades", upgrades)
+
+	# Apply upgrades to any currently loaded vehicles
+	var tree := get_tree()
+	if not tree:
+		return
+
+	var vehicles := tree.get_nodes_in_group("vehicles")
+	if vehicles.is_empty():
+		var scene := tree.current_scene
+		if scene:
+			vehicles = _find_vehicles_in_tree(scene)
+
+	for vehicle_node in vehicles:
+		if not vehicle_node is VehicleBase:
+			continue
+		var vb: VehicleBase = vehicle_node as VehicleBase
+		var vehicle_id: String = vb.name
+		if vb.has_meta("vehicle_id"):
+			vehicle_id = str(vb.get_meta("vehicle_id"))
+
+		if upgrades.has(vehicle_id):
+			var vdata: Dictionary = upgrades[vehicle_id]
+			vb.speed_level = int(vdata.get("speed_level", 0))
+			vb.armor_level = int(vdata.get("armor_level", 0))
+			vb.weapon_level = int(vdata.get("weapon_level", 0))
+			vb.current_hp = vb.get_max_hp()
+
 
 func _apply_dead_npcs(dead_npcs_data: Array) -> void:
 	var rescue_mgr = get_node_or_null("/root/RescueEventManager")
@@ -549,10 +649,171 @@ func _gather_win_state() -> Dictionary:
 	}
 
 
+func _gather_rpg_data() -> Dictionary:
+	var stats := GameManager.player_stats
+	var rpg := {
+		"red_orbs": stats.red_orbs if stats else 0,
+		"luck": stats.luck if stats else 1,
+		"walk_speed_level": stats.walk_speed_level if stats else 0,
+		"inventory": {},
+		"upgrades_purchased": [],
+	}
+
+	# Gather RPG inventory from InventoryManager
+	var inv_mgr = get_node_or_null("/root/InventoryManager")
+	if inv_mgr and inv_mgr.has_method("get_save_data"):
+		rpg["inventory"] = inv_mgr.get_save_data()
+
+	# Gather purchased upgrades from UpgradeShopUI (stored on GameManager meta)
+	if GameManager.has_meta("upgrades_purchased"):
+		var purchased: Array = GameManager.get_meta("upgrades_purchased")
+		rpg["upgrades_purchased"] = purchased.duplicate()
+
+	return rpg
+
+
+func _gather_park_restoration_data() -> Dictionary:
+	var park_mgr = get_node_or_null("/root/ParkRestorationManager")
+	if park_mgr and park_mgr.has_method("get_save_data"):
+		return park_mgr.get_save_data()
+	return {
+		"rescued_npcs": [],
+		"rescued_cats": [],
+		"current_stage": 0,
+	}
+
+
+func _gather_world_progression_data() -> Dictionary:
+	var data := {
+		"unlocked_regions": [],
+		"discovered_warps": [],
+		"warp_data": {},
+		"discovered_secrets": [],
+		"connector_history": {},
+	}
+
+	# Unlocked regions from OverworldRegionManager
+	var region_mgr = get_node_or_null("/root/OverworldRegionManager")
+	if region_mgr and "unlocked_regions" in region_mgr:
+		data["unlocked_regions"] = region_mgr.unlocked_regions.duplicate()
+
+	# Discovered warps from WarpSystem
+	var warp_system = get_node_or_null("/root/WarpSystem")
+	if warp_system:
+		if "discovered_warps" in warp_system:
+			data["discovered_warps"] = warp_system.discovered_warps.duplicate()
+		if "_warp_data" in warp_system:
+			# Serialize warp data (convert Vector2 positions to dict)
+			var warp_data_serialized := {}
+			for key in warp_system._warp_data.keys():
+				var entry: Dictionary = warp_system._warp_data[key]
+				var pos: Vector2 = entry.get("position", Vector2.ZERO)
+				warp_data_serialized[key] = {
+					"display_name": entry.get("display_name", key),
+					"region": entry.get("region", ""),
+					"position_x": pos.x,
+					"position_y": pos.y,
+				}
+			data["warp_data"] = warp_data_serialized
+
+	# Discovered secrets — stored on GameManager meta
+	if GameManager.has_meta("discovered_secrets"):
+		data["discovered_secrets"] = GameManager.get_meta("discovered_secrets").duplicate()
+
+	# Connector level history from ConnectorLevelPool
+	var connector_pool = get_node_or_null("/root/ConnectorLevelPool")
+	if connector_pool and "played_levels" in connector_pool:
+		data["connector_history"] = connector_pool.played_levels.duplicate(true)
+
+	# Serene House gift tracking (Req 6.6, 7.4)
+	if GameManager.has_meta("serene_house_gifts_granted"):
+		data["serene_house_gifts_granted"] = GameManager.get_meta("serene_house_gifts_granted")
+	if GameManager.has_meta("serene_house_first_visit_done"):
+		data["serene_house_first_visit_done"] = GameManager.get_meta("serene_house_first_visit_done")
+
+	return data
+
+
 func _apply_win_state(win_data: Dictionary) -> void:
 	var game_mgr = get_node_or_null("/root/GameManager")
 	if game_mgr and "win_state" in game_mgr:
 		game_mgr.win_state = win_data.duplicate()
+
+
+func _apply_rpg_data(rpg_data: Dictionary) -> void:
+	var stats := GameManager.player_stats
+	if stats:
+		stats.red_orbs = int(rpg_data.get("red_orbs", 0))
+		stats.luck = int(rpg_data.get("luck", 1))
+		stats.walk_speed_level = int(rpg_data.get("walk_speed_level", 0))
+
+	# Restore RPG inventory
+	var inv_mgr = get_node_or_null("/root/InventoryManager")
+	if inv_mgr and inv_mgr.has_method("load_save_data"):
+		inv_mgr.load_save_data(rpg_data.get("inventory", {}))
+
+	# Restore purchased upgrades
+	var purchased: Array = rpg_data.get("upgrades_purchased", [])
+	GameManager.set_meta("upgrades_purchased", purchased.duplicate())
+
+
+func _apply_park_restoration_data(park_data: Dictionary) -> void:
+	var park_mgr = get_node_or_null("/root/ParkRestorationManager")
+	if park_mgr and park_mgr.has_method("load_save_data"):
+		park_mgr.load_save_data(park_data)
+
+
+func _apply_world_progression_data(wp_data: Dictionary) -> void:
+	# Restore unlocked regions
+	var region_mgr = get_node_or_null("/root/OverworldRegionManager")
+	if region_mgr and "unlocked_regions" in region_mgr:
+		region_mgr.unlocked_regions.clear()
+		var regions: Array = wp_data.get("unlocked_regions", ["park"])
+		for r in regions:
+			if str(r) not in region_mgr.unlocked_regions:
+				region_mgr.unlocked_regions.append(str(r))
+		# Ensure park is always present
+		if "park" not in region_mgr.unlocked_regions:
+			region_mgr.unlocked_regions.append("park")
+
+	# Restore discovered warps
+	var warp_system = get_node_or_null("/root/WarpSystem")
+	if warp_system:
+		if "discovered_warps" in warp_system:
+			warp_system.discovered_warps.clear()
+			var warps: Array = wp_data.get("discovered_warps", [])
+			for w in warps:
+				warp_system.discovered_warps.append(str(w))
+
+		# Restore warp metadata
+		if "_warp_data" in warp_system:
+			warp_system._warp_data.clear()
+			var warp_data_raw: Dictionary = wp_data.get("warp_data", {})
+			for key in warp_data_raw.keys():
+				var entry: Dictionary = warp_data_raw[key]
+				warp_system._warp_data[key] = {
+					"display_name": entry.get("display_name", key),
+					"region": entry.get("region", ""),
+					"position": Vector2(
+						float(entry.get("position_x", 0.0)),
+						float(entry.get("position_y", 0.0))
+					),
+				}
+
+	# Restore discovered secrets
+	var secrets: Array = wp_data.get("discovered_secrets", [])
+	GameManager.set_meta("discovered_secrets", secrets.duplicate())
+
+	# Restore connector level history
+	var connector_pool = get_node_or_null("/root/ConnectorLevelPool")
+	if connector_pool and connector_pool.has_method("load_played_levels"):
+		connector_pool.load_played_levels(wp_data.get("connector_history", {}))
+
+	# Restore Serene House gift tracking state (Req 6.6, 7.4)
+	if wp_data.has("serene_house_gifts_granted"):
+		GameManager.set_meta("serene_house_gifts_granted", wp_data["serene_house_gifts_granted"])
+	if wp_data.has("serene_house_first_visit_done"):
+		GameManager.set_meta("serene_house_first_visit_done", wp_data["serene_house_first_visit_done"])
 
 
 # ---------------------------------------------------------------------------
@@ -641,7 +902,9 @@ func _migrate_save(data: Dictionary) -> Dictionary:
 		if not data.has("recruited_allies"):
 			data["recruited_allies"] = []
 		if not data.has("vehicle_state"):
-			data["vehicle_state"] = { "active_vehicles": [], "destroyed_cars": [], "respawn_timers": {} }
+			data["vehicle_state"] = { "active_vehicles": [], "destroyed_cars": [], "respawn_timers": {}, "upgrades": {} }
+		elif not data["vehicle_state"].has("upgrades"):
+			data["vehicle_state"]["upgrades"] = {}
 		data["version"] = 2
 	
 	if version < 3:
@@ -650,7 +913,32 @@ func _migrate_save(data: Dictionary) -> Dictionary:
 				"kill_path_achieved": false,
 				"befriend_path_achieved": false
 			}
+		if not data.has("park_restoration"):
+			data["park_restoration"] = {
+				"rescued_npcs": [],
+				"rescued_cats": [],
+				"current_stage": 0,
+			}
 		data["version"] = 3
+
+	if version < 4:
+		if not data.has("world_progression"):
+			data["world_progression"] = {
+				"unlocked_regions": ["park"],
+				"discovered_warps": [],
+				"warp_data": {},
+				"discovered_secrets": [],
+				"connector_history": {},
+			}
+		data["version"] = 4
+
+	if version < 5:
+		if not data.has("story"):
+			data["story"] = {
+				"story_manager": {"route_affinity": 0, "flags": {}},
+				"npc_storyline_progress": {},
+			}
+		data["version"] = 5
 	
 	return data
 
@@ -733,3 +1021,173 @@ func _find_save_point_markers(node: Node) -> Array[Marker2D]:
 	for child in node.get_children():
 		result.append_array(_find_save_point_markers(child))
 	return result
+
+
+# ---------------------------------------------------------------------------
+# NPC Systems Save/Load
+# ---------------------------------------------------------------------------
+
+## Gathers QuestManager state for saving.
+func _gather_quest_manager_data() -> Dictionary:
+	var quest_mgr = get_node_or_null("/root/QuestManager")
+	if quest_mgr and quest_mgr.has_method("get_save_data"):
+		return quest_mgr.get_save_data()
+	return {}
+
+
+## Gathers NPC schedule and position state for saving.
+func _gather_npc_schedule_data() -> Dictionary:
+	var npc_mgr = get_node_or_null("/root/NPCManager")
+	if not npc_mgr:
+		return {}
+
+	var data := {}
+	var npc_ids: Array = npc_mgr.get_all_npc_ids()
+	for npc_id: String in npc_ids:
+		var npc: Node2D = npc_mgr.get_npc(npc_id)
+		if npc and is_instance_valid(npc):
+			var npc_data := {
+				"position_x": npc.global_position.x,
+				"position_y": npc.global_position.y,
+			}
+			if npc.has_method("get_job_type"):
+				npc_data["job_type"] = npc.get_job_type()
+			if "current_activity" in npc:
+				npc_data["current_activity"] = npc.current_activity
+			data[npc_id] = npc_data
+
+	data["_game_time"] = npc_mgr.game_time
+	return data
+
+
+## Applies QuestManager state from a save.
+func _apply_quest_manager_data(qm_data: Dictionary) -> void:
+	var quest_mgr = get_node_or_null("/root/QuestManager")
+	if quest_mgr and quest_mgr.has_method("load_save_data"):
+		quest_mgr.load_save_data(qm_data)
+
+
+## Applies NPC schedule and position state from a save.
+func _apply_npc_schedule_data(schedule_data: Dictionary) -> void:
+	if schedule_data.is_empty():
+		return
+
+	# Restore game time to NPCManager
+	var npc_mgr = get_node_or_null("/root/NPCManager")
+	if npc_mgr and schedule_data.has("_game_time"):
+		npc_mgr.game_time = float(schedule_data["_game_time"])
+
+	# Store NPC position overrides for when NPCs load into the scene
+	var npc_positions := {}
+	for key: String in schedule_data:
+		if key.begins_with("_"):
+			continue
+		var npc_data: Dictionary = schedule_data[key]
+		npc_positions[key] = {
+			"position": Vector2(
+				float(npc_data.get("position_x", 0.0)),
+				float(npc_data.get("position_y", 0.0))
+			),
+			"current_activity": npc_data.get("current_activity", "idle"),
+		}
+
+	GameManager.set_meta("npc_schedule_state", npc_positions)
+
+
+# ---------------------------------------------------------------------------
+# Story State Save/Load
+# ---------------------------------------------------------------------------
+
+## Gathers story state (route affinity, flags, NPC storyline progress) for saving.
+func _gather_story_data() -> Dictionary:
+	var data := {}
+
+	# StoryManager state
+	var story_mgr = get_node_or_null("/root/StoryManager")
+	if story_mgr and story_mgr.has_method("get_save_data"):
+		data["story_manager"] = story_mgr.get_save_data()
+	else:
+		data["story_manager"] = {"route_affinity": 0, "flags": {}}
+
+	# NPC storyline progress — current chapter per NPC
+	data["npc_storyline_progress"] = _gather_npc_storyline_progress()
+
+	return data
+
+
+## Gathers NPC storyline progress (current chapter per NPC).
+func _gather_npc_storyline_progress() -> Dictionary:
+	if GameManager.has_meta("npc_storyline_progress"):
+		return GameManager.get_meta("npc_storyline_progress").duplicate(true)
+	return {}
+
+
+## Applies story state from a save.
+func _apply_story_data(story_data: Dictionary) -> void:
+	if story_data.is_empty():
+		return
+
+	# Restore StoryManager state
+	var story_mgr = get_node_or_null("/root/StoryManager")
+	if story_mgr and story_mgr.has_method("load_save_data"):
+		story_mgr.load_save_data(story_data.get("story_manager", {}))
+
+	# Restore NPC storyline progress
+	var progress: Dictionary = story_data.get("npc_storyline_progress", {})
+	GameManager.set_meta("npc_storyline_progress", progress.duplicate(true))
+
+
+# ---------------------------------------------------------------------------
+# Stage Progress Save/Load
+# ---------------------------------------------------------------------------
+
+## Gathers stage progress data for saving.
+func _gather_stage_progress_data() -> Dictionary:
+	var leg_mgr = get_node_or_null("/root/LegManager")
+	if not leg_mgr:
+		return {}
+
+	var stages_completed: Array = leg_mgr.stages_completed.duplicate() if "stages_completed" in leg_mgr else []
+	var secrets_found: Dictionary = leg_mgr.secrets_found.duplicate(true) if "secrets_found" in leg_mgr else {}
+	var bosses_defeated: Array = leg_mgr.bosses_defeated.duplicate() if "bosses_defeated" in leg_mgr else []
+
+	return {
+		"stages_completed": stages_completed,
+		"secrets_found": secrets_found,
+		"bosses_defeated": bosses_defeated,
+	}
+
+
+## Applies stage progress data from a save.
+func _apply_stage_progress_data(progress_data: Dictionary) -> void:
+	if progress_data.is_empty():
+		return
+
+	var leg_mgr = get_node_or_null("/root/LegManager")
+	if not leg_mgr:
+		return
+
+	# Restore stages completed
+	if "stages_completed" in leg_mgr:
+		leg_mgr.stages_completed.clear()
+		var completed: Array = progress_data.get("stages_completed", [])
+		for stage_id in completed:
+			leg_mgr.stages_completed.append(str(stage_id))
+
+	# Restore secrets found per stage
+	if "secrets_found" in leg_mgr:
+		leg_mgr.secrets_found.clear()
+		var secrets: Dictionary = progress_data.get("secrets_found", {})
+		for stage_id: String in secrets.keys():
+			var secret_list: Array = secrets[stage_id]
+			var typed_list: Array[String] = []
+			for s in secret_list:
+				typed_list.append(str(s))
+			leg_mgr.secrets_found[stage_id] = typed_list
+
+	# Restore bosses defeated
+	if "bosses_defeated" in leg_mgr:
+		leg_mgr.bosses_defeated.clear()
+		var bosses: Array = progress_data.get("bosses_defeated", [])
+		for boss_id in bosses:
+			leg_mgr.bosses_defeated.append(str(boss_id))

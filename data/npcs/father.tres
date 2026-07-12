@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="NPCDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/schedule_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="schedule_morning"]
+script = ExtResource("2")
+time_start = 6.0
+time_end = 12.0
+location = Vector2(120, 80)
+activity = "idle"
+event_trigger = ""
+
+[sub_resource type="Resource" id="schedule_afternoon"]
+script = ExtResource("2")
+time_start = 12.0
+time_end = 20.0
+location = Vector2(160, 80)
+activity = "patrol"
+event_trigger = ""
+
+[resource]
+script = ExtResource("1")
+id = "father"
+display_name = "Father"
+job_type = "quest_giver"
+home_region = "park"
+schedule = [SubResource("schedule_morning"), SubResource("schedule_afternoon")]
+dialogue_file = "res://data/dialogue/father.json"
+quests = ["find_crucifix"]
+shop_inventory = ""
+sprite = null
+is_rescueable = false
+rescue_location = ""

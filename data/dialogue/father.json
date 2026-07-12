@@ -1,0 +1,66 @@
+{
+	"npc_id": "father",
+	"relationship_tiers": {
+		"tier_1": {
+			"min_relationship": 0,
+			"greeting": "Hmm? Another lost soul wandering these paths...",
+			"lines": [
+				"The park was not always this way. Darkness crept in slowly.",
+				"Be careful where you tread, child. Not all shadows are empty.",
+				"I sense something stirring... something ancient."
+			],
+			"hints": [
+				"There are things in this world older than memory.",
+				"Faith can be a shield, if you know where to find it."
+			]
+		},
+		"tier_2": {
+			"min_relationship": 10,
+			"greeting": "Ah, you return. Perhaps you are braver than I thought.",
+			"lines": [
+				"I once carried a crucifix — a relic of great power.",
+				"It was taken from me... or perhaps I lost it in my weakness.",
+				"The wastelands hold many secrets. Some buried, some waiting."
+			],
+			"hints": [
+				"The crucifix lies where faith was abandoned.",
+				"Look for the shrine that no one visits anymore.",
+				"East of the broken bridge, where the ground turns to ash."
+			]
+		},
+		"tier_3": {
+			"min_relationship": 20,
+			"greeting": "You have proven yourself worthy of trust.",
+			"lines": [
+				"The crucifix is not merely a symbol. It holds power against the darkness.",
+				"With it, certain doors will open. Certain enemies will falter.",
+				"I was its guardian once. Now that burden may pass to you."
+			],
+			"hints": [
+				"The engravings on the crucifix are a map — of sorts.",
+				"When you hold it, listen. It will guide you.",
+				"The final confrontation cannot be won without it."
+			]
+		},
+		"tier_4": {
+			"min_relationship": 30,
+			"greeting": "My friend. The time draws near.",
+			"lines": [
+				"You carry the crucifix now. Its weight is more than physical.",
+				"The choice ahead of you... I cannot make it for you.",
+				"Whatever you decide, know that I am grateful.",
+				"This park, this world — it remembers those who fight for it."
+			],
+			"hints": [
+				"The crucifix reveals the true nature of the final enemy.",
+				"Mercy and wrath — both paths lead somewhere.",
+				"When the moment comes, trust what the crucifix shows you."
+			]
+		}
+	},
+	"quest_dialogue": {
+		"quest_start": "I have a request, if you would hear it. A crucifix — my crucifix — was lost in the wastelands. It is more than a trinket. Will you find it?",
+		"quest_reminder": "The crucifix... please, do not forget. The wastelands, east of the broken bridge.",
+		"quest_complete": "You found it! Bless you, child. This changes everything. Keep it — you will need it more than I."
+	}
+}

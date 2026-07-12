@@ -1,0 +1,25 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="ConnectorWastelandsCity" type="Node2D"]
+metadata/palette_left = "wasteland_barren (#8b6b3e)"
+metadata/palette_right = "city_decay (#2a2a35)"
+metadata/tile_layers = "ground, debris, urban_structures"
+metadata/transition_style = "gradient"
+metadata/description = "Wastelands to City connector. Barren brown earth transitions to dark urban decay."
+
+[node name="GradientBackground" type="ColorRect" parent="."]
+offset_right = 320.0
+offset_bottom = 240.0
+color = Color(0.55, 0.42, 0.24, 1)
+
+[node name="GradientOverlay" type="ColorRect" parent="."]
+offset_left = 160.0
+offset_right = 320.0
+offset_bottom = 240.0
+color = Color(0.16, 0.16, 0.21, 1)
+
+[node name="TransitionZone" type="ColorRect" parent="."]
+offset_left = 120.0
+offset_right = 200.0
+offset_bottom = 240.0
+color = Color(0.35, 0.29, 0.22, 0.7)

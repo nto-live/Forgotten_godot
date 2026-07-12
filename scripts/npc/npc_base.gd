@@ -22,6 +22,9 @@ enum PresenceContext { OVERWORLD, SIDE_SCROLLER_MISSION, ONE_TIME_ENCOUNTER }
 ## Multiple favors are tried in order; the first applicable one fires.
 @export var favors: Array[String] = []
 
+## NPC Definition resource (data-driven configuration).
+@export var definition: NPCDefinition = null
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var interaction_area: Area2D = $InteractionArea
 
@@ -31,15 +34,42 @@ var is_interacting := false
 ## Tracks whether we've already granted the first-talk relationship bump this session.
 var _talked_this_session := false
 
+## Schedule system instance for this NPC.
+var _schedule_system: ScheduleSystem = null
+
+## Current activity state from schedule.
+var current_activity: String = "idle"
+
+## Movement speed for schedule-based movement.
+var schedule_move_speed: float = 30.0
+
+## Whether this NPC is currently moving to a scheduled position.
+var _moving_to_schedule: bool = false
+
+## Target position from schedule.
+var _schedule_target: Vector2 = Vector2.ZERO
+
 
 func _ready() -> void:
 	if interaction_area:
 		interaction_area.body_entered.connect(_on_body_entered)
 		interaction_area.body_exited.connect(_on_body_exited)
 
+	# Apply NPCDefinition if set
+	if definition:
+		_apply_definition()
+
 	# Default npc_id from name if not set
 	if npc_id.is_empty():
 		npc_id = npc_name.to_lower().replace(" ", "_")
+
+	# Initialize schedule system
+	_schedule_system = ScheduleSystem.new()
+
+	# Register with NPCManager
+	var npc_mgr = get_node_or_null("/root/NPCManager")
+	if npc_mgr:
+		npc_mgr.register_npc(npc_id, self)
 
 	# Listen for dialogue end to clean up interaction state
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
@@ -48,6 +78,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if player_in_range and Input.is_action_just_pressed("interact") and not is_interacting:
 		start_interaction()
+
+	# Schedule-based movement
+	if _moving_to_schedule and not is_interacting:
+		_move_toward_schedule_target(_delta)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -192,3 +226,99 @@ func _open_shortcut_for_player() -> void:
 	for gate in gates:
 		if gate.has_method("unlock_via_relationship"):
 			gate.unlock_via_relationship(npc_id)
+
+
+# ---------------------------------------------------------------------------
+# NPCDefinition Integration
+# ---------------------------------------------------------------------------
+
+## Applies an NPCDefinition resource to configure this NPC.
+func _apply_definition() -> void:
+	if not definition:
+		return
+	if not definition.id.is_empty():
+		npc_id = definition.id
+	if not definition.display_name.is_empty():
+		npc_name = definition.display_name
+	if definition.sprite and sprite:
+		sprite.texture = definition.sprite
+
+
+# ---------------------------------------------------------------------------
+# Schedule System
+# ---------------------------------------------------------------------------
+
+## Called by NPCManager each tick to update this NPC's schedule.
+func update_schedule(game_time: float) -> void:
+	if not definition or definition.schedule.is_empty():
+		return
+
+	var overrides := _schedule_system._event_overrides if _schedule_system else {}
+	var entry := ScheduleSystem.get_active_entry(definition.schedule, game_time, overrides)
+	if entry == null:
+		_moving_to_schedule = false
+		return
+
+	current_activity = entry.activity
+	_schedule_target = entry.location
+
+	# Only move if not already at the target
+	if not ScheduleSystem.has_arrived(global_position, _schedule_target):
+		_moving_to_schedule = true
+	else:
+		_moving_to_schedule = false
+		_on_arrived_at_schedule()
+
+
+## Moves toward the current schedule target position.
+func _move_toward_schedule_target(delta: float) -> void:
+	var new_pos := ScheduleSystem.move_toward_target(global_position, _schedule_target, schedule_move_speed, delta)
+	global_position = new_pos
+
+	if ScheduleSystem.has_arrived(global_position, _schedule_target):
+		_moving_to_schedule = false
+		_on_arrived_at_schedule()
+
+
+## Called when the NPC arrives at their scheduled position.
+func _on_arrived_at_schedule() -> void:
+	# Override in subclasses for activity-specific behavior
+	pass
+
+
+## Sets an event override on this NPC's schedule.
+func set_schedule_override(event_name: String, entry: ScheduleEntry) -> void:
+	if _schedule_system:
+		_schedule_system.set_event_override(event_name, entry)
+
+
+## Clears an event override from this NPC's schedule.
+func clear_schedule_override(event_name: String) -> void:
+	if _schedule_system:
+		_schedule_system.clear_event_override(event_name)
+
+
+# ---------------------------------------------------------------------------
+# Job-Type Behavior
+# ---------------------------------------------------------------------------
+
+## Returns this NPC's job type from the definition.
+func get_job_type() -> String:
+	if definition:
+		return definition.job_type
+	return ""
+
+
+## Returns true if this NPC has the specified job type.
+func is_job_type(job: String) -> bool:
+	return get_job_type() == job
+
+
+# ---------------------------------------------------------------------------
+# Cleanup
+# ---------------------------------------------------------------------------
+
+func _exit_tree() -> void:
+	var npc_mgr = get_node_or_null("/root/NPCManager")
+	if npc_mgr:
+		npc_mgr.unregister_npc(npc_id)

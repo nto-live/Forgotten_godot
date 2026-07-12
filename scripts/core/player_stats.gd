@@ -5,6 +5,9 @@ extends Node
 signal stats_changed
 signal player_died
 signal level_up(new_level: int)
+signal red_orbs_changed(new_value: int)
+signal luck_changed(new_value: int)
+signal speed_changed(new_value: int)
 
 var level: int = GameConfig.INITIAL_LEVEL
 var xp: int = 0
@@ -15,6 +18,9 @@ var ammo: int = GameConfig.INITIAL_MAX_AMMO
 var max_ammo: int = GameConfig.INITIAL_MAX_AMMO
 var cash: int = 0
 var ticket_stubs: int = 0
+var luck: int = 1
+var red_orbs: int = 0
+var walk_speed_level: int = 0
 var inventory: Array[String] = []
 var has_flour_bag: bool = false
 var abilities: Array[String] = []
@@ -284,7 +290,33 @@ func reset_stats() -> void:
 	ammo = max_ammo
 	cash = 0
 	ticket_stubs = 0
+	luck = 1
+	red_orbs = 0
+	walk_speed_level = 0
 	inventory.clear()
 	abilities.clear()
 	has_flour_bag = false
 	stats_changed.emit()
+
+
+# ---------------------------------------------------------------------------
+# Red Orbs
+# ---------------------------------------------------------------------------
+
+func add_red_orbs(amount: int) -> void:
+	red_orbs += amount
+	red_orbs_changed.emit(red_orbs)
+	stats_changed.emit()
+
+
+func spend_red_orbs(amount: int) -> bool:
+	if red_orbs >= amount:
+		red_orbs -= amount
+		red_orbs_changed.emit(red_orbs)
+		stats_changed.emit()
+		return true
+	return false
+
+
+func can_afford(amount: int) -> bool:
+	return red_orbs >= amount

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_beat_final_boss"
+title = "The Last Song"
+description = "Defeat the final boss."
+category = "story"
+condition_type = "flag"
+condition_target = "final_boss_defeated"
+condition_value = 1
+is_hidden = false
+reward_red_orbs = 50

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyPattern" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy_pattern.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_attack.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+attack_name = "Rush Tackle"
+damage = 2
+attack_range = 40.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+attack_name = "Headbutt"
+damage = 3
+attack_range = 24.0
+animation_name = "attack"
+
+[resource]
+script = ExtResource("1")
+pattern_name = "Wasteland Charger"
+attacks = Array[Resource]([SubResource("attack_1"), SubResource("attack_2")])
+telegraph_duration = 0.4
+cooldown_between_attacks = 1.2
+movement_type = "chase"
+aggro_range = 120.0

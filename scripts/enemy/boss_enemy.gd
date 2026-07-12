@@ -8,6 +8,13 @@ signal phase_changed(new_phase: int)
 @export var total_phases := 3
 @export var phase_health: Array[int] = [10, 15, 20]
 
+# Phase-specific colors for visual distinction
+var phase_colors := [
+	Color(1.0, 1.0, 1.0),        # Phase 0: Neutral white
+	Color(1.0, 0.6, 0.6),        # Phase 1: Light red
+	Color(1.0, 0.2, 0.2)         # Phase 2: Deep red
+]
+
 var current_phase := 0
 var phase_hp_thresholds: Array[float] = []
 
@@ -24,6 +31,9 @@ func _ready() -> void:
 	for i in total_phases:
 		accumulated += phase_health[i]
 		phase_hp_thresholds.append(float(health - accumulated) / float(health))
+	
+	# Play scream sound when boss appears
+	AudioManager.play_sfx("voiceScream")
 
 
 func take_damage(damage_amount: int, knockback: Vector2 = Vector2.ZERO) -> void:
@@ -52,6 +62,10 @@ func _on_phase_change(new_phase: int) -> void:
 	# Override in specific boss subclasses for phase-specific behavior
 	move_speed *= 1.2
 	damage += 1
+	
+	# Apply phase-specific color tint
+	if new_phase < phase_colors.size():
+		modulate = phase_colors[new_phase]
 
 
 func _ai_behavior(_delta: float) -> void:

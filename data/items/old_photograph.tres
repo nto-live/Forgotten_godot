@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "old_photograph"
+name = "Old Photograph"
+description = "A faded photograph needed for a quest. Someone might want this back."
+type = "quest_item"
+effect_type = ""
+effect_value = 0.0
+max_stack = 1

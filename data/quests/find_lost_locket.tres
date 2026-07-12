@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/quest_objective.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npc/quest_rewards.gd" id="3"]
+
+[sub_resource type="Resource" id="obj_1"]
+script = ExtResource("2")
+id = "find_locket"
+description = "Find the lost locket in the wastelands"
+type = "collect"
+target_id = "LostLocket"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="rewards_1"]
+script = ExtResource("3")
+red_orbs = 50
+items = []
+relationship_gain = 2
+flags_set = ["locket_returned"]
+
+[resource]
+script = ExtResource("1")
+id = "find_lost_locket"
+title = "The Lost Locket"
+description = "A woman in the park has lost her locket somewhere in the wastelands. Find it and return it to her."
+giver_npc_id = "park_woman"
+objectives = [SubResource("obj_1")]
+rewards = SubResource("rewards_1")
+required_relationship = 1
+required_route = ""
+prerequisite_quests = []

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyPattern" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy_pattern.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_attack.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+attack_name = "Knife Flurry"
+damage = 2
+attack_range = 24.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+attack_name = "Backstab"
+damage = 5
+attack_range = 20.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_3"]
+script = ExtResource("2")
+attack_name = "Smoke Bomb"
+damage = 1
+attack_range = 48.0
+animation_name = "attack"
+
+[resource]
+script = ExtResource("1")
+pattern_name = "City Assassin"
+attacks = Array[Resource]([SubResource("attack_1"), SubResource("attack_2"), SubResource("attack_3")])
+telegraph_duration = 0.3
+cooldown_between_attacks = 0.6
+movement_type = "strafe"
+aggro_range = 100.0

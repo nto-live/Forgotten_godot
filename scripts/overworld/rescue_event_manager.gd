@@ -88,6 +88,15 @@ func clear_rescue_event(col: int, row: int) -> void:
 		active_events.erase(key)
 		if not npc_id.is_empty():
 			npc_rescued.emit(npc_id)
+			# Register with ParkRestorationManager so NPC appears in park
+			ParkRestorationManager.rescue_npc(npc_id)
+
+
+## Registers a cat as rescued and notifies the park restoration system.
+func rescue_cat(cat_id: String) -> void:
+	if cat_id.is_empty():
+		return
+	ParkRestorationManager.rescue_cat(cat_id)
 
 
 ## Stores rescue metadata in GameManager and triggers scene transition to the

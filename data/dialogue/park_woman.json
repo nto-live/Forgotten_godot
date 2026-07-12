@@ -1,0 +1,87 @@
+{
+  "npc_id": "park_woman",
+  "conversations": {
+    "start_hostile": {
+      "priority": 5,
+      "condition": "relationship_park_woman_gte_-100",
+      "lines": [
+        { "text": "Go away. I don't trust anyone anymore." }
+      ],
+      "choices": []
+    },
+    "start_neutral": {
+      "priority": 3,
+      "lines": [
+        { "text": "Oh... hello. I'm Margaret. I sit here most days." },
+        { "text": "The park used to be beautiful. Now it's just... quiet." }
+      ],
+      "choices": [
+        { "text": "What happened here?", "next": "park_story" },
+        { "text": "Take care.", "next": null }
+      ]
+    },
+    "start_friendly": {
+      "priority": 4,
+      "condition": "relationship_park_woman_gte_3",
+      "lines": [
+        { "text": "Charlie! It's good to see a friendly face." },
+        { "text": "I lost something precious... a locket from my late husband." }
+      ],
+      "choices": [
+        { "text": "I'll help you find it.", "next": "quest_offer", "relationship": 1 },
+        { "text": "I'm sorry to hear that.", "next": null }
+      ]
+    },
+    "start_close": {
+      "priority": 6,
+      "condition": "relationship_park_woman_gte_5",
+      "lines": [
+        { "text": "Charlie, dear. You've been so kind to me." },
+        { "text": "You remind me of my son. He was brave too." }
+      ],
+      "choices": []
+    },
+    "park_story": {
+      "lines": [
+        { "text": "The gangs moved in. People stopped coming." },
+        { "text": "But I refuse to leave. This bench... it's where he proposed." }
+      ],
+      "choices": []
+    },
+    "quest_offer": {
+      "lines": [
+        { "text": "Thank you! It's a silver locket with a rose engraved on it." },
+        { "text": "I think I dropped it near the wastelands entrance." }
+      ],
+      "effect": "start_quest_find_lost_locket",
+      "choices": []
+    },
+    "quest_active_find_lost_locket": {
+      "priority": 8,
+      "condition": "quest_active_find_lost_locket",
+      "lines": [
+        { "text": "Any luck finding my locket? It's silver with a rose..." }
+      ],
+      "choices": [
+        { "text": "Still looking.", "next": null },
+        { "text": "I found it!", "condition": "has_item_LostLocket", "next": "quest_complete" }
+      ]
+    },
+    "quest_complete": {
+      "lines": [
+        { "text": "Oh! My locket! Thank you so much, Charlie!" },
+        { "text": "You've given an old woman her memories back." }
+      ],
+      "effect": "complete_quest_find_lost_locket",
+      "choices": []
+    },
+    "quest_done": {
+      "priority": 9,
+      "condition": "quest_complete_find_lost_locket",
+      "lines": [
+        { "text": "I wear the locket every day now. Thank you, dear." }
+      ],
+      "choices": []
+    }
+  }
+}

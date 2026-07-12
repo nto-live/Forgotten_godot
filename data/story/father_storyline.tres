@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NPCStoryline" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_storyline.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/storyline_chapter.gd" id="2"]
+
+[sub_resource type="Resource" id="ch1_warning"]
+script = ExtResource("2")
+id = "father_ch1_warning"
+trigger_condition = ""
+dialogue_id = "father_warning"
+outcome_flags = ["father_warned_player", "father_ch1_complete"]
+next_chapter_id = "father_ch2_search"
+
+[sub_resource type="Resource" id="ch2_search"]
+script = ExtResource("2")
+id = "father_ch2_search"
+trigger_condition = "father_ch1_complete"
+dialogue_id = "father_search"
+outcome_flags = ["father_revealed_location", "father_ch2_complete"]
+next_chapter_id = "father_ch3_revelation"
+
+[sub_resource type="Resource" id="ch3_revelation"]
+script = ExtResource("2")
+id = "father_ch3_revelation"
+trigger_condition = "crucifix_returned"
+dialogue_id = "father_revelation"
+outcome_flags = ["father_revealed_truth", "father_ch3_complete"]
+next_chapter_id = "father_ch4_choice"
+
+[sub_resource type="Resource" id="ch4_choice"]
+script = ExtResource("2")
+id = "father_ch4_choice"
+trigger_condition = "father_ch3_complete"
+dialogue_id = "father_choice"
+outcome_flags = ["father_storyline_complete"]
+next_chapter_id = ""
+
+[resource]
+script = ExtResource("1")
+npc_id = "father"
+chapters = [SubResource("ch1_warning"), SubResource("ch2_search"), SubResource("ch3_revelation"), SubResource("ch4_choice")]
+route_requirement = ""

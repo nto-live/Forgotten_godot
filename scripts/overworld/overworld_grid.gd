@@ -15,7 +15,7 @@ var GRID_WIDTH: int = DEFAULT_GRID_WIDTH
 var GRID_HEIGHT: int = DEFAULT_GRID_HEIGHT
 
 ## Screen types define the general theme/content of each screen.
-enum ScreenType { RESIDENTIAL, COMMERCIAL, INDUSTRIAL, PARK, WATER, DOCK, CATHEDRAL, SEWER_DISTRICT }
+enum ScreenType { RESIDENTIAL, COMMERCIAL, INDUSTRIAL, PARK, WATER, DOCK, CATHEDRAL, SEWER_DISTRICT, WASTELAND, RUINS }
 
 ## Data per screen
 var screen_types: Array = []       # 2D array of ScreenType

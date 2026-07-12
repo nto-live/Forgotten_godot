@@ -1,0 +1,36 @@
+{
+	"items": [
+		{
+			"item_id": "HealthPotion",
+			"price": 20,
+			"stock": -1,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Stranger"
+		},
+		{
+			"item_id": "AmmoBox",
+			"price": 15,
+			"stock": 5,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Stranger"
+		},
+		{
+			"item_id": "LuckCharm",
+			"price": 100,
+			"stock": 1,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Friendly"
+		},
+		{
+			"item_id": "GoldenPocketWatch",
+			"price": 200,
+			"stock": 1,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Trusted"
+		}
+	]
+}

@@ -6,6 +6,11 @@ signal dialogue_started(npc_id: String)
 signal dialogue_ended(npc_id: String)
 signal choice_made(npc_id: String, choice_index: int)
 
+## Relationship tier thresholds for dialogue selection.
+const TIER_HOSTILE_MAX := -30
+const TIER_NEUTRAL_MAX := 30
+const TIER_FRIENDLY_MAX := 70
+
 ## All loaded dialogue data keyed by npc_id.
 var _dialogue_data: Dictionary = {}
 
@@ -678,3 +683,84 @@ func get_save_data() -> Dictionary:
 func load_save_data(data: Dictionary) -> void:
 	_conversation_history = data.get("conversation_history", {})
 	_quests = data.get("quests", {})
+
+
+# ---------------------------------------------------------------------------
+# Relationship-Tier Dialogue Selection
+# ---------------------------------------------------------------------------
+
+## Returns the relationship tier string for dialogue selection.
+## hostile (<-30), neutral (-30 to 30), friendly (30 to 70), close (>70)
+func get_dialogue_tier(npc_id: String) -> String:
+	var value: int = RelationshipTracker.get_relationship(npc_id)
+	if value < TIER_HOSTILE_MAX:
+		return "hostile"
+	elif value <= TIER_NEUTRAL_MAX:
+		return "neutral"
+	elif value <= TIER_FRIENDLY_MAX:
+		return "friendly"
+	else:
+		return "close"
+
+
+## Returns the best conversation for an NPC considering relationship tier.
+## Looks for tier-specific conversations (e.g., "start_friendly", "start_hostile")
+## before falling back to the generic best conversation.
+func get_tiered_conversation(npc_id: String) -> Dictionary:
+	var npc_data: Dictionary = _dialogue_data.get(npc_id, {})
+	var conversations: Dictionary = npc_data.get("conversations", {})
+	var tier := get_dialogue_tier(npc_id)
+
+	# Try tier-specific conversation first (e.g., "start_friendly")
+	var tier_key := "start_%s" % tier
+	if conversations.has(tier_key):
+		var conv: Dictionary = conversations[tier_key]
+		if conv.has("lines"):
+			if not conv.has("condition") or _evaluate_condition(conv["condition"]):
+				return conv
+
+	# Fall back to standard best conversation
+	return get_best_conversation(npc_id)
+
+
+## Returns quest-state dialogue for an NPC based on active/completed quests.
+## Checks for conversations keyed like "quest_active_<quest_id>" or "quest_complete_<quest_id>".
+func get_quest_dialogue(npc_id: String, quest_id: String) -> Dictionary:
+	var npc_data: Dictionary = _dialogue_data.get(npc_id, {})
+	var conversations: Dictionary = npc_data.get("conversations", {})
+
+	# Check if quest is complete — show completion dialogue
+	if _quests.get(quest_id, "") == "complete":
+		var complete_key := "quest_complete_%s" % quest_id
+		if conversations.has(complete_key):
+			return conversations[complete_key]
+
+	# Check if quest is active — show progress dialogue
+	if _quests.get(quest_id, "") == "active":
+		var active_key := "quest_active_%s" % quest_id
+		if conversations.has(active_key):
+			return conversations[active_key]
+
+	return {}
+
+
+## Returns route-specific dialogue options for the current player route.
+## Looks for conversations keyed like "route_mobster" or "route_musician".
+func get_route_dialogue(npc_id: String) -> Dictionary:
+	var npc_data: Dictionary = _dialogue_data.get(npc_id, {})
+	var conversations: Dictionary = npc_data.get("conversations", {})
+
+	var current_route: String = ""
+	if GameManager.has_meta("chosen_route"):
+		current_route = GameManager.get_meta("chosen_route")
+
+	if current_route.is_empty():
+		return {}
+
+	var route_key := "route_%s" % current_route
+	if conversations.has(route_key):
+		var conv: Dictionary = conversations[route_key]
+		if not conv.has("condition") or _evaluate_condition(conv["condition"]):
+			return conv
+
+	return {}

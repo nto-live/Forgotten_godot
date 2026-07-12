@@ -19,8 +19,40 @@ func _ready() -> void:
 	# Disable continue if no save exists
 	continue_btn.disabled = not FileAccess.file_exists(SaveManager.SAVE_PATH)
 	
+	# Set up focus neighbors for controller navigation (D-pad up/down)
+	new_game_btn.focus_neighbor_bottom = new_game_btn.get_path_to(continue_btn)
+	continue_btn.focus_neighbor_top = continue_btn.get_path_to(new_game_btn)
+	
+	# Grab focus on the first available button so controller input works
+	if not continue_btn.disabled:
+		continue_btn.grab_focus()
+	else:
+		new_game_btn.grab_focus()
+	
 	# Start the title screen animation sequence
 	_start_title_animation()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# If focus was lost, restore it on any joypad input
+	if get_viewport().gui_get_focus_owner() == null:
+		if event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.5):
+			if not continue_btn.disabled:
+				continue_btn.grab_focus()
+			else:
+				new_game_btn.grab_focus()
+			print("[MainMenu] Restored focus to: ", get_viewport().gui_get_focus_owner())
+
+	if event.is_action_pressed("ui_accept") or event.is_action_pressed("interact") or (event is InputEventJoypadButton and event.button_index == 0 and event.pressed):
+		var focused = get_viewport().gui_get_focus_owner()
+		if focused == new_game_btn:
+			print("[MainMenu] Controller activated New Game")
+			get_viewport().set_input_as_handled()
+			_on_new_game()
+		elif focused == continue_btn:
+			print("[MainMenu] Controller activated Continue")
+			get_viewport().set_input_as_handled()
+			_on_continue()
 
 
 func _process(_delta: float) -> void:
@@ -120,7 +152,7 @@ func _on_new_game() -> void:
 	SaveManager.delete_save()
 	GameManager.clear_session_state()
 	_reset_all_state()
-	GameManager.change_scene(GameConfig.SCENE_OVERWORLD)
+	GameManager.change_scene(GameConfig.SCENE_PARK_OVERWORLD)
 
 
 func _reset_all_state() -> void:
@@ -130,6 +162,12 @@ func _reset_all_state() -> void:
 	BanditInvasion.reset_state()
 	if GameManager.player_stats:
 		GameManager.player_stats.reset_stats()
+	# Reset story state
+	StoryManager.route_affinity = 0
+	StoryManager.flags.clear()
+	# Reset region unlock state
+	OverworldRegionManager.unlocked_regions = ["park"]
+	OverworldRegionManager.current_region_id = "park"
 	# Clear saved position/cell metadata
 	if GameManager.has_meta("saved_overworld_position"):
 		GameManager.remove_meta("saved_overworld_position")

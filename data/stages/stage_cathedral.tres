@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/stage_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "level_cathedral"
+display_name = "The Cathedral"
+scene_path = "res://scenes/level_cathedral.tscn"
+theme = "cathedral"
+difficulty_tier = 3
+is_connector = false
+connector_from = ""
+connector_to = ""
+has_boss = true
+boss_id = "brother_kalvin"
+secret_count = 3
+enemy_types = Array[String](["BoneSoldier", "SmokeMystic", "FloatingWatcher"])
+hazard_types = Array[String](["spikes", "crusher"])

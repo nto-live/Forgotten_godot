@@ -13,6 +13,10 @@ signal defeated(xp_reward: int, cash_reward: int)
 @export var attack_range := 24.0
 @export var attack_cooldown := 1.0
 
+## Singing combat pattern system
+@export var attack_pattern: Resource
+@export var difficulty_tier: int = 1  # 1=Park, 2=Wastelands, 3=City
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 
@@ -36,6 +40,14 @@ var _right_eye: Sprite2D = null
 var _eye_base_offset_left := Vector2(-3.0, -16.0)
 var _eye_base_offset_right := Vector2(3.0, -16.0)
 const EYE_TRACK_RANGE := 2.0  # Max pixels the pupil shifts toward the player
+
+# Pattern execution state
+var _pattern_attack_index := 0
+var _pattern_cooldown_timer := 0.0
+var _telegraph_timer := 0.0
+var _is_telegraphing := false
+var _is_executing_attack := false
+var _aggro_active := false
 
 const GRAVITY := 480.0
 
@@ -186,6 +198,12 @@ func _physics_process(delta: float) -> void:
 func _ai_behavior(delta: float) -> void:
 	# Override in subclasses for specific AI
 	var player := _find_player()
+
+	# Pattern-based AI (if pattern is assigned)
+	if attack_pattern and player:
+		_pattern_ai_behavior(delta, player)
+		return
+
 	if player:
 		var dist := global_position.distance_to(player.global_position)
 		if dist <= detection_range:
@@ -194,9 +212,95 @@ func _ai_behavior(delta: float) -> void:
 			else:
 				_move_toward_player(player)
 			return
-	
+
 	# No player in range — idle patrol
 	_idle_patrol(delta)
+
+
+func _pattern_ai_behavior(delta: float, player: Node2D) -> void:
+	## Pattern-based AI: aggro detection, telegraph, then attack cycle.
+	var dist := global_position.distance_to(player.global_position)
+	var aggro_dist = attack_pattern.aggro_range if attack_pattern.aggro_range > 0 else detection_range
+
+	# Check aggro range
+	if dist > aggro_dist:
+		_aggro_active = false
+		_idle_patrol(delta)
+		return
+
+	_aggro_active = true
+
+	# Handle telegraph (wind-up before attack)
+	if _is_telegraphing:
+		_telegraph_timer -= delta
+		if _telegraph_timer <= 0.0:
+			_is_telegraphing = false
+			_execute_pattern_attack(player)
+		else:
+			# Flash white during telegraph to signal incoming attack
+			modulate = Color(1.5, 1.5, 1.5) if fmod(_telegraph_timer, 0.2) < 0.1 else Color(1.0, 1.0, 1.0)
+			velocity.x = 0.0
+		return
+
+	# Handle cooldown between attacks
+	if _pattern_cooldown_timer > 0.0:
+		_pattern_cooldown_timer -= delta
+		# Movement during cooldown based on pattern type
+		_pattern_movement(player)
+		return
+
+	# Ready to start next attack — check if in range
+	if attack_pattern.attacks.size() == 0:
+		_pattern_movement(player)
+		return
+
+	var current_attack = attack_pattern.attacks[_pattern_attack_index]
+	if dist <= current_attack.attack_range:
+		# Start telegraph
+		_is_telegraphing = true
+		_telegraph_timer = attack_pattern.telegraph_duration
+		velocity.x = 0.0
+	else:
+		_pattern_movement(player)
+
+
+func _execute_pattern_attack(player: Node2D) -> void:
+	## Execute the current attack in the pattern cycle.
+	modulate = Color(1.0, 1.0, 1.0)  # Reset telegraph flash
+	if attack_pattern.attacks.size() == 0:
+		return
+
+	var current_attack = attack_pattern.attacks[_pattern_attack_index]
+	var dist := global_position.distance_to(player.global_position)
+
+	if dist <= current_attack.attack_range * 1.5:
+		# Deal damage
+		var knockback_dir := (player.global_position - global_position).normalized()
+		if player.has_method("apply_hit"):
+			player.apply_hit(current_attack.damage, knockback_dir * GameConfig.ENEMY_KNOCKBACK_FORCE * 16.0)
+
+	# Advance to next attack in pattern
+	_pattern_attack_index = (_pattern_attack_index + 1) % attack_pattern.attacks.size()
+	_pattern_cooldown_timer = attack_pattern.cooldown_between_attacks
+
+
+func _pattern_movement(player: Node2D) -> void:
+	## Move based on the pattern's movement_type.
+	if not attack_pattern:
+		return
+	match attack_pattern.movement_type:
+		"chase":
+			_move_toward_player(player)
+		"patrol":
+			_idle_patrol(0.016)
+		"strafe":
+			# Move perpendicular to player
+			var dir = sign(player.global_position.x - global_position.x)
+			velocity.x = -dir * move_speed * 0.6
+		"stationary":
+			velocity.x = 0.0
+		_:
+			_move_toward_player(player)
 
 
 func _idle_patrol(delta: float) -> void:
@@ -282,6 +386,10 @@ func die() -> void:
 	if player_stats:
 		player_stats.add_xp(xp_reward)
 		player_stats.add_cash(cash_reward)
+	
+	# Drop Red Orbs based on tier and luck
+	var _EnemyLootDropper = preload("res://scripts/enemy/enemy_loot_dropper.gd")
+	_EnemyLootDropper.drop_red_orbs(global_position, difficulty_tier, get_tree())
 	
 	AudioManager.play_sfx("coin")
 	

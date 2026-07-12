@@ -1,8 +1,29 @@
 extends Node
-## Manages 10,000 unique Rockstar Achievements.
+## Manages 10,000 unique Rockstar Achievements and data-driven achievements.
 ## Autoloaded as AchievementManager.
 
 signal achievement_unlocked(index: int, name: String, desc: String)
+
+## Emitted when a data-driven achievement is unlocked.
+signal achievement_def_unlocked(id: String)
+
+## Emitted when progress is made on a multi-step achievement.
+signal achievement_progress(id: String, current: int, target: int)
+
+# --- Data-driven achievement system ---
+## All loaded achievement definitions keyed by id.
+var definitions: Dictionary = {}
+
+## Unlock state for data-driven achievements: id -> bool.
+var unlocked: Dictionary = {}
+
+## Progress tracking for multi-step achievements: id -> int.
+var progress: Dictionary = {}
+
+## Timestamps for when data-driven achievements were unlocked: id -> String (ISO datetime).
+var unlock_timestamps: Dictionary = {}
+
+const ACHIEVEMENTS_DATA_PATH := "res://data/achievements/"
 
 const ADJECTIVES: Array[String] = [
 	"Neon", "Metal", "Heavy", "Sonic", "Thunder", "Infernal", "Savage", "Electric", "Wild", "Brutal",
@@ -35,6 +56,9 @@ var total_jumps := 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_on_node_added)
+	
+	# Load data-driven achievement definitions
+	_load_definitions()
 	
 	# Delay binding to player stats to ensure it's loaded
 	call_deferred("_setup_player_stats_listener")
@@ -200,7 +224,10 @@ func get_save_data() -> Dictionary:
 		"unlocked": list,
 		"enemies_killed": enemies_killed,
 		"total_cash_earned": total_cash_earned,
-		"total_jumps": total_jumps
+		"total_jumps": total_jumps,
+		"def_unlocked": unlocked.duplicate(),
+		"def_progress": progress.duplicate(),
+		"def_timestamps": unlock_timestamps.duplicate(),
 	}
 
 
@@ -212,3 +239,209 @@ func load_save_data(data: Dictionary) -> void:
 	enemies_killed = data.get("enemies_killed", 0)
 	total_cash_earned = data.get("total_cash_earned", 0)
 	total_jumps = data.get("total_jumps", 0)
+	
+	# Restore data-driven achievement state
+	unlocked.clear()
+	var def_unlocked = data.get("def_unlocked", {})
+	for key in def_unlocked.keys():
+		unlocked[str(key)] = true
+	
+	progress.clear()
+	var def_progress = data.get("def_progress", {})
+	for key in def_progress.keys():
+		progress[str(key)] = int(def_progress[key])
+	
+	# Restore timestamps (old saves without timestamps gracefully default to empty)
+	unlock_timestamps.clear()
+	var def_timestamps = data.get("def_timestamps", {})
+	for key in def_timestamps.keys():
+		unlock_timestamps[str(key)] = str(def_timestamps[key])
+
+
+# ---------------------------------------------------------------------------
+# Data-Driven Achievement System
+# ---------------------------------------------------------------------------
+
+## Loads all AchievementDefinition resources from the data directory.
+func _load_definitions() -> void:
+	var dir := DirAccess.open(ACHIEVEMENTS_DATA_PATH)
+	if not dir:
+		return
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while file_name != "":
+		if file_name.ends_with(".tres"):
+			var path := ACHIEVEMENTS_DATA_PATH + file_name
+			var res := load(path)
+			if res is Resource and res.get("id") != null:
+				definitions[res.id] = res
+		file_name = dir.get_next()
+	dir.list_dir_end()
+
+
+## Checks if a data-driven achievement's condition is met and unlocks it.
+func check_achievement(id: String) -> void:
+	if not definitions.has(id):
+		return
+	if is_unlocked(id):
+		return
+	var def = definitions[id]
+	if _evaluate_condition(def):
+		unlock_def(id)
+
+
+## Unlocks a data-driven achievement by id.
+func unlock_def(id: String) -> void:
+	if not definitions.has(id):
+		return
+	if unlocked.has(id):
+		return
+	unlocked[id] = true
+	unlock_timestamps[id] = Time.get_datetime_string_from_system()
+	var def = definitions[id]
+	achievement_def_unlocked.emit(id)
+	
+	# Award red orbs if applicable
+	if def.reward_red_orbs > 0:
+		var stats := GameManager.player_stats
+		if stats and "red_orbs" in stats:
+			stats.red_orbs += def.reward_red_orbs
+	
+	# Autosave
+	SaveManager.save_game()
+
+
+## Returns the current progress value for a multi-step achievement.
+func get_progress(id: String) -> int:
+	return progress.get(id, 0)
+
+
+## Sets progress for a multi-step achievement and emits signal.
+func set_progress(id: String, value: int) -> void:
+	if not definitions.has(id):
+		return
+	if is_unlocked(id):
+		return
+	var def = definitions[id]
+	var old_value: int = progress.get(id, 0)
+	if value <= old_value:
+		return
+	progress[id] = value
+	achievement_progress.emit(id, value, def.condition_value)
+	
+	# Check if progress meets the target
+	if value >= def.condition_value:
+		unlock_def(id)
+
+
+## Returns all achievements in a given category.
+func get_all_by_category(cat: String) -> Array:
+	var result: Array = []
+	for def in definitions.values():
+		if def.category == cat:
+			result.append(def)
+	return result
+
+
+## Returns true if a data-driven achievement is unlocked.
+func is_unlocked(id: String) -> bool:
+	return unlocked.has(id)
+
+
+## Evaluates the condition for a given achievement definition.
+func _evaluate_condition(def) -> bool:
+	match def.condition_type:
+		"flag":
+			return _check_flag_condition(def)
+		"count":
+			return _check_count_condition(def)
+		"threshold":
+			return _check_threshold_condition(def)
+		"compound":
+			return _check_compound_condition(def)
+	return false
+
+
+func _check_flag_condition(def) -> bool:
+	var story_mgr = get_node_or_null("/root/StoryManager")
+	if story_mgr and story_mgr.has_method("has_flag"):
+		return story_mgr.has_flag(def.condition_target)
+	return false
+
+
+func _check_count_condition(def) -> bool:
+	var current := get_progress(def.id)
+	return current >= def.condition_value
+
+
+func _check_threshold_condition(def) -> bool:
+	# Check relationship values
+	if def.condition_target.begins_with("relationship_"):
+		var npc_id = def.condition_target.trim_prefix("relationship_")
+		if npc_id == "any":
+			# Check if any NPC is at or above the threshold
+			for key in RelationshipTracker._relationships.keys():
+				if RelationshipTracker.get_relationship(key) >= def.condition_value:
+					return true
+			return false
+		var value: int = RelationshipTracker.get_relationship(npc_id)
+		return value >= def.condition_value
+	# Check cat rescue count
+	if def.condition_target == "cats_rescued":
+		var park_mgr = get_node_or_null("/root/ParkRestorationManager")
+		if park_mgr:
+			return park_mgr.rescued_cats.size() >= def.condition_value
+	# Check secrets found
+	if def.condition_target == "secrets_found":
+		if GameManager.has_meta("discovered_secrets"):
+			var secrets: Array = GameManager.get_meta("discovered_secrets")
+			return secrets.size() >= def.condition_value
+	return false
+
+
+func _check_compound_condition(def) -> bool:
+	# Compound conditions use condition_target as a semicolon-separated list
+	# Format: "type:target:value;type:target:value"
+	var parts = def.condition_target.split(";")
+	for part in parts:
+		var tokens = part.split(":")
+		if tokens.size() < 2:
+			return false
+		var sub_type = tokens[0].strip_edges()
+		var sub_target = tokens[1].strip_edges()
+		var sub_value = int(tokens[2].strip_edges()) if tokens.size() > 2 else 1
+		
+		var _AchievementDef = preload("res://scripts/core/achievement_definition.gd")
+		var sub_def = _AchievementDef.new()
+		sub_def.id = def.id
+		sub_def.condition_type = sub_type
+		sub_def.condition_target = sub_target
+		sub_def.condition_value = sub_value
+		
+		if not _evaluate_condition(sub_def):
+			return false
+	return true
+
+
+## Returns the unlock timestamp for a data-driven achievement, or "" if not recorded.
+func get_unlock_timestamp(id: String) -> String:
+	return unlock_timestamps.get(id, "")
+
+
+## Formats an ISO datetime string to a human-readable "Mon DD, YYYY" format.
+## Returns "—" if the timestamp is empty or invalid.
+static func format_timestamp_display(iso_string: String) -> String:
+	if iso_string.is_empty():
+		return "\u2014"  # em-dash
+	# ISO format: "YYYY-MM-DDTHH:MM:SS" or "YYYY-MM-DD HH:MM:SS"
+	var date_part := iso_string.substr(0, 10)  # "YYYY-MM-DD"
+	var parts := date_part.split("-")
+	if parts.size() < 3:
+		return "\u2014"
+	var year := parts[0]
+	var month_num := int(parts[1])
+	var day := int(parts[2])
+	var month_names := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+	if month_num < 1 or month_num > 12:
+		return "\u2014"
+	return "%s %d, %s" % [month_names[month_num - 1], day, year]

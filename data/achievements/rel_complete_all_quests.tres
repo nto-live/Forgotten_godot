@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rel_complete_all_quests"
+title = "Helpful"
+description = "Complete all NPC quests."
+category = "relationship"
+condition_type = "flag"
+condition_target = "all_quests_completed"
+condition_value = 1
+is_hidden = false
+reward_red_orbs = 30

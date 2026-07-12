@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/stage_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "level_street"
+display_name = "City Streets"
+scene_path = "res://scenes/level_street.tscn"
+theme = "city"
+difficulty_tier = 1
+is_connector = false
+connector_from = ""
+connector_to = ""
+has_boss = false
+boss_id = ""
+secret_count = 1
+enemy_types = Array[String](["StreetBrute", "RiotEnforcer"])
+hazard_types = Array[String](["pit"])

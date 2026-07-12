@@ -28,6 +28,11 @@ signal phase_changed(new_phase: DogPhase)
 @export var monster_detection_range := 240.0
 @export var monster_heal_rate := 2.0
 
+# Park wander mode
+@export var park_wander_speed := 30.0
+@export var park_bark_min_interval := 2.0
+@export var park_bark_max_interval := 8.0
+
 @onready var sprite: Sprite2D = $Sprite2D
 
 var target: Node2D
@@ -41,14 +46,35 @@ var pois_cleared_count := 0
 var pois_to_adult := 5
 var _heal_accumulator := 0.0
 
+# Park mode state
+var _park_mode := false
+var _park_bounds: Rect2 = Rect2(0, 0, 320, 240)
+var _park_wander_direction: Vector2 = Vector2.ZERO
+var _park_wander_timer := 0.0
+var _park_bark_timer := 0.0
+
 
 func _ready() -> void:
 	add_to_group("dog_companion")
 	monster_current_hp = monster_max_hp
 	_find_target()
+	# Check if park mode was set via metadata before _ready
+	if has_meta("park_mode") and get_meta("park_mode"):
+		_park_mode = true
+	if has_meta("park_bounds"):
+		_park_bounds = get_meta("park_bounds")
+	if _park_mode:
+		_park_pick_new_wander()
+		_park_bark_timer = randf_range(park_bark_min_interval, park_bark_max_interval)
 
 
 func _physics_process(delta: float) -> void:
+	# Park wander mode — independent behavior, does not follow player
+	if _park_mode:
+		_park_behavior(delta)
+		move_and_slide()
+		return
+
 	if not target:
 		_find_target()
 		return
@@ -201,3 +227,48 @@ func upgrade_to_monster() -> void:
 	monster_current_hp = monster_max_hp
 	phase_changed.emit(DogPhase.MONSTER)
 	AudioManager.play_sfx("dogMonsterUpgrade")
+
+
+# ---------------------------------------------------------------------------
+# Park Wander Mode
+# ---------------------------------------------------------------------------
+
+## Enables or disables park wander mode.
+func set_park_mode(enabled: bool, bounds: Rect2 = Rect2(0, 0, 320, 240)) -> void:
+	_park_mode = enabled
+	_park_bounds = bounds
+	if enabled:
+		_park_pick_new_wander()
+		_park_bark_timer = randf_range(park_bark_min_interval, park_bark_max_interval)
+
+
+## Park behavior: random wander within bounds, bark/pant at intervals.
+func _park_behavior(delta: float) -> void:
+	# Wander timer
+	_park_wander_timer -= delta
+	if _park_wander_timer <= 0.0:
+		_park_pick_new_wander()
+
+	# Move in wander direction
+	velocity = _park_wander_direction * park_wander_speed
+
+	# Keep within park bounds
+	var next_pos := global_position + velocity * delta
+	if not _park_bounds.has_point(next_pos):
+		_park_wander_direction = -_park_wander_direction
+		velocity = _park_wander_direction * park_wander_speed
+
+	if sprite:
+		sprite.flip_h = velocity.x < 0
+
+	# Bark/pant timer
+	_park_bark_timer -= delta
+	if _park_bark_timer <= 0.0:
+		AudioManager.play_sfx("dogBark")
+		_park_bark_timer = randf_range(park_bark_min_interval, park_bark_max_interval)
+
+
+## Picks a new random wander direction and duration for park mode.
+func _park_pick_new_wander() -> void:
+	_park_wander_direction = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized()
+	_park_wander_timer = randf_range(2.0, 5.0)

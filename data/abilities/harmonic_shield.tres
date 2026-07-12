@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SingingAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/singing_ability.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harmonic_shield"
+ability_name = "Harmonic Shield"
+description = "Surround yourself with a resonant barrier that absorbs one hit and damages nearby enemies."
+damage = 2.0
+ability_range = 24.0
+cooldown = 8.0
+area_of_effect = 32.0
+unlock_cost = 200
+upgrade_costs = Array[int]([250, 400, 600])
+damage_per_level = 0.5
+ability_type = "defensive"

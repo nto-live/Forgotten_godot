@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SingingAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/singing_ability.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "back_dash"
+ability_name = "Back Dash"
+description = "A quick backward dodge with invincibility frames, accompanied by a harmonic blur."
+damage = 0.0
+ability_range = 0.0
+cooldown = 0.5
+area_of_effect = 0.0
+unlock_cost = 0
+upgrade_costs = Array[int]([75, 150])
+damage_per_level = 0.0
+ability_type = "defensive"

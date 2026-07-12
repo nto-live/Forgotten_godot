@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cat_five"
+title = "Cat Collector"
+description = "Rescue 5 cats."
+category = "cat_rescue"
+condition_type = "count"
+condition_target = "cats_rescued"
+condition_value = 5
+is_hidden = false
+reward_red_orbs = 15

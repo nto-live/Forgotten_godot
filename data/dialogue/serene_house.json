@@ -1,0 +1,22 @@
+{
+  "npc_id": "serene_house_woman",
+  "npc_name": "Woman",
+  "conversations": {
+    "first_visit_greeting": {
+      "priority": 2,
+      "condition": "not_quest_complete_serene_house_first_visit",
+      "lines": [
+        { "text": "Charlie! You found our little hideaway." },
+        { "text": "The dogs and I have been waiting for you." },
+        { "text": "We brought you some things. Consider them a thank-you." }
+      ]
+    },
+    "return_greeting": {
+      "priority": 1,
+      "lines": [
+        { "text": "Welcome back, Charlie. It's good to see you again." },
+        { "text": "This place feels safer when you're around." }
+      ]
+    }
+  }
+}

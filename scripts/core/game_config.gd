@@ -188,6 +188,8 @@ const QUEST_ITEMS := [
 # -------------------------------------------------------
 const SCENE_MAIN_MENU := "res://scenes/main_menu.tscn"
 const SCENE_OVERWORLD := "res://scenes/overworld.tscn"
+const SCENE_PARK_OVERWORLD := "res://scenes/overworld/park_overworld.tscn"
+const SCENE_WASTELANDS_OVERWORLD := "res://scenes/overworld/wastelands_overworld.tscn"
 const SCENE_LEVEL_STREET := "res://scenes/level_street.tscn"
 const SCENE_LEVEL_CATHEDRAL := "res://scenes/level_cathedral.tscn"
 const SCENE_LEVEL_SEWER := "res://scenes/level_sewer.tscn"

@@ -91,14 +91,14 @@ func assist_in_combat() -> void:
 	_find_target()
 
 
-## Override interact for ally-specific dialogue.
-func interact() -> void:
+## Override start_interaction for ally-specific dialogue.
+func start_interaction() -> void:
 	if not recruited:
 		# Normal NPC interaction (recruitment dialogue)
-		super.interact()
+		super.start_interaction()
 	else:
 		# Recruited ally interaction (status/dismiss dialogue)
-		super.interact()
+		super.start_interaction()
 
 
 func _process_follow(delta: float) -> void:

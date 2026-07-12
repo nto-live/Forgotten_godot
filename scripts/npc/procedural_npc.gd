@@ -34,7 +34,10 @@ func _ready() -> void:
 	# ── Placement registry ─────────────────────────────────────────────────
 	var placement = PlacementRegistry.get_placement(npc_id)
 	if placement.size() > 0:
-		roles = placement.get("roles", [])
+		var raw_roles = placement.get("roles", [])
+		roles.clear()
+		for r in raw_roles:
+			roles.append(str(r))
 		presence_context = placement.get("context", "Overworld") as PresenceContext
 
 	# ── Fallback dialogue ──────────────────────────────────────────────────

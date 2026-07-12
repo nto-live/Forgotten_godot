@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/quest_objective.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npc/quest_rewards.gd" id="3"]
+
+[sub_resource type="Resource" id="obj_1"]
+script = ExtResource("2")
+id = "collect_sheet_music"
+description = "Find 3 pieces of sheet music scattered around the city"
+type = "collect"
+target_id = "SheetMusic"
+target_count = 3
+current_count = 0
+
+[sub_resource type="Resource" id="obj_2"]
+script = ExtResource("2")
+id = "talk_to_singer"
+description = "Return to the nightclub singer with the sheet music"
+type = "talk"
+target_id = "nightclub_singer"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="rewards_1"]
+script = ExtResource("3")
+red_orbs = 100
+items = ["GoldenMicrophone"]
+relationship_gain = 4
+flags_set = ["audition_complete"]
+
+[resource]
+script = ExtResource("1")
+id = "nightclub_audition"
+title = "The Audition"
+description = "The nightclub singer wants to perform a special set but needs lost sheet music. Help her prepare for the audition."
+giver_npc_id = "nightclub_singer"
+objectives = [SubResource("obj_1"), SubResource("obj_2")]
+rewards = SubResource("rewards_1")
+required_relationship = 3
+required_route = "musician"
+prerequisite_quests = []

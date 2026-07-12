@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SingingAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/singing_ability.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sonic_wave"
+ability_name = "Sonic Wave"
+description = "Release a horizontal wave of sound that damages all enemies in its path."
+damage = 3.0
+ability_range = 64.0
+cooldown = 2.0
+area_of_effect = 24.0
+unlock_cost = 100
+upgrade_costs = Array[int]([150, 250, 400])
+damage_per_level = 1.5
+ability_type = "attack"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AchievementDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/achievement_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_musician_ending"
+title = "Encore"
+description = "Complete the game with the Musician ending."
+category = "story"
+condition_type = "flag"
+condition_target = "ending_musician"
+condition_value = 1
+is_hidden = false
+reward_red_orbs = 25

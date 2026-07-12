@@ -20,6 +20,8 @@ const EDGE_MARGIN := 4  # Pixels from edge to trigger transition
 # Preload NPC scripts so the class hierarchy (NPCBase → ShopkeeperNPC → ProceduralNPC)
 # is resolved at parse time. Using load() at runtime causes "Could not resolve class" errors.
 const NPCBaseScript = preload("res://scripts/npc/npc_base.gd")
+const ShopInventoryEntryScript = preload("res://scripts/npc/shop_inventory_entry.gd")
+const ShopkeeperNPCScript = preload("res://scripts/npc/shopkeeper_npc.gd")
 const ProceduralNPCScript = preload("res://scripts/npc/procedural_npc.gd")
 
 ## Theme palette identifier resolved from the active RegionDescriptor.
@@ -462,7 +464,12 @@ func _load_screen(col: int, row: int) -> void:
 	
 	# Create building collision boxes (invisible walls for buildings in the background)
 	if screen_type != OverworldGrid.ScreenType.WATER and screen_type != OverworldGrid.ScreenType.PARK:
-		_create_simple_buildings(screen_container)
+		if screen_type == OverworldGrid.ScreenType.WASTELAND:
+			_create_wasteland_obstacles(screen_container)
+		elif screen_type == OverworldGrid.ScreenType.RUINS:
+			_create_ruins_obstacles(screen_container)
+		else:
+			_create_simple_buildings(screen_container)
 	
 	# Draw roads/paths on every walkable screen (skip pure water)
 	if screen_type != OverworldGrid.ScreenType.WATER:
@@ -474,16 +481,16 @@ func _load_screen(col: int, row: int) -> void:
 	# Spawn NPCs for this screen
 	_spawn_npcs(screen_container, col, row)
 	
-	# Spawn 100 items scattered overworld items for this screen
+	# Spawn overworld items for this screen (hash-distributed across all screens)
 	_spawn_overworld_items(screen_container, col, row)
 	
-	# Spawn 100 abilities scattered overworld abilities for this screen
+	# Spawn overworld abilities for this screen (hash-distributed across all screens)
 	_spawn_overworld_abilities(screen_container, col, row)
 	
-	# Spawn 100 defensive items scattered overworld defensive items for this screen
+	# Spawn overworld defensive items for this screen (hash-distributed across all screens)
 	_spawn_defensive_items(screen_container, col, row)
 	
-	# Spawn 1001 weapons scattered overworld weapons for this screen
+	# Spawn overworld weapons for this screen (hash-distributed across all screens)
 	_spawn_overworld_weapons(screen_container, col, row)
 	
 	# Place barricades on edges that don't lead anywhere
@@ -500,10 +507,32 @@ func _load_screen(col: int, row: int) -> void:
 func _create_simple_roads(parent: Node2D, screen_type: int) -> void:
 	## Create roads using lightweight Polygon2D nodes.
 	## Park screens get narrower, lighter "gravel paths" instead of asphalt streets.
+	## Wasteland screens get cracked dirt tracks. Ruins get broken rubble-strewn roads.
 	var is_park := screen_type == OverworldGrid.ScreenType.PARK
-	var road_color := Color(0.55, 0.46, 0.32) if is_park else Color(0.22, 0.22, 0.25)
-	var line_color := Color(0.7, 0.62, 0.4) if is_park else Color(0.8, 0.75, 0.2)
-	var road_h := 24 if is_park else 48
+	var is_wasteland := screen_type == OverworldGrid.ScreenType.WASTELAND
+	var is_ruins := screen_type == OverworldGrid.ScreenType.RUINS
+	
+	var road_color: Color
+	var line_color: Color
+	var road_h: int
+	
+	if is_park:
+		road_color = Color(0.55, 0.46, 0.32)
+		line_color = Color(0.7, 0.62, 0.4)
+		road_h = 24
+	elif is_wasteland:
+		road_color = Color(0.5, 0.38, 0.2)  # Dusty dirt track
+		line_color = Color(0.6, 0.5, 0.3)   # Faded tire marks
+		road_h = 32
+	elif is_ruins:
+		road_color = Color(0.2, 0.18, 0.16)  # Cracked dark asphalt
+		line_color = Color(0.35, 0.3, 0.25)  # Faded paint
+		road_h = 40
+	else:
+		road_color = Color(0.22, 0.22, 0.25)
+		line_color = Color(0.8, 0.75, 0.2)
+		road_h = 48
+	
 	var road_y := SCREEN_HEIGHT / 2 - road_h / 2
 	
 	var h_road := Polygon2D.new()
@@ -515,8 +544,8 @@ func _create_simple_roads(parent: Node2D, screen_type: int) -> void:
 	h_road.z_index = -8
 	parent.add_child(h_road)
 	
-	# Park paths get a soft dashed centerline; roads get a solid yellow line
-	if not is_park:
+	# Park paths get no centerline; wasteland gets dashed tire tracks; ruins get broken lines
+	if not is_park and not is_wasteland:
 		var h_line := Polygon2D.new()
 		var cy := road_y + road_h / 2
 		h_line.polygon = PackedVector2Array([
@@ -527,11 +556,25 @@ func _create_simple_roads(parent: Node2D, screen_type: int) -> void:
 		h_line.z_index = -7
 		parent.add_child(h_line)
 	
-	# Vertical roads at intervals
+	# Vertical roads at intervals (wasteland has fewer, ruins have broken ones)
 	var road_spacing := SCREEN_WIDTH / 4
-	var v_width := 24 if is_park else 48
-	for i in range(1, 4):
-		var road_x := i * road_spacing - v_width / 2
+	var v_width: int
+	if is_park:
+		v_width = 24
+	elif is_wasteland:
+		v_width = 20
+	elif is_ruins:
+		v_width = 36
+	else:
+		v_width = 48
+	
+	var v_road_count := 3 if not is_wasteland else 1  # Wasteland has sparse paths
+	for i in range(1, v_road_count + 1):
+		var road_x: int
+		if is_wasteland:
+			road_x = SCREEN_WIDTH / 2 - v_width / 2  # Single central track
+		else:
+			road_x = i * road_spacing - v_width / 2
 		var v_road := Polygon2D.new()
 		v_road.polygon = PackedVector2Array([
 			Vector2(road_x, 0), Vector2(road_x + v_width, 0),
@@ -541,8 +584,8 @@ func _create_simple_roads(parent: Node2D, screen_type: int) -> void:
 		v_road.z_index = -8
 		parent.add_child(v_road)
 		
-		# Center line — skipped on park paths for a softer look
-		if is_park:
+		# Center line — skipped on park and wasteland paths
+		if is_park or is_wasteland:
 			continue
 		var cx := road_x + v_width / 2
 		var v_line := Polygon2D.new()
@@ -618,6 +661,120 @@ func _create_simple_buildings(parent: Node2D) -> void:
 			body.add_child(col)
 			
 			x += bw + rng.randi_range(8, 16)
+
+
+func _create_wasteland_obstacles(parent: Node2D) -> void:
+	## Create scattered wrecked vehicles, rock formations, and scrap piles for the wasteland.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(parent.name + "_wasteland")
+	
+	var obstacle_colors := [
+		Color(0.45, 0.3, 0.15),   # Rusted metal
+		Color(0.55, 0.4, 0.2),    # Sandstone rock
+		Color(0.3, 0.25, 0.15),   # Dark scrap
+		Color(0.6, 0.35, 0.1),    # Burned vehicle
+	]
+	
+	var road_y := SCREEN_HEIGHT / 2 - 16
+	var count := rng.randi_range(6, 12)
+	
+	for _i in range(count):
+		var x := rng.randf_range(40.0, float(SCREEN_WIDTH) - 80.0)
+		var y := rng.randf_range(20.0, float(SCREEN_HEIGHT) - 40.0)
+		
+		# Skip if on the road
+		if y >= float(road_y - 10) and y <= float(road_y + 42):
+			continue
+		
+		var bw := rng.randi_range(20, 48)
+		var bh := rng.randi_range(16, 32)
+		var color: Color = obstacle_colors[rng.randi() % obstacle_colors.size()]
+		
+		var obstacle := Polygon2D.new()
+		obstacle.polygon = PackedVector2Array([
+			Vector2(x, y), Vector2(x + bw, y),
+			Vector2(x + bw, y + bh), Vector2(x, y + bh)
+		])
+		obstacle.color = color
+		obstacle.z_index = -5
+		parent.add_child(obstacle)
+		
+		# Collision
+		var body := StaticBody2D.new()
+		body.position = Vector2(x + bw * 0.5, y + bh * 0.5)
+		body.collision_layer = 4
+		parent.add_child(body)
+		var col := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(bw, bh)
+		col.shape = shape
+		body.add_child(col)
+
+
+func _create_ruins_obstacles(parent: Node2D) -> void:
+	## Create crumbled building husks, rubble piles, and collapsed walls for the ruined city.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(parent.name + "_ruins")
+	
+	var ruin_colors := [
+		Color(0.2, 0.18, 0.15),   # Charred concrete
+		Color(0.3, 0.25, 0.2),    # Crumbled brick
+		Color(0.15, 0.12, 0.1),   # Dark debris
+		Color(0.25, 0.2, 0.18),   # Collapsed wall
+		Color(0.35, 0.28, 0.22),  # Exposed rebar
+	]
+	
+	var road_y := SCREEN_HEIGHT / 2 - 20
+	
+	# Create large ruined building shells
+	for row_idx in range(2):
+		var start_y: float = 8.0 if row_idx == 0 else float(road_y + 60)
+		var max_h: float = float(road_y - 20) if row_idx == 0 else float(SCREEN_HEIGHT - road_y - 68)
+		if max_h < 24.0:
+			continue
+		
+		var x := 16.0
+		while x < float(SCREEN_WIDTH) - 48.0:
+			# Skip the central road path
+			var center_x := float(SCREEN_WIDTH) / 2.0
+			if x + 32.0 > center_x - 30.0 and x < center_x + 30.0:
+				x = center_x + 40.0
+				continue
+			
+			var bw := float(rng.randi_range(40, 80))
+			var bh := float(rng.randi_range(30, mini(int(max_h) - 4, 90)))
+			if x + bw > float(SCREEN_WIDTH) - 16.0:
+				break
+			
+			var color: Color = ruin_colors[rng.randi() % ruin_colors.size()]
+			
+			# Ruined building — irregular top edge to suggest collapse
+			var building := Polygon2D.new()
+			var jagged_top_offset := float(rng.randi_range(0, 12))
+			building.polygon = PackedVector2Array([
+				Vector2(x, start_y + jagged_top_offset),
+				Vector2(x + bw * 0.3, start_y),
+				Vector2(x + bw * 0.7, start_y + float(rng.randi_range(0, 8))),
+				Vector2(x + bw, start_y + jagged_top_offset * 0.5),
+				Vector2(x + bw, start_y + bh),
+				Vector2(x, start_y + bh)
+			])
+			building.color = color
+			building.z_index = -5
+			parent.add_child(building)
+			
+			# Collision
+			var body := StaticBody2D.new()
+			body.position = Vector2(x + bw * 0.5, start_y + bh * 0.5)
+			body.collision_layer = 4
+			parent.add_child(body)
+			var col := CollisionShape2D.new()
+			var shape := RectangleShape2D.new()
+			shape.size = Vector2(bw, bh)
+			col.shape = shape
+			body.add_child(col)
+			
+			x += bw + float(rng.randi_range(12, 24))
 
 
 func _create_simple_barricades(parent: Node2D, blocked_edges: Array) -> void:
@@ -723,6 +880,10 @@ func _get_screen_ground_color(screen_type: int) -> Color:
 			return Color(0.4, 0.38, 0.45)
 		OverworldGrid.ScreenType.SEWER_DISTRICT:
 			return Color(0.3, 0.32, 0.28)
+		OverworldGrid.ScreenType.WASTELAND:
+			return Color(0.6, 0.45, 0.25)  # Sandy orange-brown desert
+		OverworldGrid.ScreenType.RUINS:
+			return Color(0.25, 0.22, 0.2)  # Dark charred concrete
 		_:
 			return Color(0.4, 0.4, 0.4)
 
@@ -745,6 +906,10 @@ func _get_overworld_bg_path(screen_type: int) -> String:
 			return "res://Assets/OverworldBackgrounds/overworld_cathedral.png"
 		OverworldGrid.ScreenType.SEWER_DISTRICT:
 			return "res://Assets/OverworldBackgrounds/overworld_sewer_district.png"
+		OverworldGrid.ScreenType.WASTELAND:
+			return "res://Assets/OverworldBackgrounds/overworld_wasteland.png"
+		OverworldGrid.ScreenType.RUINS:
+			return "res://Assets/OverworldBackgrounds/overworld_ruins.png"
 		_:
 			return "res://Assets/OverworldBackgrounds/overworld_residential.png"
 
@@ -1187,11 +1352,10 @@ func _setup_city_center_layout() -> void:
 	grid.set_screen_type(4, 5, OverworldGrid.ScreenType.RESIDENTIAL)
 	grid.set_screen_type(5, 5, OverworldGrid.ScreenType.DOCK)
 	grid.set_screen_type(6, 5, OverworldGrid.ScreenType.DOCK)
-	grid.set_screen_type(7, 5, OverworldGrid.ScreenType.DOCK)
+	grid.set_screen_type(7, 5, OverworldGrid.ScreenType.CATHEDRAL)
 	
 	# Lock water/impassable screens
 	grid.lock_screen(7, 4)
-	grid.lock_screen(7, 5)
 	
 	# --- All 23 POIs ---
 	# Row 0
@@ -1691,26 +1855,27 @@ func _setup_drive_in_theater_layout() -> void:
 
 
 func _setup_wasteland_layout() -> void:
-	# Define screen types for Wasteland (4x3)
+	# Define screen types for Wasteland (4x3) — Mad Max desert theme
+	# Open desert sand, wrecked vehicles, scrap fortresses, dust storms
 	for x in range(4):
 		for y in range(3):
-			grid.set_screen_type(x, y, OverworldGrid.ScreenType.INDUSTRIAL) # default
-			
-	grid.set_screen_type(1, 1, OverworldGrid.ScreenType.SEWER_DISTRICT)
-	grid.set_screen_type(3, 1, OverworldGrid.ScreenType.SEWER_DISTRICT) # canyon
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.WASTELAND)
 	
-	# Add POIs
-	grid.add_poi(3, 1, {
-		"position": Vector2(1280, 260),
-		"target_scene": GameConfig.SCENE_LEVEL_STREET, # Gatekeeper Boss
-		"name": "Gatekeeper Canyon",
-		"level_type": "street",
-		"difficulty": "hard",
-	})
-	grid.add_poi(1, 2, {
+	# Variation: scrap fortress (industrial scrapyard vibe)
+	grid.set_screen_type(1, 1, OverworldGrid.ScreenType.INDUSTRIAL)
+	# Canyon passage — the gate to the dilapidated city
+	grid.set_screen_type(3, 1, OverworldGrid.ScreenType.SEWER_DISTRICT)
+	# Burned-out fuel depot
+	grid.set_screen_type(0, 2, OverworldGrid.ScreenType.INDUSTRIAL)
+	# Dry lakebed with mirages
+	grid.set_screen_type(2, 2, OverworldGrid.ScreenType.WASTELAND)
+	
+	# --- Wasteland POIs (8 total) ---
+	# Row 0: Desert border and outposts
+	grid.add_poi(0, 0, {
 		"position": Vector2(1280, 260),
 		"target_scene": GameConfig.SCENE_LEVEL_STREET,
-		"name": "Scrap Depot",
+		"name": "Border Checkpoint",
 		"level_type": "street",
 		"difficulty": "medium",
 	})
@@ -1721,24 +1886,100 @@ func _setup_wasteland_layout() -> void:
 		"level_type": "street",
 		"difficulty": "medium",
 	})
+	grid.add_poi(3, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Overturned Tanker",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
+	
+	# Row 1: Core wasteland — fortresses and the canyon gate
+	grid.add_poi(1, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Scrap Fortress",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(2, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "War Rig Graveyard",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(3, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Gatekeeper Canyon",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	
+	# Row 2: Southern wasteland — fuel and scrap
+	grid.add_poi(0, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Burned Fuel Depot",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(1, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Scrap Depot",
+		"level_type": "street",
+		"difficulty": "medium",
+	})
 
 
 func _setup_dilapidated_city_layout() -> void:
-	# Define screen types for Dilapidated City (4x4)
+	# Define screen types for Dilapidated City (4x4) — Ruined metropolis, final boss territory
+	# Crumbling skyscrapers, collapsed overpasses, rubble-choked streets, eerie silence
 	for x in range(4):
 		for y in range(4):
-			grid.set_screen_type(x, y, OverworldGrid.ScreenType.CATHEDRAL) # default
-			
-	grid.set_screen_type(2, 2, OverworldGrid.ScreenType.SEWER_DISTRICT)
-	grid.set_screen_type(3, 3, OverworldGrid.ScreenType.RESIDENTIAL) # Final boss arena
+			grid.set_screen_type(x, y, OverworldGrid.ScreenType.RUINS)
 	
-	# Add POIs
-	grid.add_poi(3, 3, {
+	# Variation tiles for visual interest
+	grid.set_screen_type(0, 0, OverworldGrid.ScreenType.RUINS)       # Outskirts entry
+	grid.set_screen_type(1, 0, OverworldGrid.ScreenType.INDUSTRIAL)  # Collapsed factory
+	grid.set_screen_type(2, 1, OverworldGrid.ScreenType.CATHEDRAL)   # Grand Cathedral Ruins
+	grid.set_screen_type(0, 2, OverworldGrid.ScreenType.SEWER_DISTRICT)  # Flooded undercity
+	grid.set_screen_type(3, 2, OverworldGrid.ScreenType.RUINS)       # Throne approach
+	grid.set_screen_type(3, 3, OverworldGrid.ScreenType.CATHEDRAL)   # Maestro Palace (final boss)
+	
+	# --- Dilapidated City POIs (10 total) ---
+	# Row 0: Northern outskirts — entry from wasteland
+	grid.add_poi(0, 0, {
 		"position": Vector2(1280, 260),
-		"target_scene": GameConfig.SCENE_LEVEL_STREET, # Final Maestro
-		"name": "Maestro Palace",
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Ruined Gate",
 		"level_type": "street",
-		"difficulty": "very_hard",
+		"difficulty": "hard",
+	})
+	grid.add_poi(1, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Collapsed Factory",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	grid.add_poi(3, 0, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Shattered Tower",
+		"level_type": "street",
+		"difficulty": "hard",
+	})
+	
+	# Row 1: Inner ruins — crumbling infrastructure
+	grid.add_poi(0, 1, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Broken Overpass",
+		"level_type": "street",
+		"difficulty": "hard",
 	})
 	grid.add_poi(1, 1, {
 		"position": Vector2(1280, 260),
@@ -1747,12 +1988,44 @@ func _setup_dilapidated_city_layout() -> void:
 		"level_type": "pass",
 		"difficulty": "hard",
 	})
-	grid.add_poi(2, 2, {
+	grid.add_poi(2, 1, {
 		"position": Vector2(1280, 260),
 		"target_scene": GameConfig.SCENE_LEVEL_CATHEDRAL,
 		"name": "Grand Cathedral Ruins",
 		"level_type": "cathedral",
+		"difficulty": "very_hard",
+	})
+	
+	# Row 2: Deep city — flooded sections and approach
+	grid.add_poi(0, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_SEWER,
+		"name": "Flooded Undercity",
+		"level_type": "sewer",
 		"difficulty": "hard",
+	})
+	grid.add_poi(2, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Rubble Arena",
+		"level_type": "street",
+		"difficulty": "very_hard",
+	})
+	grid.add_poi(3, 2, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Throne Approach",
+		"level_type": "street",
+		"difficulty": "very_hard",
+	})
+	
+	# Row 3: Final boss row
+	grid.add_poi(3, 3, {
+		"position": Vector2(1280, 260),
+		"target_scene": GameConfig.SCENE_LEVEL_STREET,
+		"name": "Maestro Palace",
+		"level_type": "street",
+		"difficulty": "very_hard",
 	})
 
 
@@ -1951,16 +2224,20 @@ func _spawn_npcs_legacy(parent: Node2D, col: int, row: int) -> void:
 
 func _get_npc_spawn_position(npc_id: String, col: int, row: int) -> Vector2:
 	## Returns a deterministic position for an NPC on the given screen.
-	## Uses a hash of the npc_id to spread NPCs within the road areas
-	## to avoid spawning inside buildings.
+	## Uses a hash of the npc_id to spread NPCs across the full screen
+	## width while keeping them on walkable road areas.
 	var h := hash(npc_id + str(col) + str(row))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = h
-	var center_x := float(SCREEN_WIDTH) * 0.5
-	# Place on the horizontal road band (y ~216-264) or vertical road intersections
+	# Spread across the full screen width (with margin from edges)
+	var x := rng.randf_range(200.0, float(SCREEN_WIDTH) - 200.0)
+	# Place on the horizontal road band (y ~216-264) with some variation
 	var road_y := float(SCREEN_HEIGHT) * 0.5
-	var x := center_x + rng.randf_range(-400.0, 400.0)
-	var y := road_y + rng.randf_range(-20.0, 20.0)
+	var y := road_y + rng.randf_range(-30.0, 30.0)
+	# Nudge away from vertical road intersections to avoid overlap
+	for rx in [640.0, 1280.0, 1920.0]:
+		if absf(x - rx) < 40.0:
+			x += 60.0 if x >= rx else -60.0
 	return Vector2(x, y)
 
 
@@ -2788,10 +3065,15 @@ func _adopt_stray_dog(stray_dog: Node2D) -> void:
 func _spawn_overworld_items(parent: Node2D, col: int, row: int) -> void:
 	var items_list := _get_all_items_data()
 	var collected_list = GameManager.collected_overworld_items
+	var grid_w := grid.GRID_WIDTH
+	var grid_h := grid.GRID_HEIGHT
+	var total_screens := grid_w * grid_h
 	
 	for i in range(items_list.size()):
-		var item_col := (i * 7) % 8
-		var item_row := (i * 5) % 6
+		# Hash-based distribution: assign each item to a screen deterministically
+		var screen_idx := (hash("item_%d" % (i + 1)) % total_screens + total_screens) % total_screens
+		var item_col := screen_idx % grid_w
+		var item_row := screen_idx / grid_w
 		
 		if item_col != col or item_row != row:
 			continue
@@ -2806,12 +3088,17 @@ func _spawn_overworld_items(parent: Node2D, col: int, row: int) -> void:
 		var effect_value: int = data[2]
 		var color_str: String = data[3]
 		
-		var local_x := 120.0 + float((i * 370) % 2200)
-		var local_y := 60.0 + float((i * 130) % 360)
+		# Use hash-based position within the screen for even spread
+		var pos_rng := RandomNumberGenerator.new()
+		pos_rng.seed = hash("item_pos_%d" % (i + 1))
+		var local_x := pos_rng.randf_range(100.0, 2460.0)
+		var local_y := pos_rng.randf_range(50.0, 430.0)
 		
+		# Avoid the horizontal road band
 		if local_y >= 200.0 and local_y <= 280.0:
 			local_y += 100.0
 			
+		# Avoid vertical road intersections
 		for rx in [640.0, 1280.0, 1920.0]:
 			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
 				local_x += 80.0
@@ -2955,11 +3242,15 @@ func _spawn_overworld_abilities(parent: Node2D, col: int, row: int) -> void:
 		return
 		
 	var abilities_list := _get_all_abilities_data()
+	var grid_w := grid.GRID_WIDTH
+	var grid_h := grid.GRID_HEIGHT
+	var total_screens := grid_w * grid_h
 	
 	for i in range(abilities_list.size()):
-		# Modulo scatter: col = 11, row = 7 (ensures different distribution from items)
-		var ab_col := (i * 11) % 8
-		var ab_row := (i * 7) % 6
+		# Hash-based distribution: use a different salt from items
+		var screen_idx := (hash("ability_%d" % (i + 1)) % total_screens + total_screens) % total_screens
+		var ab_col := screen_idx % grid_w
+		var ab_row := screen_idx / grid_w
 		
 		if ab_col != col or ab_row != row:
 			continue
@@ -2976,14 +3267,17 @@ func _spawn_overworld_abilities(parent: Node2D, col: int, row: int) -> void:
 		var effect_value: int = data[3]
 		var color_str: String = data[4]
 		
-		# Inner screen coordinates
-		var local_x := 180.0 + float((i * 410) % 2100)
-		var local_y := 80.0 + float((i * 170) % 320)
+		# Hash-based position within the screen
+		var pos_rng := RandomNumberGenerator.new()
+		pos_rng.seed = hash("ability_pos_%d" % (i + 1))
+		var local_x := pos_rng.randf_range(120.0, 2440.0)
+		var local_y := pos_rng.randf_range(60.0, 420.0)
 		
-		# Avoid screen transition borders
+		# Avoid the horizontal road band
 		if local_y >= 200.0 and local_y <= 280.0:
 			local_y += 100.0
 			
+		# Avoid vertical road intersections
 		for rx in [640.0, 1280.0, 1920.0]:
 			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
 				local_x += 80.0
@@ -3127,10 +3421,15 @@ func _get_all_abilities_data() -> Array:
 func _spawn_defensive_items(parent: Node2D, col: int, row: int) -> void:
 	var items_list := _get_defensive_items_data()
 	var collected_list = GameManager.collected_defensive_items
+	var grid_w := grid.GRID_WIDTH
+	var grid_h := grid.GRID_HEIGHT
+	var total_screens := grid_w * grid_h
 	
 	for i in range(items_list.size()):
-		var item_col := (i * 3) % 8
-		var item_row := (i * 7) % 6
+		# Hash-based distribution with unique salt for defensive items
+		var screen_idx := (hash("def_%d" % (i + 1)) % total_screens + total_screens) % total_screens
+		var item_col := screen_idx % grid_w
+		var item_row := screen_idx / grid_w
 		
 		if item_col != col or item_row != row:
 			continue
@@ -3149,13 +3448,17 @@ func _spawn_defensive_items(parent: Node2D, col: int, row: int) -> void:
 		var effect_value: int = data[2]
 		var color_str: String = data[3]
 		
-		# Offset position from standard items
-		var local_x := 240.0 + float((i * 410) % 2000)
-		var local_y := 120.0 + float((i * 170) % 300)
+		# Hash-based position within the screen
+		var pos_rng := RandomNumberGenerator.new()
+		pos_rng.seed = hash("def_pos_%d" % (i + 1))
+		var local_x := pos_rng.randf_range(140.0, 2420.0)
+		var local_y := pos_rng.randf_range(70.0, 410.0)
 		
+		# Avoid the horizontal road band
 		if local_y >= 200.0 and local_y <= 280.0:
 			local_y += 100.0
 			
+		# Avoid vertical road intersections
 		for rx in [640.0, 1280.0, 1920.0]:
 			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
 				local_x += 80.0
@@ -3296,26 +3599,44 @@ func _get_defensive_items_data() -> Array:
 
 
 func _spawn_overworld_weapons(parent: Node2D, col: int, row: int) -> void:
+	var grid_w := grid.GRID_WIDTH
+	var grid_h := grid.GRID_HEIGHT
+	var total_screens := grid_w * grid_h
+	
 	for i in range(1001):
-		var w_col := (i * 13) % 8
-		var w_row := (i * 9) % 6
+		# Hash-based distribution with unique salt for weapons
+		var screen_idx := (hash("weapon_%d" % i) % total_screens + total_screens) % total_screens
+		var w_col := screen_idx % grid_w
+		var w_row := screen_idx / grid_w
 		
 		if w_col != col or w_row != row:
 			continue
 			
-		var weapon_id := "proc_weapon_%d" % i
+		var is_ability := (i % 5 == 0)
+		var weapon_id := ""
+		if is_ability:
+			var abilities := ["sonic_wave", "resonant_burst", "harmonic_shield", "echo_dash"]
+			var ab_id = abilities[(i / 5) % abilities.size()]
+			weapon_id = "proc_ability_" + ab_id
+		else:
+			weapon_id = "proc_weapon_%d" % i
+			
 		var unique_pickup_id := "weapon_proc_%d" % i
 		
 		if unique_pickup_id in GameManager.collected_overworld_items:
 			continue
 			
-		# Modulo coordinates distribution to avoid overlapping items & abilities
-		var local_x := 240.0 + float((i * 470) % 2000)
-		var local_y := 120.0 + float((i * 190) % 300)
+		# Hash-based position within the screen for even spread
+		var pos_rng := RandomNumberGenerator.new()
+		pos_rng.seed = hash("weapon_pos_%d" % i)
+		var local_x := pos_rng.randf_range(160.0, 2400.0)
+		var local_y := pos_rng.randf_range(80.0, 400.0)
 		
+		# Avoid the horizontal road band
 		if local_y >= 200.0 and local_y <= 280.0:
 			local_y += 100.0
 			
+		# Avoid vertical road intersections
 		for rx in [640.0, 1280.0, 1920.0]:
 			if local_x >= rx - 40.0 and local_x <= rx + 40.0:
 				local_x += 80.0
@@ -3330,9 +3651,8 @@ func _spawn_overworld_weapons(parent: Node2D, col: int, row: int) -> void:
 		weapon.weapon_id = weapon_id
 		weapon.position = Vector2(local_x, local_y)
 		weapon.collected.connect(func(w_id):
-			var unique_id := "weapon_proc_%s" % w_id.substr(12)
-			if unique_id not in GameManager.collected_overworld_items:
-				GameManager.collected_overworld_items.append(unique_id)
+			if unique_pickup_id not in GameManager.collected_overworld_items:
+				GameManager.collected_overworld_items.append(unique_pickup_id)
 				SaveManager.save_game()
 		)
 		

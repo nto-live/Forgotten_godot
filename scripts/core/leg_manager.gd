@@ -5,6 +5,8 @@ extends Node
 
 signal leg_entered(leg_id: String, inbound_direction: String)
 signal leg_exited(leg_id: String, dest_region: String, anchor: String)
+signal stage_completed(stage_id: String)
+signal secret_found(stage_id: String, secret_id: String)
 
 ## Currently active leg identifier. Empty when on overworld.
 var current_leg_id: String = ""
@@ -14,6 +16,14 @@ var current_leg_id: String = ""
 ##             encounters_cleared: Array[String], caches_looted: Array[String],
 ##             roadblocks_broken: Array[String], save_point_used: bool }
 var leg_states: Dictionary = {}
+
+## Stage definitions loaded from data/stages/. stage_id -> StageDefinition.
+var _stage_definitions: Dictionary = {}
+
+## Stage progress tracking.
+var stages_completed: Array[String] = []
+var secrets_found: Dictionary = {}  # stage_id -> Array[String] of secret_ids
+var bosses_defeated: Array[String] = []
 
 ## The inbound direction for the current leg traversal.
 var _inbound_direction: String = ""
@@ -28,6 +38,7 @@ var _player_ref: WeakRef = WeakRef.new()
 func _ready() -> void:
 	# Listen for new nodes so we can connect to the player's died signal inside legs.
 	get_tree().node_added.connect(_on_node_added)
+	_load_stage_definitions()
 
 
 ## When a player node enters the tree while a leg is active, connect to its died signal.
@@ -277,3 +288,78 @@ func _create_default_leg_state() -> Dictionary:
 		"roadblocks_broken": [],
 		"save_point_used": false
 	}
+
+
+# ---------------------------------------------------------------------------
+# Stage Registry
+# ---------------------------------------------------------------------------
+
+## Load all StageDefinition resources from data/stages/.
+func _load_stage_definitions() -> void:
+	var dir := DirAccess.open("res://data/stages/")
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while file_name != "":
+		if not dir.current_is_dir() and file_name.ends_with(".tres"):
+			var res := load("res://data/stages/" + file_name)
+			if res and res.get("id") != null:
+				_stage_definitions[res.id] = res
+		file_name = dir.get_next()
+	dir.list_dir_end()
+
+
+## Returns all stage definitions whose theme matches the given region.
+func get_stages_by_region(region: String) -> Array:
+	var results: Array = []
+	for stage in _stage_definitions.values():
+		if stage.theme == region or stage.connector_from == region or stage.connector_to == region:
+			results.append(stage)
+	return results
+
+
+## Returns connector stages that link from one region to another.
+func get_connector_stages(from: String, to: String) -> Array:
+	var results: Array = []
+	for stage in _stage_definitions.values():
+		if stage.is_connector and stage.connector_from == from and stage.connector_to == to:
+			results.append(stage)
+	return results
+
+
+## Returns completion data for a given stage.
+func get_stage_completion(stage_id: String) -> Dictionary:
+	var stage = _stage_definitions.get(stage_id)
+	var total_secrets = stage.secret_count if stage else 0
+	var found: Array = secrets_found.get(stage_id, [])
+	return {
+		"completed": stages_completed.has(stage_id),
+		"secrets_found": found.size(),
+		"secrets_total": total_secrets,
+		"boss_defeated": bosses_defeated.has(stage_id),
+	}
+
+
+## Mark a stage as completed.
+func mark_stage_completed(stage_id: String) -> void:
+	if not stages_completed.has(stage_id):
+		stages_completed.append(stage_id)
+		stage_completed.emit(stage_id)
+
+
+## Register a secret discovery within a stage.
+func mark_secret_found(stage_id: String, secret_id: String) -> void:
+	if not secrets_found.has(stage_id):
+		secrets_found[stage_id] = []
+	var found: Array = secrets_found[stage_id]
+	if not found.has(secret_id):
+		found.append(secret_id)
+		secrets_found[stage_id] = found
+		secret_found.emit(stage_id, secret_id)
+
+
+## Mark a boss as defeated for a given stage.
+func mark_boss_defeated(stage_id: String) -> void:
+	if not bosses_defeated.has(stage_id):
+		bosses_defeated.append(stage_id)

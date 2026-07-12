@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/quest_objective.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npc/quest_rewards.gd" id="3"]
+
+[sub_resource type="Resource" id="obj_talk"]
+script = ExtResource("2")
+id = "talk_to_father"
+description = "Speak with the Father in the park"
+type = "talk"
+target_id = "father"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="obj_find_location"]
+script = ExtResource("2")
+id = "find_crucifix_location"
+description = "Find the crucifix's hidden location"
+type = "reach_location"
+target_id = "crucifix_shrine"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="obj_retrieve"]
+script = ExtResource("2")
+id = "retrieve_crucifix"
+description = "Retrieve the crucifix"
+type = "collect"
+target_id = "crucifix"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="obj_return"]
+script = ExtResource("2")
+id = "return_to_father"
+description = "Return the crucifix to the Father"
+type = "deliver"
+target_id = "father"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="rewards"]
+script = ExtResource("3")
+red_orbs = 50
+items = []
+relationship_gain = 15
+flags_set = ["crucifix_returned", "father_quest_complete"]
+
+[resource]
+script = ExtResource("1")
+id = "find_crucifix"
+title = "The Lost Crucifix"
+description = "The Father has lost a sacred crucifix somewhere in the wastelands. Find it and return it to him."
+giver_npc_id = "father"
+objectives = [SubResource("obj_talk"), SubResource("obj_find_location"), SubResource("obj_retrieve"), SubResource("obj_return")]
+rewards = SubResource("rewards")
+required_relationship = 5
+required_route = ""
+prerequisite_quests = []

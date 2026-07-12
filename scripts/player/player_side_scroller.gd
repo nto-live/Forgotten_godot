@@ -100,8 +100,8 @@ func _handle_input() -> void:
 		if Input.is_action_just_pressed("attack_melee"):
 			combat.attack_melee()
 		if Input.is_action_just_pressed("attack_ranged"):
-			print("[Input] attack_ranged pressed! is_knocked_back=%s combat=%s" % [str(is_knocked_back), str(combat != null)])
-			combat.attack_ranged()
+			# Ranged input now triggers equipped ability slot 2
+			combat.use_equipped_ability(2)
 		if Input.is_action_just_pressed("voice_sonic_cry"):
 			combat.attack_voice_sonic_cry()
 		if Input.is_action_just_pressed("voice_operatic_scream"):
@@ -136,11 +136,17 @@ func _apply_movement(delta: float) -> void:
 	var input_x := Input.get_axis("move_left", "move_right")
 	var target_speed := 0.0
 	
+	# Use SpeedController if available for final speed calculation
+	var speed_ctrl = get_node_or_null("SpeedController")
+	var effective_speed := move_speed * speed_multiplier
+	if speed_ctrl:
+		effective_speed = speed_ctrl.get_final_speed() * speed_multiplier
+	
 	if not is_attacking:
 		if is_crouching:
-			target_speed = input_x * move_speed * speed_multiplier * 0.3
+			target_speed = input_x * effective_speed * 0.3
 		else:
-			target_speed = input_x * move_speed * speed_multiplier
+			target_speed = input_x * effective_speed
 	
 	velocity.x = lerp(velocity.x, target_speed, acceleration * delta)
 	
@@ -159,17 +165,36 @@ func _update_animations() -> void:
 	if is_dead:
 		return
 	
+	# Determine if running via SpeedController
+	var speed_ctrl = get_node_or_null("SpeedController")
+	var is_running_state = speed_ctrl.is_running if speed_ctrl else false
+	
 	if is_backdashing:
+		anim_player.speed_scale = 1.0
 		_play_anim("backdash")
 	elif is_climbing:
+		anim_player.speed_scale = 1.0
 		_play_anim("climb")
 	elif not is_on_floor():
+		anim_player.speed_scale = 1.0
 		_play_anim("jump")
 	elif is_crouching:
+		anim_player.speed_scale = 1.0
 		_play_anim("crouch")
 	elif abs(velocity.x) > 5.0:
-		_play_anim("run")
+		if is_running_state:
+			# Try "run" animation, fallback to speed_scale on "walk"
+			if anim_player.has_animation("run"):
+				anim_player.speed_scale = 1.0
+				_play_anim("run")
+			else:
+				anim_player.speed_scale = 1.5
+				_play_anim("run")  # Will fallback in _play_anim if missing
+		else:
+			anim_player.speed_scale = 1.0
+			_play_anim("run")  # Side-scroller uses "run" as default move anim
 	else:
+		anim_player.speed_scale = 1.0
 		_play_anim("idle")
 
 
@@ -240,7 +265,7 @@ func _start_invincibility() -> void:
 func _on_player_died() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
-	if anim_player:
+	if anim_player and anim_player.has_animation("death"):
 		anim_player.play("death")
 	died.emit()
 

@@ -1,0 +1,24 @@
+{
+  "hints": [
+    {
+      "hint": "The wastelands hide many secrets. Look behind the rusted cars.",
+      "region": "wastelands"
+    },
+    {
+      "hint": "The cathedral priest knows more than he lets on. Build trust with him.",
+      "region": "city"
+    },
+    {
+      "hint": "Red orbs can be found by defeating stronger enemies. The tougher the fight, the better the reward.",
+      "region": ""
+    },
+    {
+      "hint": "Some NPCs will do favors for you once they trust you enough.",
+      "region": ""
+    },
+    {
+      "hint": "The park has a hidden path if you know where to look.",
+      "region": "park"
+    }
+  ]
+}

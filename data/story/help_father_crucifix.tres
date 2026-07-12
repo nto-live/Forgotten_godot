@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryChoice" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/story_choice.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+choice_text = "Help your father retrieve the crucifix."
+affinity_shift = 5
+flags_set = Array[String](["helped_father_with_crucifix"])
+prerequisites = Array[String](["found_crucifix"])

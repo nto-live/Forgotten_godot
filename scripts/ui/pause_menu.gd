@@ -112,6 +112,10 @@ func _build_ui() -> void:
 	_resume_btn.pressed.connect(_resume)
 	vbox.add_child(_resume_btn)
 
+	var collectibles_btn := _make_button("Collectibles")
+	collectibles_btn.pressed.connect(_on_collectibles_pressed)
+	vbox.add_child(collectibles_btn)
+
 	_save_btn = _make_button("Save")
 	_save_btn.pressed.connect(_on_save_pressed)
 	vbox.add_child(_save_btn)
@@ -178,6 +182,12 @@ func _on_save_pressed() -> void:
 	SaveManager.save_game()
 	_saved_label.visible = true
 	_saved_timer.start()
+
+
+func _on_collectibles_pressed() -> void:
+	var tracker = get_node_or_null("/root/CollectibleTrackerUI")
+	if tracker:
+		tracker.open()
 
 
 func _on_quit_pressed() -> void:

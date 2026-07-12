@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SingingAbility" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/singing_ability.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "resonant_burst"
+ability_name = "Resonant Burst"
+description = "Channel a powerful note that explodes in a wide area around you after a brief charge."
+damage = 6.0
+ability_range = 16.0
+cooldown = 5.0
+area_of_effect = 48.0
+unlock_cost = 300
+upgrade_costs = Array[int]([350, 500, 750])
+damage_per_level = 2.0
+ability_type = "attack"

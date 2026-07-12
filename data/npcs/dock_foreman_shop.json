@@ -1,0 +1,20 @@
+{
+	"items": [
+		{
+			"item_id": "SteelPipe",
+			"price": 30,
+			"stock": 3,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Stranger"
+		},
+		{
+			"item_id": "DockPass",
+			"price": 50,
+			"stock": 1,
+			"available": true,
+			"currency": "red_orbs",
+			"required_tier": "Friendly"
+		}
+	]
+}

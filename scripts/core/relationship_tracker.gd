@@ -3,6 +3,7 @@ extends Node
 ## Autoload — accessible globally as RelationshipTracker.
 
 signal relationship_changed(npc_id: String, new_value: int, tier: String)
+signal relationship_tier_changed(npc_id: String, old_tier: String, new_tier: String)
 
 ## Relationship tiers mapped by value range.
 enum Tier { HOSTILE, COLD, NEUTRAL, FRIENDLY, TRUSTED, BONDED }
@@ -35,11 +36,29 @@ func get_relationship(npc_id: String) -> int:
 
 
 ## Changes the relationship value by the given amount. Emits relationship_changed.
+## Applies luck bonus multiplier to positive gains.
 func change_relationship(npc_id: String, amount: int) -> void:
 	var current: int = _relationships.get(npc_id, 0)
-	var new_value: int = current + amount
+	var old_tier := get_tier(npc_id)
+
+	# Apply luck bonus to positive relationship gains
+	var final_amount := amount
+	if amount > 0:
+		var stats: PlayerStats = GameManager.player_stats
+		if stats:
+			var _LuckSystem = preload("res://scripts/core/luck_system.gd")
+			var luck_bonus = _LuckSystem.get_relationship_bonus(stats.luck)
+			final_amount = int(ceil(amount * luck_bonus))
+
+	var new_value: int = current + final_amount
 	_relationships[npc_id] = new_value
-	relationship_changed.emit(npc_id, new_value, get_tier(npc_id))
+	var new_tier := get_tier(npc_id)
+	relationship_changed.emit(npc_id, new_value, new_tier)
+
+	# Emit tier change signal if tier changed
+	if old_tier != new_tier:
+		relationship_tier_changed.emit(npc_id, old_tier, new_tier)
+		_on_tier_changed(npc_id, old_tier, new_tier)
 
 	# Check for sabbatical milestone when reaching Bonded tier
 	if new_value >= 5 and current < 5:
@@ -49,8 +68,14 @@ func change_relationship(npc_id: String, amount: int) -> void:
 ## Sets the relationship to an exact value.
 func set_relationship(npc_id: String, value: int) -> void:
 	var old_value: int = _relationships.get(npc_id, 0)
+	var old_tier := get_tier(npc_id)
 	_relationships[npc_id] = value
-	relationship_changed.emit(npc_id, value, get_tier(npc_id))
+	var new_tier := get_tier(npc_id)
+	relationship_changed.emit(npc_id, value, new_tier)
+
+	if old_tier != new_tier:
+		relationship_tier_changed.emit(npc_id, old_tier, new_tier)
+		_on_tier_changed(npc_id, old_tier, new_tier)
 
 	if value >= 5 and old_value < 5:
 		_register_bonded_milestone(npc_id)
@@ -83,6 +108,14 @@ func _register_bonded_milestone(npc_id: String) -> void:
 	var sabbatical := get_tree().get_first_node_in_group("sabbatical")
 	if sabbatical and sabbatical.has_method("register_npc_interaction"):
 		sabbatical.register_npc_interaction("%s_Bonded" % npc_id.capitalize())
+
+
+## Called when a relationship tier changes. Checks for quest unlocks.
+func _on_tier_changed(npc_id: String, _old_tier: String, _new_tier: String) -> void:
+	# Notify QuestManager to re-evaluate quest availability
+	var quest_mgr = get_node_or_null("/root/QuestManager")
+	if quest_mgr and quest_mgr.has_method("_check_quest_unlocks"):
+		quest_mgr._check_quest_unlocks(npc_id)
 
 
 ## Returns all relationship data for saving.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "red_orb_shard"
+name = "Red Orb Shard"
+description = "A fragment of crystallized energy. Worth a small amount of Red Orbs."
+type = "collectible"
+effect_type = "red_orb_grant"
+effect_value = 5.0
+max_stack = 99

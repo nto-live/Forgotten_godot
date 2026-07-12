@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyPattern" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy_pattern.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_attack.gd" id="2"]
+
+[sub_resource type="Resource" id="attack_1"]
+script = ExtResource("2")
+attack_name = "Shield Bash"
+damage = 3
+attack_range = 28.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("2")
+attack_name = "Baton Strike"
+damage = 2
+attack_range = 32.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_3"]
+script = ExtResource("2")
+attack_name = "Riot Charge"
+damage = 4
+attack_range = 48.0
+animation_name = "attack"
+
+[sub_resource type="Resource" id="attack_4"]
+script = ExtResource("2")
+attack_name = "Ground Pound"
+damage = 5
+attack_range = 36.0
+animation_name = "attack"
+
+[resource]
+script = ExtResource("1")
+pattern_name = "City Enforcer"
+attacks = Array[Resource]([SubResource("attack_1"), SubResource("attack_2"), SubResource("attack_3"), SubResource("attack_4")])
+telegraph_duration = 0.35
+cooldown_between_attacks = 0.7
+movement_type = "chase"
+aggro_range = 110.0

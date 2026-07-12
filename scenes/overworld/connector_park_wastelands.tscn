@@ -1,0 +1,25 @@
+[gd_scene load_steps=1 format=3]
+
+[node name="ConnectorParkWastelands" type="Node2D"]
+metadata/palette_left = "park_green (#4a7c3f)"
+metadata/palette_right = "wasteland_barren (#8b6b3e)"
+metadata/tile_layers = "ground, detail, foliage_fade"
+metadata/transition_style = "gradient"
+metadata/description = "Park to Wastelands connector. Green grass fades into cracked brown earth."
+
+[node name="GradientBackground" type="ColorRect" parent="."]
+offset_right = 320.0
+offset_bottom = 240.0
+color = Color(0.29, 0.49, 0.25, 1)
+
+[node name="GradientOverlay" type="ColorRect" parent="."]
+offset_left = 160.0
+offset_right = 320.0
+offset_bottom = 240.0
+color = Color(0.55, 0.42, 0.24, 1)
+
+[node name="TransitionZone" type="ColorRect" parent="."]
+offset_left = 120.0
+offset_right = 200.0
+offset_bottom = 240.0
+color = Color(0.42, 0.45, 0.25, 0.7)

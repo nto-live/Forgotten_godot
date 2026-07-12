@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NPCDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/schedule_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="sched_1"]
+script = ExtResource("2")
+time_start = 20.0
+time_end = 4.0
+location = Vector2(200, 100)
+activity = "work"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_2"]
+script = ExtResource("2")
+time_start = 4.0
+time_end = 12.0
+location = Vector2(180, 140)
+activity = "sleep"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_3"]
+script = ExtResource("2")
+time_start = 12.0
+time_end = 20.0
+location = Vector2(220, 90)
+activity = "idle"
+event_trigger = ""
+
+[resource]
+script = ExtResource("1")
+id = "nightclub_singer"
+display_name = "Velvet Rose"
+job_type = "quest_giver"
+home_region = "city"
+schedule = [SubResource("sched_1"), SubResource("sched_2"), SubResource("sched_3")]
+dialogue_file = "res://data/dialogue/nightclub_singer.json"
+quests = ["nightclub_audition"]
+shop_inventory = ""
+sprite = null
+is_rescueable = false
+rescue_location = ""

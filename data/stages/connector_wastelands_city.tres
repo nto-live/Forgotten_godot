@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StageDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/stage_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "connector_wastelands_city"
+display_name = "Industrial Ruins"
+scene_path = "res://scenes/levels/connector_wastelands_city.tscn"
+theme = "industrial"
+difficulty_tier = 2
+is_connector = true
+connector_from = "wastelands"
+connector_to = "city"
+has_boss = true
+boss_id = "the_manager"
+secret_count = 2
+enemy_types = Array[String](["RiotEnforcer", "ChainWhipper", "MolotovJuggler"])
+hazard_types = Array[String](["spikes", "moving_platform", "crusher"])

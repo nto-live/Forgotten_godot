@@ -16,7 +16,8 @@ func _process(_delta: float) -> void:
 	if health_label:
 		health_label.text = "HP: %d/%d" % [stats.life, stats.max_life]
 	if ammo_label:
-		ammo_label.text = "Ammo: %d/%d" % [stats.ammo, stats.max_ammo]
+		# Repurposed: ammo now represents singing energy charges
+		ammo_label.text = "Voice: %d/%d" % [stats.ammo, stats.max_ammo]
 	if xp_label:
 		xp_label.text = "Lv%d  XP: %d/%d" % [stats.level, stats.xp, stats.xp_to_next_level]
 	if cash_label:

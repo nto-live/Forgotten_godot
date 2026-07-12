@@ -99,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Block all input from propagating while dialogue/shop is active
-	if event is InputEventKey and event.pressed:
+	if event.is_pressed():
 		get_viewport().set_input_as_handled()
 
 	# Route input based on current mode
@@ -109,6 +109,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if _current_mode == Mode.MODE_MESSAGE:
 		_handle_message_input(event)
+		return
+
+	# Support canceling/skipping the dialogue immediately with B button or Escape
+	if event.is_action_pressed("ui_cancel"):
+		_close_dialogue()
 		return
 
 	# --- MODE_DIALOGUE input handling (unchanged) ---
@@ -284,7 +289,8 @@ func _build_ui() -> void:
 	_panel = Panel.new()
 	_panel.position = Vector2(0, PANEL_Y)
 	_panel.size = Vector2(PANEL_WIDTH, PANEL_HEIGHT)
-	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_panel.gui_input.connect(_on_panel_gui_input)
 
 	# Style the panel with a dark background and border
 	var style := StyleBoxFlat.new()
@@ -337,7 +343,58 @@ func _build_ui() -> void:
 	_advance_indicator.visible = false
 	_panel.add_child(_advance_indicator)
 
+	# Close button in the top right corner
+	var close_btn := Button.new()
+	close_btn.name = "CloseButton"
+	close_btn.text = "x"
+	close_btn.position = Vector2(PANEL_WIDTH - 14, 2)
+	close_btn.size = Vector2(12, 12)
+	close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 8)
+	
+	var btn_style := StyleBoxFlat.new()
+	btn_style.bg_color = Color(0.3, 0.1, 0.1, 0.8)
+	btn_style.border_color = Color(0.5, 0.2, 0.2, 1.0)
+	btn_style.border_width_left = 1
+	btn_style.border_width_right = 1
+	btn_style.border_width_top = 1
+	btn_style.border_width_bottom = 1
+	close_btn.add_theme_stylebox_override("normal", btn_style)
+	
+	var btn_hover_style := StyleBoxFlat.new()
+	btn_hover_style.bg_color = Color(0.5, 0.1, 0.1, 1.0)
+	btn_hover_style.border_color = Color(0.8, 0.2, 0.2, 1.0)
+	btn_hover_style.border_width_left = 1
+	btn_hover_style.border_width_right = 1
+	btn_hover_style.border_width_top = 1
+	btn_hover_style.border_width_bottom = 1
+	close_btn.add_theme_stylebox_override("hover", btn_hover_style)
+	
+	close_btn.pressed.connect(func():
+		if _current_mode == Mode.MODE_MESSAGE:
+			_close_message()
+		else:
+			_close_dialogue()
+	)
+	_panel.add_child(close_btn)
+
 	add_child(_panel)
+
+
+func _on_panel_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if _current_mode == Mode.MODE_SHOP:
+			return
+		if _current_mode == Mode.MODE_MESSAGE:
+			_close_message()
+			return
+		if _showing_choices:
+			return
+		if not _typewriter_complete:
+			_typewriter_complete = true
+			_text_label.text = _full_text
+		else:
+			_advance_dialogue()
 
 
 ## Shows the dialogue panel.
@@ -446,7 +503,7 @@ func _handle_shop_input(event: InputEvent) -> void:
 
 ## Handles input while in message mode.
 func _handle_message_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
 		_close_message()
 
 
@@ -598,7 +655,7 @@ func _build_shop_ui() -> void:
 	_shop_panel = Panel.new()
 	_shop_panel.position = Vector2(0, PANEL_Y - 48)  # Taller panel, starts higher
 	_shop_panel.size = Vector2(PANEL_WIDTH, PANEL_HEIGHT + 48)
-	_shop_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shop_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var style := StyleBoxFlat.new()
 	style.bg_color = BG_COLOR
@@ -648,6 +705,36 @@ func _build_shop_ui() -> void:
 	_shop_confirm_label.text = ""
 	_shop_confirm_label.visible = false
 	_shop_panel.add_child(_shop_confirm_label)
+
+	# Close button in the top right corner of the shop
+	var close_btn := Button.new()
+	close_btn.name = "CloseButton"
+	close_btn.text = "x"
+	close_btn.position = Vector2(PANEL_WIDTH - 14, 2)
+	close_btn.size = Vector2(12, 12)
+	close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 8)
+	
+	var btn_style := StyleBoxFlat.new()
+	btn_style.bg_color = Color(0.3, 0.1, 0.1, 0.8)
+	btn_style.border_color = Color(0.5, 0.2, 0.2, 1.0)
+	btn_style.border_width_left = 1
+	btn_style.border_width_right = 1
+	btn_style.border_width_top = 1
+	btn_style.border_width_bottom = 1
+	close_btn.add_theme_stylebox_override("normal", btn_style)
+	
+	var btn_hover_style := StyleBoxFlat.new()
+	btn_hover_style.bg_color = Color(0.5, 0.1, 0.1, 1.0)
+	btn_hover_style.border_color = Color(0.8, 0.2, 0.2, 1.0)
+	btn_hover_style.border_width_left = 1
+	btn_hover_style.border_width_right = 1
+	btn_hover_style.border_width_top = 1
+	btn_hover_style.border_width_bottom = 1
+	close_btn.add_theme_stylebox_override("hover", btn_hover_style)
+	
+	close_btn.pressed.connect(close_shop)
+	_shop_panel.add_child(close_btn)
 
 	add_child(_shop_panel)
 

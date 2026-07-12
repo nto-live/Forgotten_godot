@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/quest_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/quest_objective.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/npc/quest_rewards.gd" id="3"]
+
+[sub_resource type="Resource" id="obj_1"]
+script = ExtResource("2")
+id = "deliver_package"
+description = "Deliver the sealed package to the dock foreman"
+type = "deliver"
+target_id = "dock_foreman"
+target_count = 1
+current_count = 0
+
+[sub_resource type="Resource" id="rewards_1"]
+script = ExtResource("3")
+red_orbs = 75
+items = ["SilverCigarCase"]
+relationship_gain = 3
+flags_set = ["cathedral_delivery_done"]
+
+[resource]
+script = ExtResource("1")
+id = "cathedral_delivery"
+title = "Sacred Parcel"
+description = "The cathedral priest needs a sealed package delivered to the dock foreman. No questions asked."
+giver_npc_id = "cathedral_priest"
+objectives = [SubResource("obj_1")]
+rewards = SubResource("rewards_1")
+required_relationship = 2
+required_route = ""
+prerequisite_quests = []

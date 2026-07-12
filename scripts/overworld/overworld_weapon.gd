@@ -13,11 +13,24 @@ func _ready() -> void:
 	collision_mask = 1 # Detect player (layer 1)
 	body_entered.connect(_on_body_entered)
 	
-	# Fetch weapon details to configure name and color from the registry
-	var w = WeaponRegistry.get_weapon(weapon_id)
-	if w:
-		weapon_name = w.weapon_name
-		color = w.color
+	var is_ability := weapon_id.begins_with("proc_ability_")
+	if is_ability:
+		var ability_id = weapon_id.substr("proc_ability_".length())
+		var ab = null
+		var ability_mgr = get_node_or_null("/root/AbilityManager")
+		if ability_mgr:
+			ab = ability_mgr.get_ability(ability_id)
+		if ab:
+			weapon_name = ab.ability_name
+		else:
+			weapon_name = "Voice Ability"
+		color = Color(0.9, 0.2, 0.8) # Pink/Purple for voice abilities
+	else:
+		# Fetch weapon details to configure name and color from the registry
+		var w = WeaponRegistry.get_weapon(weapon_id)
+		if w:
+			weapon_name = w.weapon_name
+			color = w.color
 	
 	# Visual representation (diamond star colored by weapon theme)
 	var sprite := Sprite2D.new()
@@ -46,9 +59,9 @@ func _ready() -> void:
 	col_shape.shape = shape
 	add_child(col_shape)
 	
-	# Small indicator label above it (like a sword/cross ⚔)
+	# Small indicator label above it (like a sword/cross ⚔ or music note ♫)
 	var label := Label.new()
-	label.text = "⚔"
+	label.text = "♫" if is_ability else "⚔"
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", 8)
 	label.position = Vector2(-3, -14)
@@ -70,18 +83,42 @@ func _on_body_entered(body: Node2D) -> void:
 	if not stats:
 		return
 
-	# Equip the weapon
-	stats.equipped_weapon = weapon_id
-	
-	# Get stats description
-	var w = WeaponRegistry.get_weapon(weapon_id)
-	var desc = "%s (DMG:%d KB:%.0f)" % [w.weapon_name, w.damage, w.knockback_force]
-	
-	# Play sound
-	AudioManager.play_sfx("coin")
-	
-	# Show floating label
-	_show_floating_label(global_position, "EQUIPPED: %s" % desc)
+	var is_ability := weapon_id.begins_with("proc_ability_")
+	if is_ability:
+		var ability_id = weapon_id.substr("proc_ability_".length())
+		var ability_mgr = get_node_or_null("/root/AbilityManager")
+		if ability_mgr:
+			if not ability_mgr.is_unlocked(ability_id):
+				ability_mgr.unlocked_abilities.append(ability_id)
+				ability_mgr.upgrade_levels[ability_id] = 1
+				ability_mgr.ability_unlocked.emit(ability_id)
+			
+			var equipped := false
+			for slot in range(4):
+				if ability_mgr.equipped_slots[slot] == "":
+					ability_mgr.equip_ability(ability_id, slot)
+					equipped = true
+					break
+			if not equipped:
+				ability_mgr.equip_ability(ability_id, 2)
+				
+		# Play sound
+		AudioManager.play_sfx("levelup")
+		# Show floating label
+		_show_floating_label(global_position, "UNLOCKED VOICE: %s" % weapon_name)
+	else:
+		# Equip the weapon
+		stats.equipped_weapon = weapon_id
+		
+		# Get stats description
+		var w = WeaponRegistry.get_weapon(weapon_id)
+		var desc = "%s (DMG:%d KB:%.0f)" % [w.weapon_name, w.damage, w.knockback_force]
+		
+		# Play sound
+		AudioManager.play_sfx("coin")
+		
+		# Show floating label
+		_show_floating_label(global_position, "EQUIPPED: %s" % desc)
 	
 	# Emit signal and queue free
 	collected.emit(weapon_id)

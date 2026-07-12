@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://connector_pw_01"]
+
+[ext_resource type="Script" path="res://scripts/levels/connector_park_wastelands.gd" id="1_cpw"]
+
+[node name="ConnectorParkWastelands01" type="Node2D"]
+script = ExtResource("1_cpw")

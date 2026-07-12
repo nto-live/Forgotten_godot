@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="NPCDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/schedule_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="sched_1"]
+script = ExtResource("2")
+time_start = 8.0
+time_end = 18.0
+location = Vector2(60, 200)
+activity = "idle"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_2"]
+script = ExtResource("2")
+time_start = 18.0
+time_end = 8.0
+location = Vector2(40, 180)
+activity = "sleep"
+event_trigger = ""
+
+[resource]
+script = ExtResource("1")
+id = "park_woman"
+display_name = "Margaret"
+job_type = "quest_giver"
+home_region = "park"
+schedule = [SubResource("sched_1"), SubResource("sched_2")]
+dialogue_file = ""
+quests = ["find_lost_locket"]
+shop_inventory = ""
+sprite = null
+is_rescueable = true
+rescue_location = "park_bench"

@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://leg_wasteland_boss_pass_001"]
+[gd_scene load_steps=6 format=3 uid="uid://leg_wasteland_boss_pass_001"]
 
 [ext_resource type="Script" path="res://scripts/level/leg_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/level/leg_enemy_spawner.gd" id="2_spawner"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1600, 20)
@@ -45,3 +46,9 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTriggers/exit_east"]
 shape = SubResource("RectangleShape2D_exit_east")
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("2_spawner")
+leg_id = "wasteland_boss_pass"
+difficulty = "very_hard"
+ground_y = 320.0

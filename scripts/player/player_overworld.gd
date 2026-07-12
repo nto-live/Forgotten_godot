@@ -31,27 +31,48 @@ func _physics_process(_delta: float) -> void:
 		input = input.normalized()
 		facing_direction = input
 	
-	velocity = input * move_speed
+	# Use SpeedController if available, otherwise use base move_speed
+	var speed_ctrl := get_node_or_null("SpeedController") as SpeedController
+	var current_speed := move_speed
+	if speed_ctrl:
+		current_speed = speed_ctrl.get_final_speed()
+	
+	velocity = input * current_speed
 	move_and_slide()
 	
-	_update_animations(input)
+	var is_running := speed_ctrl.is_running if speed_ctrl else false
+	_update_animations(input, is_running)
 	
 	# Pause handled by PauseMenu autoload
 
 
-func _update_animations(input: Vector2) -> void:
+func _update_animations(input: Vector2, is_running: bool = false) -> void:
 	if not anim_player:
 		return
 	
 	if input.length() > 0.1:
+		var anim_prefix := "run" if is_running else "walk"
+		# Determine direction suffix
+		var dir_suffix := ""
 		if abs(input.x) > abs(input.y):
-			_play_anim("walk_side")
+			dir_suffix = "_side"
 			sprite.flip_h = input.x < 0
 		elif input.y < 0:
-			_play_anim("walk_up")
+			dir_suffix = "_up"
 		else:
-			_play_anim("walk_down")
+			dir_suffix = "_down"
+		
+		var target_anim := anim_prefix + dir_suffix
+		# Graceful fallback: if run animation doesn't exist, use walk with speed_scale
+		if is_running and not anim_player.has_animation(target_anim):
+			target_anim = "walk" + dir_suffix
+			anim_player.speed_scale = 1.5
+		else:
+			anim_player.speed_scale = 1.0
+		
+		_play_anim(target_anim)
 	else:
+		anim_player.speed_scale = 1.0
 		_play_anim("idle")
 
 

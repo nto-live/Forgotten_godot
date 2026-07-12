@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="VehicleUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/vehicle_upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stat = "armor"
+tiers = [
+{
+"level": 0,
+"cost": 0,
+"value": 100.0,
+"description": "Base armor — 100 HP"
+},
+{
+"level": 1,
+"cost": 75,
+"value": 150.0,
+"description": "Reinforced panels — 150 HP"
+},
+{
+"level": 2,
+"cost": 200,
+"value": 200.0,
+"description": "Steel plating — 200 HP"
+},
+{
+"level": 3,
+"cost": 500,
+"value": 300.0,
+"description": "Armored hull — 300 HP"
+}]

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="NPCDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/schedule_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="sched_1"]
+script = ExtResource("2")
+time_start = 5.0
+time_end = 17.0
+location = Vector2(280, 160)
+activity = "work"
+event_trigger = ""
+
+[sub_resource type="Resource" id="sched_2"]
+script = ExtResource("2")
+time_start = 17.0
+time_end = 5.0
+location = Vector2(260, 180)
+activity = "idle"
+event_trigger = ""
+
+[resource]
+script = ExtResource("1")
+id = "dock_foreman"
+display_name = "Big Tony"
+job_type = "shopkeeper"
+home_region = "city"
+schedule = [SubResource("sched_1"), SubResource("sched_2")]
+dialogue_file = "res://data/dialogue/dock_foreman.json"
+quests = []
+shop_inventory = "res://data/npcs/dock_foreman_shop.json"
+sprite = null
+is_rescueable = false
+rescue_location = ""
